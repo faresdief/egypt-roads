@@ -141,7 +141,7 @@ class Roam{
     for(const sx of[-16,-8,8,16]){const ar=new T.Mesh(new T.BoxGeometry(2.4,7,.6),new T.MeshStandardMaterial({color:col(0xf0e2c0),emissive:col(0xffd890),emissiveIntensity:.5}));ar.position.set(cx+sx,3.6,cz+14.4);extra.add(ar)}this.opera={x:cx,z:cz};continue}
    if(special==='club'){this.park.push({x0:bx0,z0:bz0,x1:bx1,z1:bz1});this.gez={x:cx,z:cz};continue}
    if(special==='park'||special==='plaza'){this.park.push({x0:bx0,z0:bz0,x1:bx1,z1:bz1});continue}
-   const zam=i>=4&&i<=6&&j>=4&&j<=6,core=!zam&&r<2.4,mid=r<4.4,old=i<=3&&j<=3,lo=zam?8:core?30:mid?14:7,hi=zam?24:core?92:mid?42:20,tint=zam?[.97,.91,.78]:core?[.78,.84,.95]:old?[.95,.85,.7]:mid?[.92,.88,.82]:[.88,.88,.86];
+   const zam=i>=4&&i<=6&&j>=4&&j<=6,core=!zam&&r<2.4,mid=r<4.4,old=i<=3&&j<=3,lo=zam?8:core?30:mid?14:7,hi=zam?24:core?92:mid?42:20,tint=zam?[.97,.91,.78]:core?[.78,.84,.95]:old?[.95,.85,.7]:mid?[.92,.88,.82]:(i>=7&&j<=3)?[.8,.9,.92]:(j>=8&&i<=5)?[.96,.8,.74]:(j>=8)?[.86,.92,.8]:[.88,.88,.86];
    if(zam){for(let k=0;k<5;k++){const f=(k+.5)/5;const e=.9+((k*7+i*3+j)%5)*.1;this.zt.push([x0+2.5,z0+5+f*(z1-z0-10),e],[x1-2.5,z0+5+f*(z1-z0-10),e],[x0+5+f*(x1-x0-10),z0+2.5,e],[x0+5+f*(x1-x0-10),z1-2.5,e])}}
    const nx=core?1+(rn()<.4?1:0):old?2+(rn()<.5?1:0):1+Math.floor(rn()*3),nz=core?1+(rn()<.4?1:0):old?2+(rn()<.5?1:0):1+Math.floor(rn()*3),gw=(bx1-bx0)/nx,gd=(bz1-bz0)/nz;
    for(let a=0;a<nx;a++)for(let b=0;b<nz;b++){if(rn()<.08)continue;const lx0=bx0+a*gw+1.5+rn()*2,lx1=bx0+(a+1)*gw-1.5-rn()*2,lz0=bz0+b*gd+1.5+rn()*2,lz1=bz0+(b+1)*gd-1.5-rn()*2;if(lx1-lx0<8||lz1-lz0<8)continue;
