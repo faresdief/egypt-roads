@@ -75,4 +75,5 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - v70: six more feluccas on the Nile (15 total), same merged mesh and same lantern/bob, so +0 draw calls (a few hundred triangles).
 - v71: README gets a short camera-controls section (docs only, game files unchanged, live stays er-v70).
 - v72: a moon in the night sky (one soft sprite, fixed sky direction, follows the camera, fog off). +1 draw call.
-- v73 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
+- v73: 700 faint stars in the night sky (one Points object, fixed seed, follows the camera horizontally, fog off, 2.6 px). +1 draw call.
+- v74 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
