@@ -68,4 +68,5 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - v63: each felucca gets a small lit lantern on its mast top (merged into the bridge LIT mesh, +0 draw calls).
 - v64: feluccas bob gently on the water (mesh y +-0.1 m, sine on game time). The mast lanterns live in the bridge LIT mesh and stay still, which is under 10 cm of drift. +0 draw calls.
 - v65: mouse wheel over the 3D view zooms the chase camera (0.65x to 2.2x of the normal distance, stays until changed). Chase view only. +0 draw calls.
-- v66 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
+- v66: two-finger pinch on the 3D view zooms the chase camera (same 0.65x to 2.2x range as the wheel). A pinch never orbits; orbit resumes after all fingers lift. +0 draw calls.
+- v67 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
