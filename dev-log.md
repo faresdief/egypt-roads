@@ -66,4 +66,5 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - v61: free-look camera. Drag on the 3D view (touch or mouse) orbits the chase camera around the car (yaw, plus a little pitch). It eases back behind the car 1.2 s after release. Only active in chase view and only on the canvas, so the wheel and buttons keep their own pointers. +0 draw calls.
 - v62: double-tap on the 3D view brings the free-look camera back behind the car right away (a short tap that did not drag; a single tap does nothing). +0 draw calls.
 - v63: each felucca gets a small lit lantern on its mast top (merged into the bridge LIT mesh, +0 draw calls).
-- v64 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
+- v64: feluccas bob gently on the water (mesh y +-0.1 m, sine on game time). The mast lanterns live in the bridge LIT mesh and stay still, which is under 10 cm of drift. +0 draw calls.
+- v65 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
