@@ -7,7 +7,7 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - `index.html` is generated. `python3 build.py` splices `styles.css` and the 10 module
   scripts (order is in `build.py`) into it; `python3 build.py --check` verifies it is in
   sync. Never edit `index.html` by hand.
-- Bump `CACHE` in `sw.js` on every release. Current: `er-v54`.
+- Bump `CACHE` in `sw.js` on every release. Current: `er-v55`.
 - Publish: upload `index.html` + any changed module + `sw.js` through the GitHub web
   uploader on a new branch, open the PR, merge, wait ~60 s for Pages, then verify the
   live `sw.js` cache name and that the live `index.html` matches the local build byte
@@ -57,5 +57,6 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 
 ## Next
 
-- v55 candidates: curved minimap (draw the same `WR` warp in `drawMap`), richer bridge
+- v55: minimap roads, cars, lights and markers drawn through `WR` (roads are 40 m polylines), so the minimap curves like the world.
+- v56 candidates: richer bridge
   lighting, more distinct districts, or a second Nile crossing.

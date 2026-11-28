@@ -1335,13 +1335,14 @@ if(j.stage==='pickup'){S1.textContent=KIND[j.kind][0]+(j.kind==='delivery'?'':' 
 else{const l=Math.ceil(j.left);S1.textContent=KIND[j.kind][0]+(j.fail?' | الراكب اتخض':'');J.textContent=l>=0?'الوقت: '+l+' ث':'متأخر '+(-l)+' ث';D.textContent=Math.round(d)+' م  |  '+(j.wi<j.wps.length?'المعلم: '+j.wps[j.wi].n:'وقف في الدايرة البرتقالي')}}
 this.drawMap(t)}
 drawMap(t){const c=$('rmap');if(!c||c.hidden)return;const x=c.getContext('2d'),S2=c.width,p=this.pl,R=240,k=S2/(2*R);x.clearRect(0,0,S2,S2);x.save();x.beginPath();x.arc(S2/2,S2/2,S2/2-1,0,7);x.clip();x.fillStyle='rgba(8,12,24,.55)';x.fillRect(0,0,S2,S2);
-x.translate(S2/2,S2/2);x.rotate(-Math.PI/2-Math.atan2(Math.cos(p.h),Math.sin(p.h)));x.translate(-p.x*k,-p.z*k);
-x.strokeStyle='rgba(235,235,230,.5)';x.lineCap='butt';for(let i=0;i<=NB;i++){x.lineWidth=2*HWN*k;if(Math.abs(sc(i)-p.x)<R+30){x.beginPath();x.moveTo(sc(i)*k,sc(0)*k);x.lineTo(sc(i)*k,sc(NB)*k);x.stroke()}x.lineWidth=2*hwEW(i)*k;if(Math.abs(sc(i)-p.z)<R+30){x.beginPath();x.moveTo(sc(0)*k,sc(i)*k);x.lineTo(sc(NB)*k,sc(i)*k);x.stroke()}}
+x.translate(S2/2,S2/2);x.rotate(-Math.PI/2-Math.atan2(Math.cos(p.h),Math.sin(p.h)));const pw=WR(p.x,p.z),W=(a,b)=>{const w=WR(a,b);return[w[0]*k,w[1]*k]};x.translate(-pw[0]*k,-pw[1]*k);
+x.strokeStyle='rgba(235,235,230,.5)';x.lineCap='butt';const poly=(ew,c0)=>{const lo=Math.max(sc(0),(ew?p.x:p.z)-R-40),hi=Math.min(sc(NB),(ew?p.x:p.z)+R+40);if(hi<=lo)return;x.beginPath();for(let t2=lo;;t2=Math.min(hi,t2+40)){const q=ew?W(t2,c0):W(c0,t2);if(t2===lo)x.moveTo(q[0],q[1]);else x.lineTo(q[0],q[1]);if(t2>=hi)break}x.stroke()};
+for(let i=0;i<=NB;i++){x.lineWidth=2*HWN*k;if(Math.abs(sc(i)-p.x)<R+30)poly(false,sc(i));x.lineWidth=2*hwEW(i)*k;if(Math.abs(sc(i)-p.z)<R+30)poly(true,sc(i))}
 if(this.tl){const pa=Math.abs(Math.sin(p.h))>Math.abs(Math.cos(p.h))?'ew':'ns';
-for(const k2 in this.tl){const l=this.tl[k2],x0=sc(l.i),z0=sc(l.j);if(Math.abs(x0-p.x)<R&&Math.abs(z0-p.z)<R){const st=this.tlState(l),go=pa==='ew'?st==='ew':st==='ns',am=pa==='ew'?st==='ewa':st==='nsa';x.fillStyle=go?'#3fe070':am?'#ffb020':'#ff4030';x.fillRect(x0*k-2,z0*k-2,4,4)}}}
-x.fillStyle='rgba(255,255,255,.6)';for(const a of this.ag){if(Math.abs(a.veh.x-p.x)<R&&Math.abs(a.veh.z-p.z)<R){x.fillRect(a.veh.x*k-1.5,a.veh.z*k-1.5,3,3)}}
-if(this.pyr){const dx=this.pyr.x-p.x,dz=this.pyr.z-p.z,dd=Math.hypot(dx,dz),s=dd>R*.85?R*.85/dd:1,mx=(p.x+dx*s)*k,mz=(p.z+dz*s)*k;x.fillStyle='#ffd27a';x.strokeStyle='#3a2a10';x.lineWidth=1.5;x.beginPath();x.moveTo(mx,mz-6);x.lineTo(mx+6,mz+4);x.lineTo(mx-6,mz+4);x.closePath();x.fill();x.stroke()}
-if(t){const dx=t.x-p.x,dz=t.z-p.z,dd=Math.hypot(dx,dz),s=dd>R*.9?R*.9/dd:1;x.fillStyle=this.job.stage==='pickup'?'#30ff80':'#ff9a1f';x.beginPath();x.arc((p.x+dx*s)*k,(p.z+dz*s)*k,5,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=1.5;x.stroke()}
+for(const k2 in this.tl){const l=this.tl[k2],x0=sc(l.i),z0=sc(l.j);if(Math.abs(x0-p.x)<R&&Math.abs(z0-p.z)<R){const st=this.tlState(l),go=pa==='ew'?st==='ew':st==='ns',am=pa==='ew'?st==='ewa':st==='nsa';x.fillStyle=go?'#3fe070':am?'#ffb020':'#ff4030';{const q=W(x0,z0);x.fillRect(q[0]-2,q[1]-2,4,4)}}}}
+x.fillStyle='rgba(255,255,255,.6)';for(const a of this.ag){if(Math.abs(a.veh.x-p.x)<R&&Math.abs(a.veh.z-p.z)<R){{const q=W(a.veh.x,a.veh.z);x.fillRect(q[0]-1.5,q[1]-1.5,3,3)}}}
+if(this.pyr){const dx=this.pyr.x-p.x,dz=this.pyr.z-p.z,dd=Math.hypot(dx,dz),s=dd>R*.85?R*.85/dd:1,mq=W(p.x+dx*s,p.z+dz*s),mx=mq[0],mz=mq[1];x.fillStyle='#ffd27a';x.strokeStyle='#3a2a10';x.lineWidth=1.5;x.beginPath();x.moveTo(mx,mz-6);x.lineTo(mx+6,mz+4);x.lineTo(mx-6,mz+4);x.closePath();x.fill();x.stroke()}
+if(t){const dx=t.x-p.x,dz=t.z-p.z,dd=Math.hypot(dx,dz),s=dd>R*.9?R*.9/dd:1;x.fillStyle=this.job.stage==='pickup'?'#30ff80':'#ff9a1f';x.beginPath();x.arc(...W(p.x+dx*s,p.z+dz*s),5,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=1.5;x.stroke()}
 x.restore();x.save();x.translate(S2/2,S2/2);x.fillStyle='#FF8A1F';x.beginPath();x.moveTo(0,-7);x.lineTo(5,6);x.lineTo(-5,6);x.closePath();x.fill();x.restore()}
 }
 S.winTex=winTex;S.glowTex=glowTex;S.Roam=Roam;S.WR=WR;})(window.SS);
