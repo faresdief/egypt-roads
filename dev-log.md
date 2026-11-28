@@ -77,4 +77,5 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - v72: a moon in the night sky (one soft sprite, fixed sky direction, follows the camera, fog off). +1 draw call.
 - v73: 700 faint stars in the night sky (one Points object, fixed seed, follows the camera horizontally, fog off, 2.6 px). +1 draw call.
 - v74: occasional shooting star (one sprite, streaks across the upper sky for ~1 s every 12-28 s). +1 draw call.
-- v75 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
+- v75: blinking red aviation beacon on top of the Cairo Tower (one glow sprite, blinks about every 2 s). +1 draw call.
+- v76 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
