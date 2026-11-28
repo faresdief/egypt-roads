@@ -243,7 +243,7 @@ class Roam{
    sd.forEach((q,i)=>{const x=q[0],z=q[1],c=i%2?SL:SL2;
     FB.box(x-1,z-4.2,x+1,z+4.2,-.35,.45,HL);FB.box(x-.7,z+3.6,x+.7,z+5.4,-.1,.6,HL);
     FB.box(x-.07,z-.6,x+.07,z-.4,.4,7.6,HL);
-    tri(x,7.4,z-.5,x,1.0,z-.5,x,1.0,z-4.8,c);tri(x,7.0,z-.3,x,1.2,z-.3,x,1.2,z+3.9,c)});
+    LIT.box(x-.25,z-.75,x+.25,z-.25,7.6,8.1,[1,1,1]);tri(x,7.4,z-.5,x,1.0,z-.5,x,1.0,z-4.8,c);tri(x,7.0,z-.3,x,1.2,z-.3,x,1.2,z+3.9,c)});
    const fm=FB.mesh(new T.MeshStandardMaterial({vertexColors:true,roughness:.9,metalness:0,emissive:col(0x241c14),emissiveIntensity:.8}));fm.name='fel59';sc3.add(fm)}
   // v60: riverside lamps along the Nile bank (merged into the bridge meshes, +0 draw calls)
   for(let lz=-640;lz<=640;lz+=40){if(Math.abs(lz-zr)<16)continue;const lx=-690;BR.box(lx-.1,lz-.1,lx+.1,lz+.1,0,4.4,DK);BR.box(lx-.7,lz-.06,lx,lz+.06,4.3,4.4,DK);LIT.box(lx-1.0,lz-.2,lx-.5,lz+.2,4.1,4.3,[1,1,1])}

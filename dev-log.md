@@ -65,4 +65,5 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - v60: riverside lamps every 40 m along the Nile bank (pole + lit head, merged into the bridge meshes, +0 draw calls). Decorative, no collision.
 - v61: free-look camera. Drag on the 3D view (touch or mouse) orbits the chase camera around the car (yaw, plus a little pitch). It eases back behind the car 1.2 s after release. Only active in chase view and only on the canvas, so the wheel and buttons keep their own pointers. +0 draw calls.
 - v62: double-tap on the 3D view brings the free-look camera back behind the car right away (a short tap that did not drag; a single tap does nothing). +0 draw calls.
-- v63 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
+- v63: each felucca gets a small lit lantern on its mast top (merged into the bridge LIT mesh, +0 draw calls).
+- v64 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
