@@ -235,6 +235,18 @@ class Roam{
    for(let k=0;k<=8;k+=2){const x=BX0+(BX1-BX0)*k/8;BR.box(x-.16,z-.16,x+.16,z+.16,dy+1.05,dy+4.4,DK);LIT.box(x-.42,z-.42,x+.42,z+.42,dy+4.4,dy+4.8,[1,1,1])}}
   for(const s of[-1,1])LIT.box(BX1,zr+s*5.6-.05,BX0,zr+s*5.6+.05,dy-.3,dy-.2,[1,1,1]);
   for(const s of[-1,1])for(const bxx of[BX0,BX1])LIT.box(bxx-.5,zr+s*5.6-.5,bxx+.5,zr+s*5.6+.5,dy+1.05,dy+5.4,[1,1,1]);
+
+  // v59: feluccas (one merged mesh) drifting on the Nile
+  {const FB=new Geo(),HL=[.42,.30,.20],SL=[.92,.90,.84],SL2=[.86,.78,.62];
+   const tri=(ax,ay,az,bx,by,bz,cx,cy,cz,t)=>{const u=[[0,0],[1,0],[1,1],[0,1]];FB.quad([ax,ay,az],[bx,by,bz],[cx,cy,cz],[cx,cy,cz],[1,0,0],u,t);FB.quad([bx,by,bz],[ax,ay,az],[cx,cy,cz],[cx,cy,cz],[-1,0,0],u,t)};
+   const sd=[[-742,-380],[-722,-210],[-764,-30],[-730,150],[-756,300],[-718,420],[-748,-690],[-728,-820],[-760,560]];
+   sd.forEach((q,i)=>{const x=q[0],z=q[1],c=i%2?SL:SL2;
+    FB.box(x-1,z-4.2,x+1,z+4.2,-.35,.45,HL);FB.box(x-.7,z+3.6,x+.7,z+5.4,-.1,.6,HL);
+    FB.box(x-.07,z-.6,x+.07,z-.4,.4,7.6,HL);
+    tri(x,7.4,z-.5,x,1.0,z-.5,x,1.0,z-4.8,c);tri(x,7.0,z-.3,x,1.2,z-.3,x,1.2,z+3.9,c)});
+   const fm=FB.mesh(new T.MeshStandardMaterial({vertexColors:true,roughness:.9,metalness:0,emissive:col(0x241c14),emissiveIntensity:.8}));fm.name='fel59';sc3.add(fm)}
+  // v60: riverside lamps along the Nile bank (merged into the bridge meshes, +0 draw calls)
+  for(let lz=-640;lz<=640;lz+=40){if(Math.abs(lz-zr)<16)continue;const lx=-690;BR.box(lx-.1,lz-.1,lx+.1,lz+.1,0,4.4,DK);BR.box(lx-.7,lz-.06,lx,lz+.06,4.3,4.4,DK);LIT.box(lx-1.0,lz-.2,lx-.5,lz+.2,4.1,4.3,[1,1,1])}
   this.brg={x:mx,z:zr};
   for(const bx of[sc(3)+30,sc(8)+30]){const z0=sc(BLV)-HWB-2.5,z1=sc(BLV)+HWB+2.5,ty=6.9;
    BR.box(bx-1.5,z0,bx+1.5,z1,ty-.6,ty,CN);

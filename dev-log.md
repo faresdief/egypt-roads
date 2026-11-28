@@ -62,4 +62,5 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - v57: outer districts get distinct tints (NE cool blue-grey, SW terracotta, S/SE soft green); core, mid, old and Zamalek tints untouched. Tint only, +0 draw calls.
 - v58: Nile bridge gets lit hanger lamps along both arches and a thin lit strip under each deck edge (merged into the existing LIT mesh, +0 draw calls).
 - v59: nine feluccas (hull, mast, two sails) float on the Nile, merged into one mesh (+1 draw call, static, culled by frustum). Decorative only, no collision.
-- v60 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
+- v60: riverside lamps every 40 m along the Nile bank (pole + lit head, merged into the bridge meshes, +0 draw calls). Decorative, no collision.
+- v61 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
