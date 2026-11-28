@@ -1083,7 +1083,7 @@ for(const s of[-1,1])for(const bxx of[BX0,BX1])LIT.box(bxx-.5,zr+s*5.6-.5,bxx+.5
 // v59: feluccas (one merged mesh) drifting on the Nile
 {const FB=new Geo(),HL=[.42,.30,.20],SL=[.92,.90,.84],SL2=[.86,.78,.62];
 const tri=(ax,ay,az,bx,by,bz,cx,cy,cz,t)=>{const u=[[0,0],[1,0],[1,1],[0,1]];FB.quad([ax,ay,az],[bx,by,bz],[cx,cy,cz],[cx,cy,cz],[1,0,0],u,t);FB.quad([bx,by,bz],[ax,ay,az],[cx,cy,cz],[cx,cy,cz],[-1,0,0],u,t)};
-const sd=[[-742,-380],[-722,-210],[-764,-30],[-730,150],[-756,300],[-718,420],[-748,-690],[-728,-820],[-760,560]];
+const sd=[[-742,-380],[-722,-210],[-764,-30],[-730,150],[-756,300],[-718,420],[-748,-690],[-728,-820],[-760,560],[-734,-520],[-752,-110],[-722,80],[-746,230],[-738,360],[-724,500]];
 sd.forEach((q,i)=>{const x=q[0],z=q[1],c=i%2?SL:SL2;
 FB.box(x-1,z-4.2,x+1,z+4.2,-.35,.45,HL);FB.box(x-.7,z+3.6,x+.7,z+5.4,-.1,.6,HL);
 FB.box(x-.07,z-.6,x+.07,z-.4,.4,7.6,HL);
