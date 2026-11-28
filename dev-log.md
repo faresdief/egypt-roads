@@ -63,4 +63,5 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - v58: Nile bridge gets lit hanger lamps along both arches and a thin lit strip under each deck edge (merged into the existing LIT mesh, +0 draw calls).
 - v59: nine feluccas (hull, mast, two sails) float on the Nile, merged into one mesh (+1 draw call, static, culled by frustum). Decorative only, no collision.
 - v60: riverside lamps every 40 m along the Nile bank (pole + lit head, merged into the bridge meshes, +0 draw calls). Decorative, no collision.
-- v61 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
+- v61: free-look camera. Drag on the 3D view (touch or mouse) orbits the chase camera around the car (yaw, plus a little pitch). It eases back behind the car 1.2 s after release. Only active in chase view and only on the canvas, so the wheel and buttons keep their own pointers. +0 draw calls.
+- v62 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
