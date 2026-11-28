@@ -7,7 +7,7 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - `index.html` is generated. `python3 build.py` splices `styles.css` and the 10 module
   scripts (order is in `build.py`) into it; `python3 build.py --check` verifies it is in
   sync. Never edit `index.html` by hand.
-- Bump `CACHE` in `sw.js` on every release. Current: `er-v53`.
+- Bump `CACHE` in `sw.js` on every release. Current: `er-v54`.
 - Publish: upload `index.html` + any changed module + `sw.js` through the GitHub web
   uploader on a new branch, open the PR, merge, wait ~60 s for Pages, then verify the
   live `sw.js` cache name and that the live `index.html` matches the local build byte
@@ -38,6 +38,14 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
   over the boulevard, all merged into 2 meshes (+2 draw calls). Pyramids gate moved to
   the far bank; median trees leave a gap where the footbridges land; footbridge towers
   and stairs got collision rects.
+- v54: gentle curves. `WR(x,z)` in `roam.js` bends the world by up to ~4 m with two long
+  sine waves (period ~450 m and ~1000 m). Every static mesh is warped once at build time
+  (instanced meshes through their instance position), long planes and boxes are
+  tessellated so they bend smoothly, and the camera, moon light, cars, peds, job markers,
+  incidents and rain are warped in JS. Physics, collision and the minimap stay on the
+  straight grid: the road bends visually, the driving line stays straight. Dynamic cars
+  only warp while roam is running (`S.WRon`), so the garage preview is unaffected.
+  Cost: +11k triangles from tessellation, draw calls unchanged.
 
 ## Performance rules
 
@@ -49,8 +57,5 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 
 ## Next
 
-- v54 curves: gentle S-curves so the grid stops reading as a square grid. Plan: warp the
-  world in the vertex shader (`project_vertex` patch), apply the same warp to the camera,
-  car/ped positions and the shadow camera centre, tessellate `gnd` / road planes /
-  median, set `frustumCulled=false` for cars and peds. Physics and traffic stay on the
-  straight grid; the minimap stays a grid (disclosed to the user).
+- v55 candidates: curved minimap (draw the same `WR` warp in `drawMap`), richer bridge
+  lighting, more distinct districts, or a second Nile crossing.
