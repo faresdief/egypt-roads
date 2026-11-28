@@ -63,7 +63,7 @@ const LS='ss3d_roam';
 function loadD(){let d=null;try{d=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){}if(!d||typeof d!=='object')d={};return Object.assign({xp:0,lvl:1,rides:0,earned:0,best:0,crashes:0,km:0,ch:0,cp:0,seen:-1,rateS:0,rateN:0,rate:0},d)}
 class Roam{
  constructor(g){this.g=g;this.on=false;this.built=false;this.ag=[];this.job=null;this.d=loadD();this.dlg=false;S.paints=this.d.paint||(this.d.paint={});this.inc=[];this.keys0=null;this.tl=null;this.tlT=0;this.tlCd=0;this.tlAt=null;this.peds=null;this.initMenu();this.initHud();
-  addEventListener('keydown',e=>{if(!this.on||(e.target&&e.target.tagName==='INPUT'))return;if(e.code==='KeyT')this.unstick();else if(e.code==='KeyR')this.repair();else if(e.code==='KeyJ')this.skip();else if(e.code==='KeyC')this.g.view=this.g.view?0:1})}
+  addEventListener('keydown',e=>{if(!this.on||(e.target&&e.target.tagName==='INPUT'))return;if(e.code==='KeyT')this.unstick();else if(e.code==='KeyR')this.repair();else if(e.code==='KeyJ')this.skip();else if(e.code==='KeyC')this.g.view=this.g.view?0:1;else if(e.code==='KeyV'&&this.orb){const O=this.orb;O.z=1;O.rel=performance.now()-1100;O.fast=1;try{localStorage.setItem('er_camz','1')}catch(x){}}})}
  save(){try{localStorage.setItem(LS,JSON.stringify(this.d))}catch(e){}}
  rank(){return RANKS[Math.min(RANKS.length-1,Math.floor((this.d.lvl-1)/2))]}
  initMenu(){const m=document.querySelector('.modes-card');if(!m||$('roamCard'))return;const c=document.createElement('div');c.className='card';c.id='roamCard';

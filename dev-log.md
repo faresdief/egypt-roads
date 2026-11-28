@@ -71,4 +71,5 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - v66: two-finger pinch on the 3D view zooms the chase camera (same 0.65x to 2.2x range as the wheel). A pinch never orbits; orbit resumes after all fingers lift. +0 draw calls.
 - v67: the chase-camera zoom (wheel or pinch) is remembered in localStorage key `er_camz` and restored on the next visit (validated to 0.65-2.2, falls back to 1). +0 draw calls.
 - v68: one-time hint popup ("drag the screen to look around the car") 25 s into the first roam session, then never again (localStorage `er_camhint`). Uses the existing popup. +0 draw calls.
-- v69 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
+- v69: desktop key V resets the free-look camera: swings back behind the car fast and sets zoom to 1x (and saves it). KeyV was unused (C view, T unstick, R repair, J skip). +0 draw calls.
+- v70 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
