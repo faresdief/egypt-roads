@@ -233,10 +233,12 @@ class Roam{
    for(let k=0;k<=N;k++){const x=BX0+(BX1-BX0)*k/N,u=(x-mx)/sp,y=dy+8.4*(1-u*u);if(pv){bar(BR,pv[0],pv[1],z,x,y,z,.9,ST);bar(LIT,pv[0],pv[1]+.55,z,x,y+.55,z,.2,[1,1,1])}pv=[x,y]}
    for(let k=1;k<N;k+=2){const x=BX0+(BX1-BX0)*k/N,u=(x-mx)/sp,y=dy+8.4*(1-u*u);bar(BR,x,y,z,x,dy+1.05,z,.13,DK)}
    for(let k=0;k<=8;k+=2){const x=BX0+(BX1-BX0)*k/8;BR.box(x-.16,z-.16,x+.16,z+.16,dy+1.05,dy+4.4,DK);LIT.box(x-.42,z-.42,x+.42,z+.42,dy+4.4,dy+4.8,[1,1,1])}}
+  for(const s of[-1,1])for(const bxx of[BX0,BX1])LIT.box(bxx-.5,zr+s*5.6-.5,bxx+.5,zr+s*5.6+.5,dy+1.05,dy+5.4,[1,1,1]);
   this.brg={x:mx,z:zr};
   for(const bx of[sc(3)+30,sc(8)+30]){const z0=sc(BLV)-HWB-2.5,z1=sc(BLV)+HWB+2.5,ty=6.9;
    BR.box(bx-1.5,z0,bx+1.5,z1,ty-.6,ty,CN);
    for(const s of[-1,1])BR.box(bx+s*1.5-.16,z0,bx+s*1.5+.16,z1,ty,ty+1.0,CN);
+   for(const s of[-1,1])LIT.box(bx+s*1.5-.07,z0,bx+s*1.5+.07,z1,ty+1.0,ty+1.1,[1,1,1]);LIT.box(bx-1.2,z0-1.85,bx+1.2,z0-1.75,ty-.6,ty-.5,[1,1,1]);LIT.box(bx-1.2,z1+1.75,bx+1.2,z1+1.85,ty-.6,ty-.5,[1,1,1]);
    for(const ez of[z0,z1]){BR.box(bx-1.8,ez-1.8,bx+1.8,ez+1.8,0,ty-.6,CN);
     bar(BR,bx-11,.05,ez,bx-1.8,ty-.6,ez,2.3,CN);
     for(const s of[-1,1])bar(BR,bx-11,.95,ez+s*1.05,bx-1.8,ty+.3,ez+s*1.05,.13,DK)}
