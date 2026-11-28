@@ -60,5 +60,5 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - v55: minimap roads, cars, lights and markers drawn through `WR` (roads are 40 m polylines), so the minimap curves like the world.
 - v56: lit rails on footbridges and lit end posts on the Nile bridge (merged into the existing LIT mesh, +0 draw calls).
 - v57: outer districts get distinct tints (NE cool blue-grey, SW terracotta, S/SE soft green); core, mid, old and Zamalek tints untouched. Tint only, +0 draw calls.
-- v58 candidates: richer bridge
-  lighting, more distinct districts, or a second Nile crossing.
+- v58: Nile bridge gets lit hanger lamps along both arches and a thin lit strip under each deck edge (merged into the existing LIT mesh, +0 draw calls).
+- v59 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
