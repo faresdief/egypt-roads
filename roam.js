@@ -276,7 +276,7 @@ class Roam{
     const ag=[],mg=[];for(const zc of AZ){const g=new T.PlaneGeometry(AL,RW,Math.round(AL/20),1);g.rotateX(-Math.PI/2);g.translate(AC,.3,zc);const pa=g.attributes.position,ua=g.attributes.uv;for(let q=0;q<pa.count;q++)ua.setXY(q,(pa.getZ(q)-zc)/RW+.5,(pa.getX(q)-AX0)/AL);ag.push(g);for(const q of this.rcut(AX0,AX1,this.gapA)){const m=new T.BoxGeometry(q[1]-q[0],.35,4,Math.max(1,Math.round((q[1]-q[0])/20)),1,1);m.translate((q[0]+q[1])/2,.35,zc);mg.push(m)}}
     const am=new T.Mesh(mergeG(ag),rm);am.name='ringarm145';sc3.add(am);const mm=new T.Mesh(mergeG(mg),new T.MeshStandardMaterial({color:col(0x6a6d70),roughness:.9}));mm.name='ringarmmed145';sc3.add(mm);
     // N/S connectors
-    const cg2=[];for(const zc of AZ){const n=zc<0?-1:1,za=zc-n*14,zb=n*(sc(NB)+HWN-2),len=Math.abs(za-zb);for(const i of AI){const g=new T.PlaneGeometry(2*HWN,len,1,14);g.rotateX(-Math.PI/2);g.translate(sc(i),.3,(za+zb)/2);{const pz2=g.attributes.position;for(let q=0;q<pz2.count;q++)pz2.setY(q,.3+RH*Math.min(1,Math.max(0,(Math.abs(pz2.getZ(q))-666)/100)))}const ua=g.attributes.uv;for(let q=0;q<ua.count;q++)ua.setXY(q,ua.getX(q),ua.getY(q)*len/20);cg2.push(g)}}
+    this.conN=(i,za)=>{const z1=766,z0=this.conX0,t=Math.min(1,Math.max(0,(Math.abs(za)-z0)/(z1-z0))),a=.3;return sc(i)+45*((t<a?t*t/(2*a):t-a/2)/(1-a/2))};const cg2=[];for(const zc of AZ){const n=zc<0?-1:1,za=zc-n*14,zb=n*(sc(NB)+HWN-2),len=Math.abs(za-zb);for(const i of AI){const g=new T.PlaneGeometry(2*HWN,len,1,24);g.rotateX(-Math.PI/2);g.translate(sc(i),.3,(za+zb)/2);{const pz2=g.attributes.position;for(let q=0;q<pz2.count;q++)pz2.setY(q,.3+RH*Math.min(1,Math.max(0,(Math.abs(pz2.getZ(q))-666)/100)));pz2.setX(q,pz2.getX(q)+this.conN(i,pz2.getZ(q))-sc(i))}const ua=g.attributes.uv;for(let q=0;q<ua.count;q++)ua.setXY(q,ua.getX(q),ua.getY(q)*len/20);cg2.push(g)}}
     const cn2=new T.Mesh(mergeG(cg2),cm);cn2.name='ringconNS145';sc3.add(cn2);
     // arm rails
     const R2=[];for(const zc of AZ)for(let x=AX0+5;x<AX1;x+=10)for(const dz of[-2.1,2.1,-15.2,15.2]){if(zc<0&&dz<-10&&Math.abs(x+60)<28)continue;if(Math.abs(dz)<3&&this.gapA.some(g=>x>g[0]-5&&x<g[1]+5))continue;const city=zc<0?dz>0:dz<0;if(Math.abs(dz)>10&&city&&AI.some(i=>Math.abs(x-sc(i))<HWN+6))continue;R2.push([x,zc+dz])}
@@ -290,7 +290,7 @@ class Roam{
     // arm traffic
     const L2=[],per2=this.low?10:this.coarse?15:22,rn2=mul32(145);for(const zc of AZ)for(let k=0;k<6;k++){const east=k<3,z=zc+(east?1:-1)*(3.85+3.7*(k%3)),v=(east?1:-1)*(20+(k%3)*3.2+(east?0:1.1)),sp=AL/per2;for(let q=0;q<per2;q++)L2.push({z,x0:AX0+q*sp+(rn2()-.5)*sp*.3,v,c:rn2()})}
     const im2=new T.InstancedMesh(this.rcG,this.rcM,L2.length);L2.forEach((c,n)=>im2.setColorAt(n,new T.Color().setRGB(...this.rcP[Math.floor(c.c*this.rcP.length)]).convertSRGBToLinear()));im2.name='ringcar2_145';im2.frustumCulled=false;sc3.add(im2);this.rcI2=im2;this.rcL2=L2;
-    const Dd=this.ringD2=[];for(const zc of AZ){Dd.push([AX0,AX1+.5,zc-RW/2-.5,zc+RW/2+.5]);const n=zc<0?-1:1,zb=n*(sc(NB)+HWN-3),za=zc-n*14;for(const i of AI)Dd.push([sc(i)-HWN+.4,sc(i)+HWN-.4,Math.min(za,zb),Math.max(za,zb)])}
+    const Dd=this.ringD2=[];for(const zc of AZ){Dd.push([AX0,AX1+.5,zc-RW/2-.5,zc+RW/2+.5]);const n=zc<0?-1:1,zb=n*(sc(NB)+HWN-3),za=zc-n*14;for(const i of AI){const zs=zc<0?-this.conX0:this.conX0;Dd.push([sc(i)-HWN+.4,sc(i)+HWN-.4,Math.min(zb,zs),Math.max(zb,zs)]);for(let k=0;k<20;k++){const z0=n*(this.conX0+k*(766-this.conX0)/20),z1=n*(this.conX0+(k+1)*(766-this.conX0)/20),xa=this.conN(i,z0),xb=this.conN(i,z1),lo=Math.min(xa,xb),hi=Math.max(xa,xb);Dd.push([lo-HWN+.4,hi+HWN-.4,Math.min(z0,z1),Math.max(z0,z1)])}}}
     this.ringMed2=[];for(const zc of AZ)for(const q of this.rcut(AX0,AX1,this.gapA))this.ringMed2.push({x0:q[0],x1:q[1],z0:zc-2.35,z1:zc+2.35});
    // v147: highways to Alexandria (north) and Suez (east)
    {const HW=[{ax:'z',lc:-60,lo:-3000,hi:-795,out:-1,r:0,w:4},{ax:'x',lc:60,lo:795,hi:3000,out:1,r:1,w:5}];this.hwy=HW;
@@ -360,7 +360,7 @@ class Roam{
     {const PL=[];for(let z=-620;z<=620;z+=40)PL.push([RX-11,z],[RX+11,z]);for(const zc of[-780,780])for(let x=-575;x<=620;x+=40)PL.push([x,zc-11],[x,zc+11]);for(const a of ARC)for(let i=0;i<6;i++){const f=a[2]+(i+.5)/6*AP;for(const o of[-11,11])PL.push([a[0]+(AR+o)*Math.cos(f),a[1]+(AR+o)*Math.sin(f)])}
      const pi5=new T.InstancedMesh(new T.BoxGeometry(2.6,RH-.3,2.6),new T.MeshStandardMaterial({color:col(0x5a5d62),roughness:.9}),PL.length);PL.forEach((p,n)=>{o5.rotation.set(0,0,0);o5.position.set(p[0],(RH-.3)/2-.03,p[1]);o5.updateMatrix();pi5.setMatrixAt(n,o5.matrix)});pi5.name='ringpillar153';pi5.frustumCulled=false;sc3.add(pi5);
      const SK=[],sk=(x0,z0,x1,z1,hw,ya,yb)=>{const dx=x1-x0,dz=z1-z0,L=Math.hypot(dx,dz),nx=-dz/L,nz=dx/L;for(const s2 of[-1,1]){const ox=nx*hw*s2,oz=nz*hw*s2;SK.push([x0+ox,z0+oz,x1+ox,z1+oz,ya,yb])}};
-     for(const c of this.ringCon)for(let k=0;k<10;k++){const xa=666+k*10,xb=xa+10;sk(xa,this.conZ(c,xa),xb,this.conZ(c,xb),c.hw,.3+RH*k/10,.3+RH*(k+1)/10)}for(const i of[2,5,8])for(const n of[-1,1])sk(sc(i),n*666,sc(i),n*766,HWN,.3,RH+.3);sk(795.5,60,895.5,60,25,RH+.3,.3);sk(-60,-795.5,-60,-895.5,25,RH+.3,.3);
+     for(const c of this.ringCon)for(let k=0;k<10;k++){const xa=666+k*10,xb=xa+10;sk(xa,this.conZ(c,xa),xb,this.conZ(c,xb),c.hw,.3+RH*k/10,.3+RH*(k+1)/10)}for(const i of[2,5,8])for(const n of[-1,1])for(let k=0;k<10;k++){const za=n*(666+k*10),zb=n*(676+k*10);sk(this.conN(i,za),za,this.conN(i,zb),zb,HWN,.3+RH*k/10,.3+RH*(k+1)/10)}sk(795.5,60,895.5,60,25,RH+.3,.3);sk(-60,-795.5,-60,-895.5,25,RH+.3,.3);
      const SP=[],SI=[];for(const k of SK){const b=SP.length/3;SP.push(k[0],-.03,k[1],k[0],k[4],k[1],k[2],k[5],k[3],k[2],-.03,k[3]);SI.push(b,b+1,b+2,b,b+2,b+3)}
      const sg2=new T.BufferGeometry();sg2.setAttribute('position',new T.BufferAttribute(new Float32Array(SP),3));sg2.setIndex(SI);sg2.computeVertexNormals();const sk2=new T.Mesh(sg2,new T.MeshStandardMaterial({color:col(0x7a7e84),roughness:.9,side:T.DoubleSide}));sk2.name='ringskirt153';sk2.frustumCulled=false;sc3.add(sk2)}
     }
@@ -588,7 +588,7 @@ class Roam{
   if(x>795.5&&Math.abs(z-60)<26)return H*Math.max(0,1-(x-795.5)/100);
   if(z<-795.5&&Math.abs(x+60)<26)return H*Math.max(0,1-(-795.5-z)/100);
   if(x>=666&&x<=766){for(const c of this.ringCon)if(Math.abs(z-this.conZ(c,x))<c.hw)return H*Math.min(1,(x-666)/100)}
-  if(Math.abs(z)>=666&&Math.abs(z)<=766){for(const i of[2,5,8])if(Math.abs(x-sc(i))<HWN)return H*Math.min(1,(Math.abs(z)-666)/100)}
+  if(Math.abs(z)>=666&&Math.abs(z)<=766){for(const i of[2,5,8])if(Math.abs(x-this.conN(i,z))<HWN)return H*Math.min(1,(Math.abs(z)-666)/100)}
   return 0}
  arcCar(c){const a=this.ringArcs[c.ai],AR=this.ringAR,L=AR*Math.PI/2,u=((c.a0+c.v*this.rcT)%L+L)%L,f=a[2]+(c.fw?u:L-u)/AR,cf=Math.cos(f),sf=Math.sin(f),sg=c.fw?1:-1;return[a[0]+c.r*cf,a[1]+c.r*sf,-sf*sg,cf*sg,u,L]}
  rcZ(c){const Z=this.ringZ,w=((c.z0+c.v*this.rcT+Z)%(2*Z)+2*Z)%(2*Z)-Z;return w}
