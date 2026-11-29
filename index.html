@@ -1102,6 +1102,16 @@ const sg=document.createElement('canvas');sg.width=512;sg.height=128;{const x=sg
 const stx=new T.CanvasTexture(sg);stx.encoding=T.sRGBEncoding;stx.anisotropy=4;
 const sim=new T.InstancedMesh(new T.PlaneGeometry(11,2.75),new T.MeshStandardMaterial({map:stx,emissiveMap:stx,emissive:0xffffff,emissiveIntensity:.5,roughness:.7}),GZ.length*4);
 GZ.forEach((z,n)=>{let k=0;for(const s of[-1,1])for(const f of[0,1]){o3.position.set(RX+s*7.6,5.9,z+(f?.5:-.5));o3.rotation.set(0,f?0:Math.PI,0);o3.updateMatrix();sim.setMatrixAt(n*4+k++,o3.matrix)}});o3.rotation.set(0,0,0);sim.name='ringsign143';sc3.add(sim);
+// v144: dense flowing traffic on the ring (one instanced mesh; positions are a pure function of time, so nothing ever stops)
+{const parts=[],bx=(w,h,d,x,y,z,c)=>{const g=new T.BoxGeometry(w,h,d).toNonIndexed();g.translate(x,y,z);const n=g.attributes.position.count,ca=new Float32Array(n*3);for(let q=0;q<n;q++){ca[q*3]=c[0];ca[q*3+1]=c[1];ca[q*3+2]=c[2]}g.setAttribute('color',new T.BufferAttribute(ca,3));parts.push(g)};
+bx(1.8,.62,4.3,0,.65,0,[1,1,1]);bx(1.5,.55,2.1,0,1.22,-.2,[.16,.18,.22]);bx(1.7,.18,.1,0,.75,-2.16,[1,.05,.05]);bx(1.7,.18,.1,0,.75,2.16,[1,.9,.6]);bx(.3,.5,.5,-.9,.25,1.3,[.05,.05,.05]);bx(.3,.5,.5,.9,.25,1.3,[.05,.05,.05]);bx(.3,.5,.5,-.9,.25,-1.3,[.05,.05,.05]);bx(.3,.5,.5,.9,.25,-1.3,[.05,.05,.05]);
+let tn=0;for(const g of parts)tn+=g.attributes.position.count;const PA=new Float32Array(tn*3),CA=new Float32Array(tn*3),NA=new Float32Array(tn*3);let o=0;for(const g of parts){PA.set(g.attributes.position.array,o);CA.set(g.attributes.color.array,o);NA.set(g.attributes.normal.array,o);o+=g.attributes.position.count*3}
+const cg=new T.BufferGeometry();cg.setAttribute('position',new T.BufferAttribute(PA,3));cg.setAttribute('color',new T.BufferAttribute(CA,3));cg.setAttribute('normal',new T.BufferAttribute(NA,3));
+const LX=[768.75,772.45,776.15,783.85,787.55,791.25],per=this.low?12:this.coarse?18:26,rn=mul32(144),L=[];
+LX.forEach((lx,k)=>{const dir=k<3?1:-1,v=20+(k%3)*3.2+(k>2?1.1:0),sp=RZ*2/per;for(let q=0;q<per;q++)L.push({x:lx,z0:-RZ+q*sp+(rn()-.5)*sp*.3,v:dir*v,c:rn()})});
+const pal=[[.78,.78,.8],[.9,.9,.88],[.55,.1,.1],[.12,.25,.5],[.35,.37,.4],[.75,.6,.2],[.1,.1,.12]];
+const im=new T.InstancedMesh(cg,new T.MeshStandardMaterial({vertexColors:true,roughness:.55,metalness:.3,emissive:col(0x1a1c22),emissiveIntensity:.6}),L.length);
+L.forEach((c,n)=>im.setColorAt(n,new T.Color().setRGB(...pal[Math.floor(c.c*pal.length)]).convertSRGBToLinear()));im.name='ringcar144';im.frustumCulled=false;sc3.add(im);this.rcI=im;this.rcL=L;this.rcT=0}
 const D=this.ringD=[[RX-RW/2-.5,RX+RW/2+.5,-RZ,RZ]];for(const c of this.ringCon)D.push([sc(NB)+HWN-3,RX,c.z-c.hw+.4,c.z+c.hw-.4]);
 this.ringMed=[{x0:RX-2.35,x1:RX+2.35,z0:-RZ,z1:RZ}]}
 this.bounds={x0:sc(0)-HWN-14,x1:sc(NB)+HWN-1,z0:sc(0)-HWN-14,z1:sc(NB)+HWN+14};
@@ -1316,6 +1326,8 @@ ag.veh.x=-9999;ag.veh.z=-9999;ag.v=0;ag.ax=true;ag.dir=1;ag.line=0;ag.pos=0;ag.n
 hdg(a){return a.ax?(a.dir>0?Math.PI/2:-Math.PI/2):(a.dir>0?0:Math.PI)}
 right(H){return[-Math.cos(H),Math.sin(H)]}
 tlState(l){const t=(this.tlT+l.off)%32;return t<16?'ew':t<19?'ewa':t<29?'ns':'nsa'}
+rcZ(c){const Z=this.ringZ,w=((c.z0+c.v*this.rcT+Z)%(2*Z)+2*Z)%(2*Z)-Z;return w}
+ringUpd(dt){const im=this.rcI;if(!im)return;const p=this.pl;if(p.x<this.ringX-480){im.visible=false;return}im.visible=true;this.rcT+=dt;const o=this.rcO||(this.rcO=new T.Object3D()),Z=this.ringZ;this.rcL.forEach((c,n)=>{const z=this.rcZ(c),w=WR(c.x,z);o.position.set(w[0],.3,w[1]);o.rotation.set(0,c.v>0?0:Math.PI,0);const s=Math.abs(z)>Z-8?.001:1;o.scale.set(s,s,s);o.updateMatrix();im.setMatrixAt(n,o.matrix)});im.instanceMatrix.needsUpdate=true}
 tlUpd(dt){const L=this.tl;if(!L)return;this.tlT+=dt;const o=this.tlO;
 for(const k in L){const l=L[k],st=this.tlState(l);if(st===l.st)continue;l.st=st;
 for(const s of l.sigs){const c=s.ax==='ew'?(st==='ew'?'g':st==='ewa'?'a':'r'):(st==='ns'?'g':st==='nsa'?'a':'r');
@@ -1379,6 +1391,9 @@ if(p.x>this.ringX-20&&this.ringMed)for(const r of this.ringMed)wrect(r);
 const B=this.bounds;if(p.x<B.x0&&this.desR){const zr2=sc(1),D=[[-2050,-1000,-900,-120],[-1000,B.x0-1,zr2-8,zr2+8]];let ok=false;for(const q of D)if(p.x>=q[0]&&p.x<=q[1]&&p.z>=q[2]&&p.z<=q[3])ok=true;if(!ok){let bd=1e9,bx=0,bz=0;for(const q of D){const cx=cl(p.x,q[0],q[1]),cz=cl(p.z,q[2],q[3]),dd=Math.hypot(p.x-cx,p.z-cz);if(dd<bd){bd=dd;bx=cx;bz=cz}}const nx=bd>0?(bx-p.x)/bd:1,nz=bd>0?(bz-p.z)/bd:0;p.x=bx;p.z=bz;const wv=p.wv(),vin=wv[0]*nx+wv[1]*nz;if(vin<0){p.setWv(wv[0]-1.4*vin*nx,wv[1]-1.4*vin*nz);this.hit(-vin*.5)}}}
 else if(p.x>B.x1&&this.ringD){const D=this.ringD;let ok=false;for(const q of D)if(p.x>=q[0]&&p.x<=q[1]&&p.z>=q[2]&&p.z<=q[3])ok=true;if(!ok){let bd=1e9,bx=0,bz=0;for(const q of D){const cx=cl(p.x,q[0],q[1]),cz=cl(p.z,q[2],q[3]),dd=Math.hypot(p.x-cx,p.z-cz);if(dd<bd){bd=dd;bx=cx;bz=cz}}const nx=bd>0?(bx-p.x)/bd:-1,nz=bd>0?(bz-p.z)/bd:0;p.x=bx;p.z=bz;const wv=p.wv(),vin=wv[0]*nx+wv[1]*nz;if(vin<0){p.setWv(wv[0]-1.4*vin*nx,wv[1]-1.4*vin*nz);this.hit(-vin*.5)}}}
 else if(p.x<B.x0||p.x>B.x1||p.z<B.z0||p.z>B.z1){const cx=cl(p.x,B.x0,B.x1),cz=cl(p.z,B.z0,B.z1),nx=p.x<B.x0?1:p.x>B.x1?-1:0,nz=p.z<B.z0?1:p.z>B.z1?-1:0;p.x=cx;p.z=cz;const wv=p.wv(),vin=wv[0]*nx+wv[1]*nz;if(vin<0){p.setWv(wv[0]-1.4*vin*nx,wv[1]-1.4*vin*nz);this.hit(-vin*.5)}}
+if(this.rcL&&p.x>this.ringX-20&&p.x<this.ringX+20)for(const c of this.rcL){const cz=this.rcZ(c);if(Math.abs(cz-p.z)>6||Math.abs(c.x-p.x)>4)continue;const vz=c.v;
+for(const o1 of[-1.1,1.1])for(const o2 of[-1.1,1.1]){const px=p.x+sn*o1,pz=p.z+cs*o1,ax=c.x,az=cz+(vz>0?o2:-o2),ddx=px-ax,ddz=pz-az,dd=Math.hypot(ddx,ddz);
+if(dd<1.95&&dd>.001){const nx=ddx/dd,nz=ddz/dd,ov=1.95-dd;p.x+=nx*ov*.7;p.z+=nz*ov*.7;const wv=p.wv(),vr=wv[0]*nx+(wv[1]-vz)*nz;if(vr<0){p.setWv(wv[0]-1.25*vr*nx,wv[1]-1.25*vr*nz);this.hit(-vr*.6,(px+ax)/2,(pz+az)/2)}}}}
 for(const a of this.ag){const v=a.veh,dx=p.x-v.x,dz=p.z-v.z,d2=dx*dx+dz*dz;if(d2>30)continue;
 for(const o1 of[-1.1,1.1])for(const o2 of[-1.1,1.1]){const px=p.x+sn*o1,pz=p.z+cs*o1,ax=v.x+Math.sin(v.h)*o2,az=v.z+Math.cos(v.h)*o2,ddx=px-ax,ddz=pz-az,dd=Math.hypot(ddx,ddz);
 if(dd<1.95&&dd>.001){const nx=ddx/dd,nz=ddz/dd,ov=1.95-dd;p.x+=nx*ov*.7;p.z+=nz*ov*.7;a.ox-=nx*ov*.25;a.oz-=nz*ov*.25;
@@ -1464,7 +1479,7 @@ const w=WR(x,z);o.position.set(w[0],.2,w[1]);o.rotation.set(0,p.dir<0?h+Math.PI:
 perfApply(){if(this.pf>=1)this.moon.castShadow=false;if(this.pf>=2&&this.glowM)this.glowM.count=0}
 // ---------- drawing ----------
 draw(dt){const g=this.g,w=g.world,p=this.pl,c=w.cam,sp=p.speed,wv=p.wv(),d=p.d;g.wheelStep(dt);S.updCar(this.pcar,p,dt,1);{const R2=[40000,22500,9000][this.pf],px=p.x,pz=p.z;for(const a of this.ag){const dx=a.veh.x-px,dz=a.veh.z-pz,vis=dx*dx+dz*dz<R2;if(a.car.g.visible!==vis)a.car.g.visible=vis;if(vis){const nr=dx*dx+dz*dz<2500;if(a.nr!==nr){a.nr=nr;if(!a.det){const bd=a.car.g.children[0];a.det=bd?bd.children.filter((o,i)=>i>1&&o.isMesh):[]}for(const o of a.det)o.visible=nr}S.updCar(a.car,a.veh,dt,1)}}}
-this.tlUpd(dt);this.pedUpd(dt);
+this.tlUpd(dt);this.ringUpd(dt);this.pedUpd(dt);
 const rn2=this.rain;if(rn2){rn2.t-=dt;if(rn2.t<=0){rn2.on=!rn2.on;rn2.t=rn2.on?60+Math.random()*70:70+Math.random()*90;if(this.rainPts)this.rainPts.visible=rn2.on;g.popup(rn2.on?'الدنيا بتمطر خفيف: براحة على الفرامل':'المطر وقف')}
 if(rn2.on&&this.rainPts){const a=this.rainPts.geometry.attributes.position.array;for(let q=0;q<a.length;q+=3){a[q+1]-=38*dt;if(a[q+1]<0)a[q+1]+=34;if(a[q]>36)a[q]-=72;else if(a[q]<-36)a[q]+=72;if(a[q+2]>36)a[q+2]-=72;else if(a[q+2]<-36)a[q+2]+=72}this.rainPts.geometry.attributes.position.needsUpdate=true;const rw=WR(p.x,p.z);this.rainPts.position.set(rw[0],0,rw[1])}}
 if(this.cops)for(const c of this.cops)c.bc.material.color.setHex(Math.sin(g.t*6+c.x)>0?0xff4030:0x3050ff);for(const c of this.inc)for(let q=0;q<c.be.length;q++)c.be[q].visible=Math.sin(g.t*7+q*3)>0;const lit=!!g.hl,ps=this.pcar;if(ps.spot)ps.spot.intensity=lit?3.5:0;ps.hl.emissiveIntensity=lit?4:.6;
@@ -1498,7 +1513,7 @@ drawMap(t){const c=$('rmap');if(!c||c.hidden)return;const x=c.getContext('2d'),S
 x.translate(S2/2,S2/2);x.rotate(-Math.PI/2-Math.atan2(Math.cos(p.h),Math.sin(p.h)));const pw=WR(p.x,p.z),W=(a,b)=>{const w=WR(a,b);return[w[0]*k,w[1]*k]};x.translate(-pw[0]*k,-pw[1]*k);
 x.strokeStyle='rgba(235,235,230,.5)';x.lineCap='butt';const poly=(ew,c0)=>{const lo=Math.max(sc(0),(ew?p.x:p.z)-R-40),hi=Math.min(sc(NB),(ew?p.x:p.z)+R+40);if(hi<=lo)return;x.beginPath();for(let t2=lo;;t2=Math.min(hi,t2+40)){const q=ew?W(t2,c0):W(c0,t2);if(t2===lo)x.moveTo(q[0],q[1]);else x.lineTo(q[0],q[1]);if(t2>=hi)break}x.stroke()};
 for(let i=0;i<=NB;i++){x.lineWidth=2*HWN*k;if(Math.abs(sc(i)-p.x)<R+30)poly(false,sc(i));x.lineWidth=2*hwEW(i)*k;if(Math.abs(sc(i)-p.z)<R+30)poly(true,sc(i))}
-if(this.ringX&&p.x>sc(NB)-R-60){const RX=this.ringX,RZ=this.ringZ;x.strokeStyle='rgba(235,235,230,.5)';x.lineWidth=30*k;x.beginPath();let q=W(RX,-RZ);x.moveTo(q[0],q[1]);for(let z2=-RZ+50;z2<=RZ;z2+=50){q=W(RX,z2);x.lineTo(q[0],q[1])}x.stroke();x.strokeStyle='rgba(232,192,48,.8)';x.lineWidth=Math.max(1,3*k);x.stroke();for(const c of this.ringCon){x.strokeStyle='rgba(235,235,230,.5)';x.lineWidth=2*c.hw*k;x.beginPath();q=W(sc(NB),c.z);x.moveTo(q[0],q[1]);q=W(RX,c.z);x.lineTo(q[0],q[1]);x.stroke()}}
+if(this.ringX&&p.x>sc(NB)-R-60){const RX=this.ringX,RZ=this.ringZ;x.strokeStyle='rgba(235,235,230,.5)';x.lineWidth=30*k;x.beginPath();let q=W(RX,-RZ);x.moveTo(q[0],q[1]);for(let z2=-RZ+50;z2<=RZ;z2+=50){q=W(RX,z2);x.lineTo(q[0],q[1])}x.stroke();x.strokeStyle='rgba(232,192,48,.8)';x.lineWidth=Math.max(1,3*k);x.stroke();for(const c of this.ringCon){x.strokeStyle='rgba(235,235,230,.5)';x.lineWidth=2*c.hw*k;x.beginPath();q=W(sc(NB),c.z);x.moveTo(q[0],q[1]);q=W(RX,c.z);x.lineTo(q[0],q[1]);x.stroke()}x.fillStyle='rgba(255,255,255,.75)';if(this.rcL)for(const c of this.rcL){const cz=this.rcZ(c);if(Math.abs(c.x-p.x)<R&&Math.abs(cz-p.z)<R){const q=W(c.x,cz);x.fillRect(q[0]-1.5,q[1]-1.5,3,3)}}}
 if(this.tl){const pa=Math.abs(Math.sin(p.h))>Math.abs(Math.cos(p.h))?'ew':'ns';
 for(const k2 in this.tl){const l=this.tl[k2],x0=sc(l.i),z0=sc(l.j);if(Math.abs(x0-p.x)<R&&Math.abs(z0-p.z)<R){const st=this.tlState(l),go=pa==='ew'?st==='ew':st==='ns',am=pa==='ew'?st==='ewa':st==='nsa';x.fillStyle=go?'#3fe070':am?'#ffb020':'#ff4030';{const q=W(x0,z0);x.fillRect(q[0]-2,q[1]-2,4,4)}}}}
 x.fillStyle='rgba(255,255,255,.6)';for(const a of this.ag){if(Math.abs(a.veh.x-p.x)<R&&Math.abs(a.veh.z-p.z)<R){{const q=W(a.veh.x,a.veh.z);x.fillRect(q[0]-1.5,q[1]-1.5,3,3)}}}

@@ -154,3 +154,6 @@ v143 road + signs + connectors + minimap; v144 dense flowing instanced traffic; 
 
 ## v143 Ring Road step 1
 East Ring Road at x=780 (z -700..700): 3 lanes each way, yellow-lined median with rails, edge rails, 24 median light poles, 3 gantries with 'الدائري' signs, 3 connectors (avenues j=2, boulevard 6, 9). Player clamped to ring+connectors (collide), median rail collision, walls with gaps, minimap lines. +8 draw calls. No traffic yet (v144).
+
+## v144 Ring Road traffic
+156 instanced cars (one draw call, 26 per lane, 6 lanes, 20-27 m/s, right-hand traffic, positions are a pure function of time so they never stop), only updated when the player is within 480 m of the ring; player collision; minimap dots. Cars fade out (scale 0) at the ends of the strip and reappear at the other end.
