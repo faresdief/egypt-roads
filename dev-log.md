@@ -181,3 +181,8 @@ Alexandria and Suez highways widened from 3+3 to 6+6 lanes (50 m, was 30 m): new
 
 ## v152 Rounded corners (real O)
 The ring corners are now quarter circles (R 150 m centre line, 30 m road) instead of 90 degree squares. Straights trimmed to z +-630 (east, west) and x -585..630 (north, south arms); four arcs join them. Arc road, median, rails, poles/lamps, 120 instanced cars (own mesh), minimap strokes, radial collision (inner/outer edge, median), car collision, lap sectors by angle. Probe: every lane on every arc clear, median/edges blocked, crossing gaps/highways unchanged, lap counter still counts a full loop. About +5 draw calls near corners only (road, median, rails, poles, lamps, cars). Next: raise the loop on the city edge with ramps, angled on-ramps, highway slip road.
+
+## v153 - Raised Ring Road
+- Ring loop lifted 6 m on piers/pillars; climbing ramps on connectors and on the Alexandria/Suez highway starts (skirt walls on ramps).
+- New height support: roam.hY(x,z) drives player/agent car y and camera. Car does not pitch on ramps; skid fx stay at ground level.
+- +2 draw calls. Next: angled merge ramps + small right-turn slip onto highways.
