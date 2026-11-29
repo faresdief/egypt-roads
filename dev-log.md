@@ -178,3 +178,6 @@ The medians were continuous collision walls on all four sides, so you could not 
 
 ## v151 Wide highways
 Alexandria and Suez highways widened from 3+3 to 6+6 lanes (50 m, was 30 m): new lane texture, rails, gantries, signs (18 m wide), end gates, minimap width, ring outer walls/median gaps opened to the new mouth (86 m wide), collision clamp. Traffic doubled to 576 cars (still one instanced mesh, 24 per lane, speeds 24 to 32 m/s). Probe: lateral scans at 3 distances open exactly across the 51 m road, long drives down the centre and both mouths are clear, draw calls unchanged.
+
+## v152 Rounded corners (real O)
+The ring corners are now quarter circles (R 150 m centre line, 30 m road) instead of 90 degree squares. Straights trimmed to z +-630 (east, west) and x -585..630 (north, south arms); four arcs join them. Arc road, median, rails, poles/lamps, 120 instanced cars (own mesh), minimap strokes, radial collision (inner/outer edge, median), car collision, lap sectors by angle. Probe: every lane on every arc clear, median/edges blocked, crossing gaps/highways unchanged, lap counter still counts a full loop. About +5 draw calls near corners only (road, median, rails, poles, lamps, cars). Next: raise the loop on the city edge with ramps, angled on-ramps, highway slip road.
