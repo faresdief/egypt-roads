@@ -215,3 +215,7 @@ The ring corners are now quarter circles (R 150 m centre line, 30 m road) instea
 - Ring (east, west, N/S arms), highway and corner-arc cars were pure functions of time. Added roam.brk(): each lane car has a static leader (same-speed lanes keep order); a car slows smoothly (starts at 16 m, stops at ~3 m gap) for the car ahead or, on ring/arm/highway lanes, for the player standing within 2.4 m of its lane. Implemented by shifting the car's phase, so no new objects, no draw calls.
 - Probe164: player parked in a ring lane: the cars stop about 7 m (centre to centre) in front, followers queue at >=7.6 m, they resume when the player leaves. Laps probe still counts a lap.
 - Not changed: city agent cars already brake for the player and cars ahead (agStep); they still enter 'ghost' mode after a 3.5 s stall. Corner arcs brake car-to-car only. Queues stay bunched after releasing (no relaxation yet).
+
+## v160 - Minimap shows the slip lanes
+- Minimap (east ring area): connectors are drawn up to the fork (x=700) and the parallel slip lanes are drawn from the rampS samples within view. No extra draw calls (canvas only).
+- Remaining ideas: N/S arm minimap lanes, ghost-mode back-off for city cars, queue spacing recovery, Suez gantry pillar.
