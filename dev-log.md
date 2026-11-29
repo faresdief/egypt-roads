@@ -166,3 +166,6 @@ West strip at x=-735 over the Nile: same 3+3 lanes, median, rails, poles, bridge
 
 ## v147 Highways
 Two 2.2 km highways: Alexandria desert road north from the north arm at x=-60 (z -795..-3000) and Suez road east from the east strip at z=60 (x 795..3000). 3+3 lanes, median, rails, poles; gantry signs (Alexandria 220 km / Suez 134 km / Cairo return), speed-limit signs every 500 m (decor), welcome gates with end walls, 288 instanced cars (one mesh, time-function positions, 25-31 m/s), collisions, minimap. Four draw calls (road, furniture, signs, cars). Distances on signs are the real-world ones; the roads are short.
+
+## v148 Laps + entrance fix
+Ring lap counter (sector tracking E,N,W,S,E), achievements lap1/lap5/lap20, daily mission 'lap', rewards +150 first lap then +60. Fix: ring medians were collision walls blocking the Pyramids desert road (west strip, z=-540) and the Alexandria/Suez highway mouths; medians now have gaps (visual and collision). Measured ring surface y=0.3 vs ground -0.03 (ground level). No draw-call change.
