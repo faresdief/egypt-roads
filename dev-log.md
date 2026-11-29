@@ -80,4 +80,5 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - v75: blinking red aviation beacon on top of the Cairo Tower (one glow sprite, blinks about every 2 s). +1 draw call.
 - v76: soft clouds drifting in the night sky (26 soft puffs in one Points object, follows the camera, spins very slowly). +1 draw call.
 - v77: red blinking roof beacons on the tallest towers (buildings 66 m and up, one Points object, offset blink from the Cairo Tower beacon). +1 draw call.
-- v78 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
+- v78: golden light-show beams over the three big Giza pyramids (one additive Points object, gentle pulse). +1 draw call.
+- v79 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
