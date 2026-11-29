@@ -129,4 +129,5 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - v124: blue coin-magnet orbs (every 13th coin spot, bigger, respawn 60 s): pick one up and coins within 45 m are collected automatically for 15 s. No new draw calls.
 - v125: lifetime coin counter (d.coinsN) with two new achievements: 100 coins (+150) and 500 coins (+400). No new draw calls.
 - v126: near-miss bonus: passing within ~2-3.5 m of traffic at speed (>7) pays +4 جنيه (3 s cooldown). No new draw calls.
+- v127: daily login gift: first session each day pays 20 جنيه x streak day (max 7 days = 140), popup after 5 s. No draw calls.
 - v100 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
