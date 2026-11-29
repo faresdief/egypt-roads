@@ -125,4 +125,5 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - v120: gameplay: collectible gold coins along the avenues (+5 each, respawn after 30 s, one InstancedMesh, only coins within 150 m shown). +1 draw call.
 - v121: coin combo: collecting coins within 4 s of each other builds a streak, x2 from 5 coins, x3 from 9 coins. No new draw calls.
 - v122: daily mission "collect N gold coins" (N=20/30/40, reward 140) added to the daily mission pool; coin pickups count toward it. No new draw calls.
+- v123: gold coins shown as small yellow dots on the minimap (only uncollected, within 240 m). No new draw calls.
 - v100 candidates: more distinct districts, or a second Nile crossing (needs a road to it).

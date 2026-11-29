@@ -607,6 +607,7 @@ pickKind(){const d=this.d;if(d.ch<CH.length&&CH[d.ch].k!=='any')return CH[d.ch].
   if(this.tl){const pa=Math.abs(Math.sin(p.h))>Math.abs(Math.cos(p.h))?'ew':'ns';
    for(const k2 in this.tl){const l=this.tl[k2],x0=sc(l.i),z0=sc(l.j);if(Math.abs(x0-p.x)<R&&Math.abs(z0-p.z)<R){const st=this.tlState(l),go=pa==='ew'?st==='ew':st==='ns',am=pa==='ew'?st==='ewa':st==='nsa';x.fillStyle=go?'#3fe070':am?'#ffb020':'#ff4030';{const q=W(x0,z0);x.fillRect(q[0]-2,q[1]-2,4,4)}}}}
   x.fillStyle='rgba(255,255,255,.6)';for(const a of this.ag){if(Math.abs(a.veh.x-p.x)<R&&Math.abs(a.veh.z-p.z)<R){{const q=W(a.veh.x,a.veh.z);x.fillRect(q[0]-1.5,q[1]-1.5,3,3)}}}
+  if(this.cnL2){x.fillStyle='#ffc21a';for(const b of this.cnL2){if(!b.t&&Math.abs(b.x-p.x)<R&&Math.abs(b.z-p.z)<R){const q=W(b.x,b.z);x.fillRect(q[0]-1.6,q[1]-1.6,3.2,3.2)}}}
   if(this.pyr){const dx=this.pyr.x-p.x,dz=this.pyr.z-p.z,dd=Math.hypot(dx,dz),s=dd>R*.85?R*.85/dd:1,mq=W(p.x+dx*s,p.z+dz*s),mx=mq[0],mz=mq[1];x.fillStyle='#ffd27a';x.strokeStyle='#3a2a10';x.lineWidth=1.5;x.beginPath();x.moveTo(mx,mz-6);x.lineTo(mx+6,mz+4);x.lineTo(mx-6,mz+4);x.closePath();x.fill();x.stroke()}
   if(t){const dx=t.x-p.x,dz=t.z-p.z,dd=Math.hypot(dx,dz),s=dd>R*.9?R*.9/dd:1;x.fillStyle=this.job.stage==='pickup'?'#30ff80':'#ff9a1f';x.beginPath();x.arc(...W(p.x+dx*s,p.z+dz*s),5,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=1.5;x.stroke()}
   x.restore();x.save();x.translate(S2/2,S2/2);x.fillStyle='#FF8A1F';x.beginPath();x.moveTo(0,-7);x.lineTo(5,6);x.lineTo(-5,6);x.closePath();x.fill();x.restore()}
