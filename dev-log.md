@@ -100,4 +100,5 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - v95: paper scraps tumbling along the streets (450 small flat quads in one InstancedMesh, each drifts 1.2-3 m/s along a street edge, hops and tumbles, scales in and out so it never pops). +1 draw call.
 - v96: moths fluttering around the street lamps (about 1500 small bright points in one Points object, three per lamp on every third lamp, only lamps within 150 m of the camera are updated). +1 draw call.
 - v97: stray cats trotting along the curbs (about 70 small orange boxes in one InstancedMesh, each walks a block side back and forth with eased pauses at the ends and a tiny bob). +1 draw call.
-- v98 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
+- v98: occasional light rain shower around the car (280 thin streaks in one LineSegments object that follows the camera, a shower of about 45 s every 5 min that fades in and out, otherwise hidden). +1 draw call only while it rains.
+- v99 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
