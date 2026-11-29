@@ -222,3 +222,7 @@ The ring corners are now quarter circles (R 150 m centre line, 30 m road) instea
 
 ## v161 - Traffic spacing recovery
 - roam.brk: after a queue releases, cars whose gap to the car ahead is under 80 percent of the lane's even spacing drift 10 percent slower until it recovers, so platoons spread out again (probe164: min gap 7.6 m back to 17.6 m in 60 s). Laps probe still counts a lap.
+
+## v162 - Arm minimap shows slip lanes
+- North/south arm minimap draws connectors up to the fork and the parallel slip lanes (and the Alexandria entry lanes) from rampS. Canvas only.
+- Left as is on purpose: city-car ghost mode (it resolves intersection deadlocks; changing it risks gridlock).
