@@ -108,4 +108,5 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - v103: amber road studs (cat's eyes) every 12 m beside each street's centre line (one InstancedMesh, 828 studs). +1 draw call.
 - v104: wind-blown sand specks drifting across the road near the camera (one Points object, 140 specks). +1 draw call.
 - v105: painted lane arrows before each junction (one InstancedMesh of flat arrow shapes). +1 draw call.
+- v106: warm light pools on the road under every street lamp (one additive InstancedMesh). +1 draw call.
 - v100 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
