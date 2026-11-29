@@ -146,3 +146,11 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - v140: coin chain achievements (12 and 25 coins within 4 s gaps).
 - v141: rain bonus: coins pay double while it rains.
 - v142: fix: hailers and dancers are now small person figures (legs, torso, arms, head, one merged geometry); removed rolling barrels, drifting litter squares and flat spinners that looked like stray boxes and cylinders.
+
+## Ring Road / highways plan (v143+)
+Findings: grid is 11 blocks, pitch 120, half-size 660; streets 16 wide, boulevard (z=sc(6)=60) 30 wide. Player is boxed by this.bounds (x0 about -682, x1 about 667, z about +-682). West of x0 is the Nile and a desert road (this.desR, collide() clamps the player to the rect list D). Traffic agents (this.ag) are full car meshes on grid lines, 16 at most, so dense traffic needs instanced cars, not agents.
+Plan: build the Ring Road outside the east edge as a straight N-S carriageway at x=780 (z from -700 to 700), 3 lanes each way (3.7 m lanes, 4 m median, shoulders, guard rails, gantry signs 'الدائري'), joined to the city by 3 connector roads on the east ends of avenues. Extend bounds with a D-rect list like the west desert road. North and south arms follow as later steps. Traffic: instanced cars (about 60), one InstancedMesh per body type, moving at 20-28 m/s, lane keeping, no stops.
+v143 road + signs + connectors + minimap; v144 dense flowing instanced traffic; v145 north/south arms and ramps; v146 highways to other cities.
+
+## v143 Ring Road step 1
+East Ring Road at x=780 (z -700..700): 3 lanes each way, yellow-lined median with rails, edge rails, 24 median light poles, 3 gantries with 'الدائري' signs, 3 connectors (avenues j=2, boulevard 6, 9). Player clamped to ring+connectors (collide), median rail collision, walls with gaps, minimap lines. +8 draw calls. No traffic yet (v144).
