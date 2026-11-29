@@ -97,4 +97,5 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - v92: fireflies along the Giza sand road (160 yellow-green points near the ground in one Points object, each wanders and twinkles on its own beat). +1 draw call.
 - v93: lit Ferris wheel on the west bank of the Nile (96 rim lights, 12 spokes and 12 coloured gondolas as glow points in one Points object, radius 34 m, turns once in about 52 s). +1 draw call.
 - v94: lit cruise boat sailing along the Nile (deck windows, hull lamps, mast and red stern light, about 60 glow points in one Points object, 5 m/s, wraps far away at the ends). +1 draw call.
-- v95 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
+- v95: paper scraps tumbling along the streets (450 small flat quads in one InstancedMesh, each drifts 1.2-3 m/s along a street edge, hops and tumbles, scales in and out so it never pops). +1 draw call.
+- v96 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
