@@ -116,4 +116,5 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - v111: passengers hopping at the curb to hail the taxi (one InstancedMesh, 108 tall bright figures, bobbing). +1 draw call.
 - v112: orange pulsing traffic cones at junction corners (one InstancedMesh, 4 per junction). +1 draw call.
 - v113: coloured barrels rolling along the road shoulders (one InstancedMesh, 63 barrels). +1 draw call.
+- v114: wobbling inflatable tube dancers near junction corners (one InstancedMesh, per-instance colour). +1 draw call.
 - v100 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
