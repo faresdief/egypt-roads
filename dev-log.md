@@ -110,4 +110,5 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - v105: painted lane arrows before each junction (one InstancedMesh of flat arrow shapes). +1 draw call.
 - v106: warm light pools on the road under every street lamp (one additive InstancedMesh). +1 draw call.
 - v107: pedestrians walking across the zebra crossings (one InstancedMesh, ~430 walkers, per-instance colour). +1 draw call.
+- v108: colored confetti drifting down around the street near the camera (one Points object, 160 pieces). +1 draw call.
 - v100 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
