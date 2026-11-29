@@ -135,3 +135,4 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - v130: ring streak (rings within 40 s of each other add +10 each, max +50) and a pink ring marker on the minimap. No new draw calls.
 - v100 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
 - v131: achievements for rings (20/100) and 130 km/h top speed.
+- v132: daily mission 'pass N rings' added to the mission pool.
