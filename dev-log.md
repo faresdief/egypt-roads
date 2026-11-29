@@ -85,4 +85,5 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - v80: moonlit glints on the Nile (900 small points on the water, one additive Points object, gentle pulse). +1 draw call.
 - v81: Egyptian flag on a pole at the top of the Cairo Tower (one plane, waves gently). +1 draw call.
 - v82: small flags on the opera, mosque, taxi hub and airport tower (four quads merged into one mesh, static). +1 draw call.
-- v83 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
+- v83: camel caravan of six camels beside the Giza pyramids (boxes merged into one static mesh, one collision rect). +1 draw call.
+- v84 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
