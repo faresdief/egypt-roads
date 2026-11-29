@@ -196,3 +196,8 @@ The ring corners are now quarter circles (R 150 m centre line, 30 m road) instea
 - The N/S connectors (x -420, -60, 300, both arms) now bend about 33 degrees over their last ~73 m (roam.conN) and meet the raised ring arms at an angle. Mesh, stepped collision rects, hY and skirts follow the bend.
 - Probe161: inside the bent road 0 blocked, outside blocked. Draw calls unchanged.
 - Remaining: small right-turn slip onto Alexandria/Suez highways.
+
+## v156 - Parallel slip lanes (east ring connectors)
+- East connectors (z -420, 60, 420) now fork at x=700 into two 10 m lanes (one each way, so both entrance and exit exist) that curve (R=60) and run alongside the raised ring on its inner side for ~80 m, then taper into the ring edge. Climb is spread over the trunk and the curve (about 5.5 percent). Built from sample points: this.rampS (height), this.rampD (collision rects), this.rampSK (skirt walls, skipped on the ring-facing edge).
+- Probe162: all 354 lane samples clear, trunk clear, outside blocked. +1 draw call.
+- Remaining: same treatment for N/S connectors and the Alexandria/Suez entries; traffic braking.
