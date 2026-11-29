@@ -104,4 +104,5 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - v99: bouncing orange balls near the street edges (one InstancedMesh, 90 balls, sphere 10x8, bounce along z). +1 draw call.
 - v100: drifting colored balloons above the street edges (one InstancedMesh, 72 balloons, per-instance colour, unlit). +1 draw call.
 - v101: cyclists riding along the sidewalks (one InstancedMesh, 54 boxy riders, per-instance colour, back and forth). +1 draw call.
+- v102: puddles on the road surface (one InstancedMesh, 240 flat blue-grey discs, static). +1 draw call.
 - v100 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
