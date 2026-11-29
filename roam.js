@@ -224,7 +224,7 @@ class Roam{
   o.rotation.set(0,0,0);o.scale.set(1,1,1);if(this.low)gm.count=0;sc3.add(pm,hm,gm);
   this.mkLights(sc3);this.mkPeds(sc3);
   // v143: Ring Road (الدائري) east of the city: 3 lanes each way, median, rails, gantry signs, 3 connectors
-  {const RX=780,RZ=700,RW=30,CJ=[2,6,9];
+  {const RX=780,RZ=795,RW=30,CJ=[2,6,9];
    this.ringX=RX;this.ringZ=RZ;this.ringCon=CJ.map(j=>({z:sc(j),hw:hwEW(j)}));
    const asph=(draw,rx,ry,wr)=>new T.MeshStandardMaterial({map:ctex(256,256,draw,rx,ry),roughness:.9,emissive:col(0x14161c),emissiveIntensity:.8,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4});
    // ring carriageway texture: 30 m across (256 px), 20 m per tile along
@@ -234,7 +234,7 @@ class Roam{
     x.fillStyle='#d8d8d0';for(const lx of[1.9+3.7,1.9+7.4,17+3.7,17+7.4])x.fillRect((lx+.2)*pxm-pxm*.1,0,.2*pxm,h*.45)};
    const rm=asph(ringTex,1,RZ*2/20);const rg=new T.PlaneGeometry(RW,RZ*2,1,70);const rr=new T.Mesh(rg,rm);rr.rotation.x=-Math.PI/2;rr.position.set(RX,.3,0);rr.name='ring143';sc3.add(rr);
    // raised median strip (x 778..782)
-   const med=new T.Mesh(new T.BoxGeometry(4,.35,RZ*2,1,1,70),new T.MeshStandardMaterial({color:col(0x6a6d70),roughness:.9}));med.position.set(RX,.35,0);sc3.add(med);
+   const med=new T.Mesh(new T.BoxGeometry(4,.35,(RZ-32)*2,1,1,64),new T.MeshStandardMaterial({color:col(0x6a6d70),roughness:.9}));med.position.set(RX,.35,0);sc3.add(med);
    // connectors: one instanced plane per avenue end, textured with centre dashes
    const ct=ctex(64,256,(x,w,h)=>{x.fillStyle='#2a2d33';x.fillRect(0,0,w,h);x.fillStyle='#e8e8e0';x.fillRect(w/2-1.5,16,3,100);x.fillRect(w/2-1.5,144,3,100)},1,1);
    const cx0=sc(NB)+HWN-2,cx1=RX-RW/2+1;
@@ -243,11 +243,11 @@ class Roam{
    const mg=new T.BufferGeometry();mg.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));mg.setAttribute('uv',new T.BufferAttribute(new Float32Array(U),2));mg.setIndex(I);mg.computeVertexNormals();
    const cim=new T.Mesh(mg,cm);cim.name='ringcon143';sc3.add(cim);
    // guard rails (instanced 10 m boxes), median both sides and outer edges
-   const rails=[];for(let z=-RZ+5;z<RZ;z+=10)for(const rx of[RX-2.1,RX+2.1,RX-RW/2-.2,RX+RW/2+.2])rails.push([rx,z]);
+   const rails=[];for(let z=-RZ+5;z<RZ;z+=10)for(const rx of[RX-2.1,RX+2.1,RX-RW/2-.2,RX+RW/2+.2]){if(rx<RX+10&&Math.abs(z)>RZ-32)continue;if(rx<RX-10&&this.ringCon.some(c=>Math.abs(z-c.z)<c.hw+6))continue;rails.push([rx,z])}
    const rim=new T.InstancedMesh(new T.BoxGeometry(.22,.7,10),new T.MeshStandardMaterial({color:col(0xb8bcc2),metalness:.5,roughness:.5}),rails.length);
    rails.forEach((p,n)=>{o3.position.set(p[0],.75,p[1]);o3.rotation.set(0,0,0);o3.scale.set(1,1,1);o3.updateMatrix();rim.setMatrixAt(n,o3.matrix)});rim.name='ringrail143';sc3.add(rim);
    // light poles in the median with two lamp heads
-   const pz=[];for(let z=-RZ+25;z<RZ;z+=50)pz.push(z);
+   const pz=[];for(let z=-RZ+25;z<RZ;z+=50)if(Math.abs(z)<RZ-32)pz.push(z);
    const pim=new T.InstancedMesh(new T.CylinderGeometry(.14,.2,9,6),new T.MeshStandardMaterial({color:col(0x6c7075),metalness:.5,roughness:.6}),pz.length);
    const lim=new T.InstancedMesh(new T.BoxGeometry(2.4,.25,.7),new T.MeshBasicMaterial({color:col(0xffe2b4)}),pz.length);
    pz.forEach((z,n)=>{o3.position.set(RX,4.8,z);o3.updateMatrix();pim.setMatrixAt(n,o3.matrix);o3.position.set(RX,9.1,z);o3.updateMatrix();lim.setMatrixAt(n,o3.matrix)});pim.name='ringpole143';lim.name='ringlamp143';sc3.add(pim,lim);
@@ -267,12 +267,36 @@ class Roam{
     LX.forEach((lx,k)=>{const dir=k<3?1:-1,v=20+(k%3)*3.2+(k>2?1.1:0),sp=RZ*2/per;for(let q=0;q<per;q++)L.push({x:lx,z0:-RZ+q*sp+(rn()-.5)*sp*.3,v:dir*v,c:rn()})});
     const pal=[[.78,.78,.8],[.9,.9,.88],[.55,.1,.1],[.12,.25,.5],[.35,.37,.4],[.75,.6,.2],[.1,.1,.12]];
     const im=new T.InstancedMesh(cg,new T.MeshStandardMaterial({vertexColors:true,roughness:.55,metalness:.3,emissive:col(0x1a1c22),emissiveIntensity:.6}),L.length);
-    L.forEach((c,n)=>im.setColorAt(n,new T.Color().setRGB(...pal[Math.floor(c.c*pal.length)]).convertSRGBToLinear()));im.name='ringcar144';im.frustumCulled=false;sc3.add(im);this.rcI=im;this.rcL=L;this.rcT=0}
+    L.forEach((c,n)=>im.setColorAt(n,new T.Color().setRGB(...pal[Math.floor(c.c*pal.length)]).convertSRGBToLinear()));im.name='ringcar144';im.frustumCulled=false;sc3.add(im);this.rcI=im;this.rcL=L;this.rcT=0;this.rcG=cg;this.rcM=im.material;this.rcP=pal}
+   // v145: north + south arms, N/S connectors, exit signs, arm traffic
+   {const mergeG=gs=>{const P=[],N=[],U=[],I=[];for(const g of gs){const b=P.length/3,pa=g.attributes.position,na=g.attributes.normal,ua=g.attributes.uv;for(let q=0;q<pa.count;q++){P.push(pa.getX(q),pa.getY(q),pa.getZ(q));N.push(na.getX(q),na.getY(q),na.getZ(q));U.push(ua.getX(q),ua.getY(q))}for(const ix of g.index.array)I.push(ix+b)}const m=new T.BufferGeometry();m.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));m.setAttribute('normal',new T.BufferAttribute(new Float32Array(N),3));m.setAttribute('uv',new T.BufferAttribute(new Float32Array(U),2));m.setIndex(I);return m};
+    const AX0=-675,AX1=RX-RW/2,AL=AX1-AX0,AC=(AX0+AX1)/2,AZ=[-780,780],AI=[2,5,8];this.ringArm={x0:AX0,x1:AX1,L:AL,z:AZ};
+    const ag=[],mg=[];for(const zc of AZ){const g=new T.PlaneGeometry(AL,RW,Math.round(AL/20),1);g.rotateX(-Math.PI/2);g.translate(AC,.3,zc);const pa=g.attributes.position,ua=g.attributes.uv;for(let q=0;q<pa.count;q++)ua.setXY(q,(pa.getZ(q)-zc)/RW+.5,(pa.getX(q)-AX0)/AL);ag.push(g);const m=new T.BoxGeometry(AL,.35,4,72,1,1);m.translate(AC,.35,zc);mg.push(m)}
+    const am=new T.Mesh(mergeG(ag),rm);am.name='ringarm145';sc3.add(am);const mm=new T.Mesh(mergeG(mg),new T.MeshStandardMaterial({color:col(0x6a6d70),roughness:.9}));mm.name='ringarmmed145';sc3.add(mm);
+    // N/S connectors
+    const cg2=[];for(const zc of AZ){const n=zc<0?-1:1,za=zc-n*14,zb=n*(sc(NB)+HWN-2),len=Math.abs(za-zb);for(const i of AI){const g=new T.PlaneGeometry(2*HWN,len,1,14);g.rotateX(-Math.PI/2);g.translate(sc(i),.3,(za+zb)/2);const ua=g.attributes.uv;for(let q=0;q<ua.count;q++)ua.setXY(q,ua.getX(q),ua.getY(q)*len/20);cg2.push(g)}}
+    const cn2=new T.Mesh(mergeG(cg2),cm);cn2.name='ringconNS145';sc3.add(cn2);
+    // arm rails
+    const R2=[];for(const zc of AZ)for(let x=AX0+5;x<AX1;x+=10)for(const dz of[-2.1,2.1,-15.2,15.2]){const city=zc<0?dz>0:dz<0;if(Math.abs(dz)>10&&city&&AI.some(i=>Math.abs(x-sc(i))<HWN+6))continue;R2.push([x,zc+dz])}
+    const ri2=new T.InstancedMesh(new T.BoxGeometry(10,.7,.22),new T.MeshStandardMaterial({color:col(0xb8bcc2),metalness:.5,roughness:.5}),R2.length);R2.forEach((p,n)=>{o3.position.set(p[0],.75,p[1]);o3.rotation.set(0,0,0);o3.updateMatrix();ri2.setMatrixAt(n,o3.matrix)});ri2.name='ringarmrail145';sc3.add(ri2);
+    // exit signs (one sign texture, instanced) on single posts
+    const eg=document.createElement('canvas');eg.width=512;eg.height=128;{const x=eg.getContext('2d');x.fillStyle='#0f5a3a';x.fillRect(0,0,512,128);x.strokeStyle='#e8efe8';x.lineWidth=8;x.strokeRect(6,6,500,116);x.fillStyle='#f4f8f4';x.textAlign='center';x.textBaseline='middle';x.font='700 62px Tahoma,Arial,sans-serif';x.fillText('مخرج  نزلة',256,44);x.font='700 36px Tahoma,Arial,sans-serif';x.fillText('Exit  \u2197  1 km',256,98)}
+    const etx=new T.CanvasTexture(eg);etx.encoding=T.sRGBEncoding;etx.anisotropy=4;
+    const SG=[];for(const c of this.ringCon)SG.push([RX-RW/2-2.5,c.z-120,Math.PI]);for(const i of AI){SG.push([sc(i)-120,-AZ[1]+16.5,-Math.PI/2]);SG.push([sc(i)+120,AZ[1]-16.5,Math.PI/2])}
+    const esm=new T.InstancedMesh(new T.PlaneGeometry(6.4,1.6),new T.MeshStandardMaterial({map:etx,emissiveMap:etx,emissive:0xffffff,emissiveIntensity:.5,roughness:.7}),SG.length),epm=new T.InstancedMesh(new T.BoxGeometry(.25,4.6,.25),new T.MeshStandardMaterial({color:col(0x8a8f95),metalness:.4,roughness:.6}),SG.length);
+    SG.forEach((s,n)=>{o3.position.set(s[0],5.2,s[1]);o3.rotation.set(0,s[2],0);o3.updateMatrix();esm.setMatrixAt(n,o3.matrix);o3.position.set(s[0],2.3,s[1]);o3.rotation.set(0,0,0);o3.updateMatrix();epm.setMatrixAt(n,o3.matrix)});esm.name='ringexit145';epm.name='ringexitP145';sc3.add(esm,epm);
+    // arm traffic
+    const L2=[],per2=this.low?10:this.coarse?15:22,rn2=mul32(145);for(const zc of AZ)for(let k=0;k<6;k++){const east=k<3,z=zc+(east?1:-1)*(3.85+3.7*(k%3)),v=(east?1:-1)*(20+(k%3)*3.2+(east?0:1.1)),sp=AL/per2;for(let q=0;q<per2;q++)L2.push({z,x0:AX0+q*sp+(rn2()-.5)*sp*.3,v,c:rn2()})}
+    const im2=new T.InstancedMesh(this.rcG,this.rcM,L2.length);L2.forEach((c,n)=>im2.setColorAt(n,new T.Color().setRGB(...this.rcP[Math.floor(c.c*this.rcP.length)]).convertSRGBToLinear()));im2.name='ringcar2_145';im2.frustumCulled=false;sc3.add(im2);this.rcI2=im2;this.rcL2=L2;
+    const Dd=this.ringD2=[];for(const zc of AZ){Dd.push([AX0,AX1+.5,zc-RW/2-.5,zc+RW/2+.5]);const n=zc<0?-1:1,zb=n*(sc(NB)+HWN-3),za=zc-n*14;for(const i of AI)Dd.push([sc(i)-HWN+.4,sc(i)+HWN-.4,Math.min(za,zb),Math.max(za,zb)])}
+    this.ringMed2=AZ.map(zc=>({x0:AX0,x1:AX1,z0:zc-2.35,z1:zc+2.35}))}
    const D=this.ringD=[[RX-RW/2-.5,RX+RW/2+.5,-RZ,RZ]];for(const c of this.ringCon)D.push([sc(NB)+HWN-3,RX,c.z-c.hw+.4,c.z+c.hw-.4]);
-   this.ringMed=[{x0:RX-2.35,x1:RX+2.35,z0:-RZ,z1:RZ}]}
+   this.ringMed=[{x0:RX-2.35,x1:RX+2.35,z0:-RZ+32,z1:RZ-32}];for(const r of this.ringD2)D.push(r);this.ringMed.push(...this.ringMed2)}
   this.bounds={x0:sc(0)-HWN-14,x1:sc(NB)+HWN-1,z0:sc(0)-HWN-14,z1:sc(NB)+HWN+14};
   {const B=this.bounds,wm=new T.MeshStandardMaterial({color:col(0x3a3d46),emissive:col(0xff7a1a),emissiveIntensity:.22,roughness:.8}),W=(cx,cz,sx,sz)=>{const m=new T.Mesh(new T.BoxGeometry(sx,1.3,sz,Math.max(1,Math.round(sx/70)),1,Math.max(1,Math.round(sz/70))),wm);m.position.set(cx,.65,cz);sc3.add(m)};
-   const w0=B.x1-B.x0+4,d0=B.z1-B.z0+4;W((B.x0+B.x1)/2,B.z0-1,w0,1.2);W((B.x0+B.x1)/2,B.z1+1,w0,1.2);W(B.x0-1,(B.z0+B.z1)/2,1.2,d0);{let zc=B.z0-2;const gs=this.ringCon.map(c=>[c.z-c.hw,c.z+c.hw]);for(const g of gs.concat([[B.z1+3,B.z1+3]])){if(g[0]-zc>.5)W(B.x1+1,(zc+g[0])/2,1.2,g[0]-zc);zc=g[1]}}
+   const w0=B.x1-B.x0+4,d0=B.z1-B.z0+4;{const gx=[2,5,8].map(i=>[sc(i)-HWN,sc(i)+HWN]);for(const zw of[B.z0-1,B.z1+1]){let xc=B.x0-2;for(const g of gx.concat([[B.x1+3,B.x1+3]])){if(g[0]-xc>.5)W((xc+g[0])/2,zw,g[0]-xc,1.2);xc=g[1]}}}
+   {const A=this.ringArm;for(const zc of A.z)W((A.x0+A.x1+30)/2,zc+(zc<0?-15.8:15.8),A.x1+30-A.x0,1.2);for(const zc of A.z)W(A.x0-.6,zc,1.2,32)}
+   W(B.x0-1,(B.z0+B.z1)/2,1.2,d0);{let zc=B.z0-2;const gs=this.ringCon.map(c=>[c.z-c.hw,c.z+c.hw]);for(const g of gs.concat([[B.z1+3,B.z1+3]])){if(g[0]-zc>.5)W(B.x1+1,(zc+g[0])/2,1.2,g[0]-zc);zc=g[1]}}
    {const RX=this.ringX,RZ=this.ringZ;W(RX+15.8,0,1.2,RZ*2+2);W(RX,-RZ-.6,32,1.2);W(RX,RZ+.6,32,1.2)}}
   {const wt2=new T.Mesh(new T.PlaneGeometry(80,NB*PITCH+300,2,18),new T.MeshStandardMaterial({color:col(0x0d2a44),roughness:.15,metalness:.4,emissive:col(0x0a2438),emissiveIntensity:.7}));wt2.rotation.x=-Math.PI/2;wt2.position.set(this.bounds.x0-52,-.01,0);sc3.add(wt2);this.nile={x:sc(0),z:sc(5)}}
  // v53: Nile bridge over the river on the desert road, plus two footbridges over the boulevard (merged into 2 meshes)
@@ -483,7 +507,10 @@ class Roam{
  right(H){return[-Math.cos(H),Math.sin(H)]}
  tlState(l){const t=(this.tlT+l.off)%32;return t<16?'ew':t<19?'ewa':t<29?'ns':'nsa'}
  rcZ(c){const Z=this.ringZ,w=((c.z0+c.v*this.rcT+Z)%(2*Z)+2*Z)%(2*Z)-Z;return w}
- ringUpd(dt){const im=this.rcI;if(!im)return;const p=this.pl;if(p.x<this.ringX-480){im.visible=false;return}im.visible=true;this.rcT+=dt;const o=this.rcO||(this.rcO=new T.Object3D()),Z=this.ringZ;this.rcL.forEach((c,n)=>{const z=this.rcZ(c),w=WR(c.x,z);o.position.set(w[0],.3,w[1]);o.rotation.set(0,c.v>0?0:Math.PI,0);const s=Math.abs(z)>Z-8?.001:1;o.scale.set(s,s,s);o.updateMatrix();im.setMatrixAt(n,o.matrix)});im.instanceMatrix.needsUpdate=true}
+ ringUpd(dt){const im=this.rcI;if(!im)return;const p=this.pl,Z=this.ringZ,n1=p.x>this.ringX-480,n2=Math.abs(p.z)>300;im.visible=n1;this.rcI2.visible=n2;if(!n1&&!n2)return;this.rcT+=dt;const o=this.rcO||(this.rcO=new T.Object3D());
+  if(n1){this.rcL.forEach((c,n)=>{const z=this.rcZ(c),w=WR(c.x,z);o.position.set(w[0],.3,w[1]);o.rotation.set(0,c.v>0?0:Math.PI,0);const s=Math.abs(z)>Z-8?.001:1;o.scale.set(s,s,s);o.updateMatrix();im.setMatrixAt(n,o.matrix)});im.instanceMatrix.needsUpdate=true}
+  if(n2){const A=this.ringArm;this.rcL2.forEach((c,n)=>{const x=this.rcX(c),w=WR(x,c.z);o.position.set(w[0],.3,w[1]);o.rotation.set(0,c.v>0?Math.PI/2:-Math.PI/2,0);const s=(x<A.x0+8||x>A.x1-8)?.001:1;o.scale.set(s,s,s);o.updateMatrix();this.rcI2.setMatrixAt(n,o.matrix)});this.rcI2.instanceMatrix.needsUpdate=true}}
+ rcX(c){const A=this.ringArm;return((c.x0+c.v*this.rcT-A.x0)%A.L+A.L)%A.L+A.x0}
  tlUpd(dt){const L=this.tl;if(!L)return;this.tlT+=dt;const o=this.tlO;
   for(const k in L){const l=L[k],st=this.tlState(l);if(st===l.st)continue;l.st=st;
    for(const s of l.sigs){const c=s.ax==='ew'?(st==='ew'?'g':st==='ewa'?'a':'r'):(st==='ns'?'g':st==='nsa'?'a':'r');
@@ -543,10 +570,13 @@ class Roam{
   for(let i=i0-1;i<=i0+1;i++)for(let j=j0-1;j<=j0+1;j++){const L=this.bl[i*100+j];if(L)for(const r of L)wrect(r)}
   if(Math.abs(p.z-sc(BLV))<6)for(const r of this.med)wrect(r);
   if(p.x<-690&&this.desR)for(const r of this.desR)wrect(r);
-  if(p.x>this.ringX-20&&this.ringMed)for(const r of this.ringMed)wrect(r);
+  if((p.x>this.ringX-20||Math.abs(p.z)>740)&&this.ringMed)for(const r of this.ringMed)wrect(r);
   const B=this.bounds;if(p.x<B.x0&&this.desR){const zr2=sc(1),D=[[-2050,-1000,-900,-120],[-1000,B.x0-1,zr2-8,zr2+8]];let ok=false;for(const q of D)if(p.x>=q[0]&&p.x<=q[1]&&p.z>=q[2]&&p.z<=q[3])ok=true;if(!ok){let bd=1e9,bx=0,bz=0;for(const q of D){const cx=cl(p.x,q[0],q[1]),cz=cl(p.z,q[2],q[3]),dd=Math.hypot(p.x-cx,p.z-cz);if(dd<bd){bd=dd;bx=cx;bz=cz}}const nx=bd>0?(bx-p.x)/bd:1,nz=bd>0?(bz-p.z)/bd:0;p.x=bx;p.z=bz;const wv=p.wv(),vin=wv[0]*nx+wv[1]*nz;if(vin<0){p.setWv(wv[0]-1.4*vin*nx,wv[1]-1.4*vin*nz);this.hit(-vin*.5)}}}
-  else if(p.x>B.x1&&this.ringD){const D=this.ringD;let ok=false;for(const q of D)if(p.x>=q[0]&&p.x<=q[1]&&p.z>=q[2]&&p.z<=q[3])ok=true;if(!ok){let bd=1e9,bx=0,bz=0;for(const q of D){const cx=cl(p.x,q[0],q[1]),cz=cl(p.z,q[2],q[3]),dd=Math.hypot(p.x-cx,p.z-cz);if(dd<bd){bd=dd;bx=cx;bz=cz}}const nx=bd>0?(bx-p.x)/bd:-1,nz=bd>0?(bz-p.z)/bd:0;p.x=bx;p.z=bz;const wv=p.wv(),vin=wv[0]*nx+wv[1]*nz;if(vin<0){p.setWv(wv[0]-1.4*vin*nx,wv[1]-1.4*vin*nz);this.hit(-vin*.5)}}}
+  else if((p.x>B.x1||p.z<B.z0||p.z>B.z1)&&this.ringD){const D=this.ringD;let ok=false;for(const q of D)if(p.x>=q[0]&&p.x<=q[1]&&p.z>=q[2]&&p.z<=q[3])ok=true;if(!ok){let bd=1e9,bx=0,bz=0;for(const q of D){const cx=cl(p.x,q[0],q[1]),cz=cl(p.z,q[2],q[3]),dd=Math.hypot(p.x-cx,p.z-cz);if(dd<bd){bd=dd;bx=cx;bz=cz}}const nx=bd>0?(bx-p.x)/bd:-1,nz=bd>0?(bz-p.z)/bd:0;p.x=bx;p.z=bz;const wv=p.wv(),vin=wv[0]*nx+wv[1]*nz;if(vin<0){p.setWv(wv[0]-1.4*vin*nx,wv[1]-1.4*vin*nz);this.hit(-vin*.5)}}}
   else if(p.x<B.x0||p.x>B.x1||p.z<B.z0||p.z>B.z1){const cx=cl(p.x,B.x0,B.x1),cz=cl(p.z,B.z0,B.z1),nx=p.x<B.x0?1:p.x>B.x1?-1:0,nz=p.z<B.z0?1:p.z>B.z1?-1:0;p.x=cx;p.z=cz;const wv=p.wv(),vin=wv[0]*nx+wv[1]*nz;if(vin<0){p.setWv(wv[0]-1.4*vin*nx,wv[1]-1.4*vin*nz);this.hit(-vin*.5)}}
+  if(this.rcL2&&Math.abs(p.z)>750)for(const c of this.rcL2){const cx=this.rcX(c);if(Math.abs(cx-p.x)>6||Math.abs(c.z-p.z)>4)continue;const vx=c.v;
+   for(const o1 of[-1.1,1.1])for(const o2 of[-1.1,1.1]){const px=p.x+sn*o1,pz=p.z+cs*o1,ax=cx+(vx>0?o2:-o2),az=c.z,ddx=px-ax,ddz=pz-az,dd=Math.hypot(ddx,ddz);
+    if(dd<1.95&&dd>.001){const nx=ddx/dd,nz=ddz/dd,ov=1.95-dd;p.x+=nx*ov*.7;p.z+=nz*ov*.7;const wv=p.wv(),vr=(wv[0]-vx)*nx+wv[1]*nz;if(vr<0){p.setWv(wv[0]-1.25*vr*nx,wv[1]-1.25*vr*nz);this.hit(-vr*.6,(px+ax)/2,(pz+az)/2)}}}}
   if(this.rcL&&p.x>this.ringX-20&&p.x<this.ringX+20)for(const c of this.rcL){const cz=this.rcZ(c);if(Math.abs(cz-p.z)>6||Math.abs(c.x-p.x)>4)continue;const vz=c.v;
    for(const o1 of[-1.1,1.1])for(const o2 of[-1.1,1.1]){const px=p.x+sn*o1,pz=p.z+cs*o1,ax=c.x,az=cz+(vz>0?o2:-o2),ddx=px-ax,ddz=pz-az,dd=Math.hypot(ddx,ddz);
     if(dd<1.95&&dd>.001){const nx=ddx/dd,nz=ddz/dd,ov=1.95-dd;p.x+=nx*ov*.7;p.z+=nz*ov*.7;const wv=p.wv(),vr=wv[0]*nx+(wv[1]-vz)*nz;if(vr<0){p.setWv(wv[0]-1.25*vr*nx,wv[1]-1.25*vr*nz);this.hit(-vr*.6,(px+ax)/2,(pz+az)/2)}}}}
@@ -669,6 +699,7 @@ pickKind(){const d=this.d;if(d.ch<CH.length&&CH[d.ch].k!=='any')return CH[d.ch].
   x.translate(S2/2,S2/2);x.rotate(-Math.PI/2-Math.atan2(Math.cos(p.h),Math.sin(p.h)));const pw=WR(p.x,p.z),W=(a,b)=>{const w=WR(a,b);return[w[0]*k,w[1]*k]};x.translate(-pw[0]*k,-pw[1]*k);
   x.strokeStyle='rgba(235,235,230,.5)';x.lineCap='butt';const poly=(ew,c0)=>{const lo=Math.max(sc(0),(ew?p.x:p.z)-R-40),hi=Math.min(sc(NB),(ew?p.x:p.z)+R+40);if(hi<=lo)return;x.beginPath();for(let t2=lo;;t2=Math.min(hi,t2+40)){const q=ew?W(t2,c0):W(c0,t2);if(t2===lo)x.moveTo(q[0],q[1]);else x.lineTo(q[0],q[1]);if(t2>=hi)break}x.stroke()};
   for(let i=0;i<=NB;i++){x.lineWidth=2*HWN*k;if(Math.abs(sc(i)-p.x)<R+30)poly(false,sc(i));x.lineWidth=2*hwEW(i)*k;if(Math.abs(sc(i)-p.z)<R+30)poly(true,sc(i))}
+  if(this.ringArm){const A=this.ringArm;x.lineCap='butt';for(const zc of A.z){if(Math.abs(zc-p.z)>R+40)continue;x.strokeStyle='rgba(235,235,230,.5)';x.lineWidth=30*k;x.beginPath();let q=W(A.x0,zc);x.moveTo(q[0],q[1]);for(let x2=A.x0+50;x2<=A.x1;x2+=50){q=W(x2,zc);x.lineTo(q[0],q[1])}q=W(A.x1,zc);x.lineTo(q[0],q[1]);x.stroke();x.strokeStyle='rgba(232,192,48,.8)';x.lineWidth=Math.max(1,3*k);x.stroke();for(const i of[2,5,8]){x.strokeStyle='rgba(235,235,230,.5)';x.lineWidth=2*HWN*k;x.beginPath();q=W(sc(i),zc);x.moveTo(q[0],q[1]);q=W(sc(i),zc<0?sc(0):sc(NB));x.lineTo(q[0],q[1]);x.stroke()}}x.fillStyle='rgba(255,255,255,.75)';if(this.rcL2&&Math.abs(Math.abs(p.z)-780)<R)for(const c of this.rcL2){const cx=this.rcX(c);if(Math.abs(cx-p.x)<R&&Math.abs(c.z-p.z)<R){const q=W(cx,c.z);x.fillRect(q[0]-1.5,q[1]-1.5,3,3)}}}
   if(this.ringX&&p.x>sc(NB)-R-60){const RX=this.ringX,RZ=this.ringZ;x.strokeStyle='rgba(235,235,230,.5)';x.lineWidth=30*k;x.beginPath();let q=W(RX,-RZ);x.moveTo(q[0],q[1]);for(let z2=-RZ+50;z2<=RZ;z2+=50){q=W(RX,z2);x.lineTo(q[0],q[1])}x.stroke();x.strokeStyle='rgba(232,192,48,.8)';x.lineWidth=Math.max(1,3*k);x.stroke();for(const c of this.ringCon){x.strokeStyle='rgba(235,235,230,.5)';x.lineWidth=2*c.hw*k;x.beginPath();q=W(sc(NB),c.z);x.moveTo(q[0],q[1]);q=W(RX,c.z);x.lineTo(q[0],q[1]);x.stroke()}x.fillStyle='rgba(255,255,255,.75)';if(this.rcL)for(const c of this.rcL){const cz=this.rcZ(c);if(Math.abs(c.x-p.x)<R&&Math.abs(cz-p.z)<R){const q=W(c.x,cz);x.fillRect(q[0]-1.5,q[1]-1.5,3,3)}}}
   if(this.tl){const pa=Math.abs(Math.sin(p.h))>Math.abs(Math.cos(p.h))?'ew':'ns';
    for(const k2 in this.tl){const l=this.tl[k2],x0=sc(l.i),z0=sc(l.j);if(Math.abs(x0-p.x)<R&&Math.abs(z0-p.z)<R){const st=this.tlState(l),go=pa==='ew'?st==='ew':st==='ns',am=pa==='ew'?st==='ewa':st==='nsa';x.fillStyle=go?'#3fe070':am?'#ffb020':'#ff4030';{const q=W(x0,z0);x.fillRect(q[0]-2,q[1]-2,4,4)}}}}
