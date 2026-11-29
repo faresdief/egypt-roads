@@ -89,4 +89,5 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - v84: rooftop neon signs (6 on the tallest towers, four words from one canvas atlas) on the tallest towers, one merged emissive mesh. +1 draw call.
 - v85: the camel caravan now walks slowly back and forth (about 0.9 m/s over 12 m, turns around at each end, small bob). +0 draw calls.
 - v86: rooftop neon signs flicker now and then (material opacity only, brief dips about every 9 s, gentle shimmer between). +0 draw calls.
-- v87 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
+- v87: strings of warm festival lights hung across 16 streets in the old district (glow points in one Points object, soft shimmer, height 6.6-8.2 m so cars pass under). +1 draw call.
+- v88 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
