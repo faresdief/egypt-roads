@@ -143,3 +143,4 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - v137: achievement for 3 minutes of clean driving (4 streak steps).
 - v138: magnet 5 s warning popup and a 10-magnets achievement.
 - v139: login streak achievements (3 days, 7 days).
+- v140: coin chain achievements (12 and 25 coins within 4 s gaps).
