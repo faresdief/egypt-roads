@@ -127,4 +127,5 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - v122: daily mission "collect N gold coins" (N=20/30/40, reward 140) added to the daily mission pool; coin pickups count toward it. No new draw calls.
 - v123: gold coins shown as small yellow dots on the minimap (only uncollected, within 240 m). No new draw calls.
 - v124: blue coin-magnet orbs (every 13th coin spot, bigger, respawn 60 s): pick one up and coins within 45 m are collected automatically for 15 s. No new draw calls.
+- v125: lifetime coin counter (d.coinsN) with two new achievements: 100 coins (+150) and 500 coins (+400). No new draw calls.
 - v100 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
