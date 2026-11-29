@@ -142,3 +142,4 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - v136: clean-driving streak bonus: every 45 s of driving without a collision pays +25, rising to +75.
 - v137: achievement for 3 minutes of clean driving (4 streak steps).
 - v138: magnet 5 s warning popup and a 10-magnets achievement.
+- v139: login streak achievements (3 days, 7 days).
