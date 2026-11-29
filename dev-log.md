@@ -109,4 +109,5 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - v104: wind-blown sand specks drifting across the road near the camera (one Points object, 140 specks). +1 draw call.
 - v105: painted lane arrows before each junction (one InstancedMesh of flat arrow shapes). +1 draw call.
 - v106: warm light pools on the road under every street lamp (one additive InstancedMesh). +1 draw call.
+- v107: pedestrians walking across the zebra crossings (one InstancedMesh, ~430 walkers, per-instance colour). +1 draw call.
 - v100 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
