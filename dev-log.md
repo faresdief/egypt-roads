@@ -160,3 +160,6 @@ East Ring Road at x=780 (z -700..700): 3 lanes each way, yellow-lined median wit
 
 ## v145 Ring Road north/south arms
 North (z=-780) and south (z=+780) arms 30 m wide (3 lanes each way, median, rails) joined to the east strip (extended to z +-795); 3 N/S connectors each (avenues 2, 5, 8); 'مخرج نزلة' exit signs on posts before each connector (east, north, south); arm traffic 264 cars (one instanced mesh, time-function positions); collision, minimap lines and dots. West end stops at x=-675 (v146: elevated viaduct over the Nile to close the loop). ~+4 draw calls.
+
+## v146 Ring Road closed (west bridge strip)
+West strip at x=-735 over the Nile: same 3+3 lanes, median, rails, poles, bridge slab and 72 piers in the water, traffic (156 cars, instanced). Arms now run x -720..765 and open into it, so the loop is closed (O). Deck is level with the road (flat physics). No exits on the west. collide(): ring clamp also covers x<B.x0 near the strip, desert-road crossing at z=-540 kept. About +8 draw calls.
