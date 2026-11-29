@@ -139,3 +139,4 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - v133: near-miss achievements (25 / 100 near passes).
 - v134: daily missions 'N near passes' and 'N drifts' in the mission pool.
 - v135: drift achievements (20 drifts, one 5 s drift).
+- v136: clean-driving streak bonus: every 45 s of driving without a collision pays +25, rising to +75.
