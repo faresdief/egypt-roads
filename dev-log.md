@@ -132,4 +132,5 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - v127: daily login gift: first session each day pays 20 جنيه x streak day (max 7 days = 140), popup after 5 s. No draw calls.
 - v128: drift bonus: a sustained slide (side speed >2.5 at speed >8) of 1.2 s or more pays about 8 جنيه per second, max 60, popup when the slide ends. No draw calls.
 - v129: checkpoint rings: a glowing pink ring (one Mesh) appears ~190 m ahead on the nearest avenue; drive through for +30 جنيه and the next one spawns. +1 draw call.
+- v130: ring streak (rings within 40 s of each other add +10 each, max +50) and a pink ring marker on the minimap. No new draw calls.
 - v100 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
