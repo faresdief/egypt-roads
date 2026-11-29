@@ -145,3 +145,4 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - v139: login streak achievements (3 days, 7 days).
 - v140: coin chain achievements (12 and 25 coins within 4 s gaps).
 - v141: rain bonus: coins pay double while it rains.
+- v142: fix: hailers and dancers are now small person figures (legs, torso, arms, head, one merged geometry); removed rolling barrels, drifting litter squares and flat spinners that looked like stray boxes and cylinders.
