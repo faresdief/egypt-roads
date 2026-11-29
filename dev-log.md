@@ -118,4 +118,5 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - v113: coloured barrels rolling along the road shoulders (one InstancedMesh, 63 barrels). +1 draw call.
 - v114: wobbling inflatable tube dancers near junction corners (one InstancedMesh, per-instance colour). +1 draw call.
 - v115: street-corner market umbrellas (pole + canopy, one InstancedMesh, per-instance colour, static). +1 draw call.
+- v116: colourful street kiosks at junction corners (one static InstancedMesh, per-instance colour/height). +1 draw call.
 - v100 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
