@@ -134,3 +134,4 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - v129: checkpoint rings: a glowing pink ring (one Mesh) appears ~190 m ahead on the nearest avenue; drive through for +30 جنيه and the next one spawns. +1 draw call.
 - v130: ring streak (rings within 40 s of each other add +10 each, max +50) and a pink ring marker on the minimap. No new draw calls.
 - v100 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
+- v131: achievements for rings (20/100) and 130 km/h top speed.
