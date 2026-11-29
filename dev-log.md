@@ -219,3 +219,6 @@ The ring corners are now quarter circles (R 150 m centre line, 30 m road) instea
 ## v160 - Minimap shows the slip lanes
 - Minimap (east ring area): connectors are drawn up to the fork (x=700) and the parallel slip lanes are drawn from the rampS samples within view. No extra draw calls (canvas only).
 - Remaining ideas: N/S arm minimap lanes, ghost-mode back-off for city cars, queue spacing recovery, Suez gantry pillar.
+
+## v161 - Traffic spacing recovery
+- roam.brk: after a queue releases, cars whose gap to the car ahead is under 80 percent of the lane's even spacing drift 10 percent slower until it recovers, so platoons spread out again (probe164: min gap 7.6 m back to 17.6 m in 60 s). Laps probe still counts a lap.
