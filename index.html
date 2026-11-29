@@ -1071,7 +1071,7 @@ this.mkLights(sc3);this.mkPeds(sc3);
 {const RX=780,RZ=630,RW=30,CJ=[2,6,9],RH=6,i0=sc3.children.length;this.ringH=RH;const mG=gs=>{const P=[],N=[],U=[],I=[];for(const g of gs){const b=P.length/3,pa=g.attributes.position,na=g.attributes.normal,ua=g.attributes.uv;for(let q=0;q<pa.count;q++){P.push(pa.getX(q),pa.getY(q),pa.getZ(q));N.push(na.getX(q),na.getY(q),na.getZ(q));U.push(ua.getX(q),ua.getY(q))}for(const ix of g.index.array)I.push(ix+b)}const m=new T.BufferGeometry();m.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));m.setAttribute('normal',new T.BufferAttribute(new Float32Array(N),3));m.setAttribute('uv',new T.BufferAttribute(new Float32Array(U),2));m.setIndex(I);return m},
 mseg=(cx,qs,w)=>qs.map(q=>{const g=new T.BoxGeometry(w,.35,q[1]-q[0],1,1,Math.max(1,Math.round((q[1]-q[0])/20)));g.translate(cx,.35,(q[0]+q[1])/2);return g});
 const cut=(lo,hi,G)=>{const o=[];let a=lo;for(const g of G){if(g[0]>a)o.push([a,Math.min(g[0],hi)]);a=Math.max(a,g[1])}if(a<hi)o.push([a,hi]);return o},gc=cs=>cs.map(c=>[c-10,c+10]);this.rcut=cut;this.rgc=gc;const GE=this.gapE=[...gc([-595,-395,-195,5,205,405,605]),[34,86]].sort((a,b)=>a[0]-b[0]);this.gapA=[...gc([-500,-300,150,350,550]),[-86,-34]].sort((a,b)=>a[0]-b[0]);this.gapW=[...gc([-395,-195,5,205,405,605]),[-550,-530]].sort((a,b)=>a[0]-b[0]);
-this.ringX=RX;this.ringZ=RZ;this.ringCon=CJ.map(j=>({z:sc(j),hw:hwEW(j)}));
+this.ringX=RX;this.ringZ=RZ;this.ringCon=CJ.map(j=>({z:sc(j),hw:hwEW(j),sh:(j===9?-1:1)*(j===2?1:j===6?1:1)*(sc(j)>0&&j!==6?-45:45)}));this.conX0=sc(NB)+HWN+18;this.conZ=(c,x)=>{const t=Math.min(1,Math.max(0,(x-this.conX0)/(RX-RW/2+1-this.conX0))),a=.3;return c.z+c.sh*((t<a?t*t/(2*a):t-a/2)/(1-a/2))};
 const asph=(draw,rx,ry,wr)=>new T.MeshStandardMaterial({map:ctex(256,256,draw,rx,ry),roughness:.9,emissive:col(0x14161c),emissiveIntensity:.8,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4});
 // ring carriageway texture: 30 m across (256 px), 20 m per tile along
 const pxm=256/RW,ringTex=(x,w,h)=>{x.fillStyle='#2a2d33';x.fillRect(0,0,w,h);for(let q=0;q<900;q++){x.fillStyle='rgba('+(q%2?'255,255,255':'0,0,0')+',.035)';x.fillRect(Math.random()*w,Math.random()*h,2,2)}
@@ -1085,7 +1085,7 @@ const med=new T.Mesh(mG(mseg(RX,cut(-RZ,RZ,GE),4)),new T.MeshStandardMaterial({c
 const ct=ctex(64,256,(x,w,h)=>{x.fillStyle='#2a2d33';x.fillRect(0,0,w,h);x.fillStyle='#e8e8e0';x.fillRect(w/2-1.5,16,3,100);x.fillRect(w/2-1.5,144,3,100)},1,1);
 const cx0=sc(NB)+HWN-2,cx1=RX-RW/2+1;
 const cm=new T.MeshStandardMaterial({map:ct,roughness:.9,emissive:col(0x14161c),emissiveIntensity:.8,polygonOffset:true,polygonOffsetFactor:-5,polygonOffsetUnits:-5});
-const o3=new T.Object3D(),P=[],U=[],I=[];this.ringCon.forEach(c=>{const g=new T.PlaneGeometry(cx1-cx0,2*c.hw,14,1);g.rotateX(-Math.PI/2);g.translate((cx0+cx1)/2,.3,c.z);const pa=g.attributes.position,ua=g.attributes.uv,b=P.length/3;for(let q=0;q<pa.count;q++){P.push(pa.getX(q),.3+RH*Math.min(1,Math.max(0,(pa.getX(q)-cx0)/(cx1-cx0))),pa.getZ(q));U.push(ua.getY(q),ua.getX(q)*((cx1-cx0)/20))}for(const ix of g.index.array)I.push(ix+b)});
+const o3=new T.Object3D(),P=[],U=[],I=[];this.ringCon.forEach(c=>{const g=new T.PlaneGeometry(cx1-cx0,2*c.hw,24,1);g.rotateX(-Math.PI/2);g.translate((cx0+cx1)/2,.3,c.z);const pa=g.attributes.position,ua=g.attributes.uv,b=P.length/3;for(let q=0;q<pa.count;q++){P.push(pa.getX(q),.3+RH*Math.min(1,Math.max(0,(pa.getX(q)-cx0)/(cx1-cx0))),pa.getZ(q)+this.conZ(c,pa.getX(q))-c.z);U.push(ua.getY(q),ua.getX(q)*((cx1-cx0)/20))}for(const ix of g.index.array)I.push(ix+b)});
 const mg=new T.BufferGeometry();mg.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));mg.setAttribute('uv',new T.BufferAttribute(new Float32Array(U),2));mg.setIndex(I);mg.computeVertexNormals();
 const cim=new T.Mesh(mg,cm);cim.name='ringcon143';sc3.add(cim);
 // guard rails (instanced 10 m boxes), median both sides and outer edges
@@ -1204,11 +1204,11 @@ const im5=new T.InstancedMesh(this.rcG,this.rcM,L5.length);L5.forEach((c,n)=>im5
 {const PL=[];for(let z=-620;z<=620;z+=40)PL.push([RX-11,z],[RX+11,z]);for(const zc of[-780,780])for(let x=-575;x<=620;x+=40)PL.push([x,zc-11],[x,zc+11]);for(const a of ARC)for(let i=0;i<6;i++){const f=a[2]+(i+.5)/6*AP;for(const o of[-11,11])PL.push([a[0]+(AR+o)*Math.cos(f),a[1]+(AR+o)*Math.sin(f)])}
 const pi5=new T.InstancedMesh(new T.BoxGeometry(2.6,RH-.3,2.6),new T.MeshStandardMaterial({color:col(0x5a5d62),roughness:.9}),PL.length);PL.forEach((p,n)=>{o5.rotation.set(0,0,0);o5.position.set(p[0],(RH-.3)/2-.03,p[1]);o5.updateMatrix();pi5.setMatrixAt(n,o5.matrix)});pi5.name='ringpillar153';pi5.frustumCulled=false;sc3.add(pi5);
 const SK=[],sk=(x0,z0,x1,z1,hw,ya,yb)=>{const dx=x1-x0,dz=z1-z0,L=Math.hypot(dx,dz),nx=-dz/L,nz=dx/L;for(const s2 of[-1,1]){const ox=nx*hw*s2,oz=nz*hw*s2;SK.push([x0+ox,z0+oz,x1+ox,z1+oz,ya,yb])}};
-for(const c of this.ringCon)sk(666,c.z,766,c.z,c.hw,.3,RH+.3);for(const i of[2,5,8])for(const n of[-1,1])sk(sc(i),n*666,sc(i),n*766,HWN,.3,RH+.3);sk(795.5,60,895.5,60,25,RH+.3,.3);sk(-60,-795.5,-60,-895.5,25,RH+.3,.3);
+for(const c of this.ringCon)for(let k=0;k<10;k++){const xa=666+k*10,xb=xa+10;sk(xa,this.conZ(c,xa),xb,this.conZ(c,xb),c.hw,.3+RH*k/10,.3+RH*(k+1)/10)}for(const i of[2,5,8])for(const n of[-1,1])sk(sc(i),n*666,sc(i),n*766,HWN,.3,RH+.3);sk(795.5,60,895.5,60,25,RH+.3,.3);sk(-60,-795.5,-60,-895.5,25,RH+.3,.3);
 const SP=[],SI=[];for(const k of SK){const b=SP.length/3;SP.push(k[0],-.03,k[1],k[0],k[4],k[1],k[2],k[5],k[3],k[2],-.03,k[3]);SI.push(b,b+1,b+2,b,b+2,b+3)}
 const sg2=new T.BufferGeometry();sg2.setAttribute('position',new T.BufferAttribute(new Float32Array(SP),3));sg2.setIndex(SI);sg2.computeVertexNormals();const sk2=new T.Mesh(sg2,new T.MeshStandardMaterial({color:col(0x7a7e84),roughness:.9,side:T.DoubleSide}));sk2.name='ringskirt153';sk2.frustumCulled=false;sc3.add(sk2)}
 }
-const D=this.ringD=[[RX-RW/2-.5,RX+RW/2+.5,-RZ,RZ]];for(const c of this.ringCon)D.push([sc(NB)+HWN-3,RX,c.z-c.hw+.4,c.z+c.hw-.4]);
+const D=this.ringD=[[RX-RW/2-.5,RX+RW/2+.5,-RZ,RZ]];for(const c of this.ringCon){const xa=sc(NB)+HWN-3;D.push([xa,this.conX0,c.z-c.hw+.4,c.z+c.hw-.4]);for(let x=this.conX0;x<RX;x+=4){const xb=Math.min(RX,x+4),z0=Math.min(this.conZ(c,x),this.conZ(c,xb)),z1=Math.max(this.conZ(c,x),this.conZ(c,xb));D.push([x,xb,z0-c.hw+.4,z1+c.hw-.4])}}
 this.ringMed=this.rcut(-RZ,RZ,this.gapE).map(q=>({x0:RX-2.35,x1:RX+2.35,z0:q[0],z1:q[1]}));for(const r of this.ringD2)D.push(r);this.ringMed.push(...this.ringMed2,...this.ringMed3);for(let i=i0;i<sc3.children.length;i++){const m=sc3.children[i],nm=m.name||'';if(/^hwy|^ringcon143$|^ringconNS145$|^ringwestpier146$|153$/.test(nm))continue;m.position.y+=RH}S.HY=(x,z)=>this.hY(x,z)}
 this.bounds={x0:sc(0)-HWN-14,x1:sc(NB)+HWN-1,z0:sc(0)-HWN-14,z1:sc(NB)+HWN+14};
 {const B=this.bounds,wm=new T.MeshStandardMaterial({color:col(0x3a3d46),emissive:col(0xff7a1a),emissiveIntensity:.22,roughness:.8}),W=(cx,cz,sx,sz)=>{const m=new T.Mesh(new T.BoxGeometry(sx,1.3,sz,Math.max(1,Math.round(sx/70)),1,Math.max(1,Math.round(sz/70))),wm);m.position.set(cx,.65,cz);sc3.add(m)};
@@ -1431,7 +1431,7 @@ if(x<-719&&x>-751&&z>=-630&&z<=630)return H;
 for(const a of this.ringArcs){const dx=x-a[0],dz=z-a[1];if(dx*a[3]>0&&dz*a[4]>0){const r=Math.hypot(dx,dz);if(r>134&&r<166)return H}}
 if(x>795.5&&Math.abs(z-60)<26)return H*Math.max(0,1-(x-795.5)/100);
 if(z<-795.5&&Math.abs(x+60)<26)return H*Math.max(0,1-(-795.5-z)/100);
-if(x>=666&&x<=766){for(const c of this.ringCon)if(Math.abs(z-c.z)<c.hw)return H*Math.min(1,(x-666)/100)}
+if(x>=666&&x<=766){for(const c of this.ringCon)if(Math.abs(z-this.conZ(c,x))<c.hw)return H*Math.min(1,(x-666)/100)}
 if(Math.abs(z)>=666&&Math.abs(z)<=766){for(const i of[2,5,8])if(Math.abs(x-sc(i))<HWN)return H*Math.min(1,(Math.abs(z)-666)/100)}
 return 0}
 arcCar(c){const a=this.ringArcs[c.ai],AR=this.ringAR,L=AR*Math.PI/2,u=((c.a0+c.v*this.rcT)%L+L)%L,f=a[2]+(c.fw?u:L-u)/AR,cf=Math.cos(f),sf=Math.sin(f),sg=c.fw?1:-1;return[a[0]+c.r*cf,a[1]+c.r*sf,-sf*sg,cf*sg,u,L]}

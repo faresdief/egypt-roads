@@ -186,3 +186,8 @@ The ring corners are now quarter circles (R 150 m centre line, 30 m road) instea
 - Ring loop lifted 6 m on piers/pillars; climbing ramps on connectors and on the Alexandria/Suez highway starts (skirt walls on ramps).
 - New height support: roam.hY(x,z) drives player/agent car y and camera. Car does not pitch on ramps; skid fx stay at ground level.
 - +2 draw calls. Next: angled merge ramps + small right-turn slip onto highways.
+
+## v154 - Angled merge on-ramps (east side)
+- The three east connectors (z -420, 60, 420) now bend about 33 degrees over the last ~72 m and meet the raised ring at an angle instead of 90 degrees (roam.conZ). Road mesh, collision (stepped 4 m rects), height (hY) and ramp skirts all follow the bend.
+- Probe160: every sample inside the bent road is clear, every sample outside is blocked. Draw calls unchanged.
+- Remaining: north/south connectors still meet the ring at 90 degrees; small right-turn slip onto Alexandria/Suez highways.
