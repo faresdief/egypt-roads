@@ -175,3 +175,6 @@ Time trial on the Suez (east) and Alexandria (north) highways: enter the highway
 
 ## v150 Ring Road crossings
 The medians were continuous collision walls on all four sides, so you could not reach the opposite carriageway. Added 20 m U-turn/crossing gaps every ~200 m (east 7+Suez, north/south arms 6 each, west strip 6+Pyramids), in the visual median, median rails and collision. Probe: crossing the median at each gap is clear (only edge nudges), non-gap controls are blocked. Draw calls unchanged.
+
+## v151 Wide highways
+Alexandria and Suez highways widened from 3+3 to 6+6 lanes (50 m, was 30 m): new lane texture, rails, gantries, signs (18 m wide), end gates, minimap width, ring outer walls/median gaps opened to the new mouth (86 m wide), collision clamp. Traffic doubled to 576 cars (still one instanced mesh, 24 per lane, speeds 24 to 32 m/s). Probe: lateral scans at 3 distances open exactly across the 51 m road, long drives down the centre and both mouths are clear, draw calls unchanged.
