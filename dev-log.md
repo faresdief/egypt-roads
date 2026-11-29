@@ -205,3 +205,8 @@ The ring corners are now quarter circles (R 150 m centre line, 30 m road) instea
 ## v157 - Parallel slip lanes (north/south ring connectors)
 - The six N/S connectors (x -420, -60, 300 on both arms) use the same fork-and-curve parallel slip lane layout as v156 (replaced the v155 bend). Shared lists rampS/rampD/rampSK. Probe163: 1062 lane samples all clear, trunks clear, outside blocked. Laps probe still counts a lap.
 - Remaining: Alexandria/Suez highway entries; traffic braking.
+
+## v158 - Parallel slip lanes onto Alexandria and Suez highways
+- Each highway now has two slip lanes (one each side of its mouth, so entrance and exit): they start beside the ring's outer edge (deck height), run ~70 m parallel to the ring, then curve (R=80) outward and merge into the 6+6 highway at a shallow angle, tapering to nothing inside the highway. Their height follows the highway start ramp so they meet it. The ring's outer wall was opened along the lane section (z -115..235 on the east, x -235..115 on the north).
+- Probe163: 1290 lane samples clear. Laps probe still counts a lap. Note: straight through-travel from a city connector into the ring is blocked at the fork (x=700 / |z|=700) by design since v156; use the lanes.
+- Remaining: traffic braking.
