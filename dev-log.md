@@ -79,4 +79,5 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - v74: occasional shooting star (one sprite, streaks across the upper sky for ~1 s every 12-28 s). +1 draw call.
 - v75: blinking red aviation beacon on top of the Cairo Tower (one glow sprite, blinks about every 2 s). +1 draw call.
 - v76: soft clouds drifting in the night sky (26 soft puffs in one Points object, follows the camera, spins very slowly). +1 draw call.
-- v77 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
+- v77: red blinking roof beacons on the tallest towers (buildings 66 m and up, one Points object, offset blink from the Cairo Tower beacon). +1 draw call.
+- v78 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
