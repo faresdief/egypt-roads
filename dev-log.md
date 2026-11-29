@@ -191,3 +191,8 @@ The ring corners are now quarter circles (R 150 m centre line, 30 m road) instea
 - The three east connectors (z -420, 60, 420) now bend about 33 degrees over the last ~72 m and meet the raised ring at an angle instead of 90 degrees (roam.conZ). Road mesh, collision (stepped 4 m rects), height (hY) and ramp skirts all follow the bend.
 - Probe160: every sample inside the bent road is clear, every sample outside is blocked. Draw calls unchanged.
 - Remaining: north/south connectors still meet the ring at 90 degrees; small right-turn slip onto Alexandria/Suez highways.
+
+## v155 - Angled merge on-ramps (north/south)
+- The N/S connectors (x -420, -60, 300, both arms) now bend about 33 degrees over their last ~73 m (roam.conN) and meet the raised ring arms at an angle. Mesh, stepped collision rects, hY and skirts follow the bend.
+- Probe161: inside the bent road 0 blocked, outside blocked. Draw calls unchanged.
+- Remaining: small right-turn slip onto Alexandria/Suez highways.
