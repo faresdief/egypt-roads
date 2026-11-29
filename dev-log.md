@@ -157,3 +157,6 @@ East Ring Road at x=780 (z -700..700): 3 lanes each way, yellow-lined median wit
 
 ## v144 Ring Road traffic
 156 instanced cars (one draw call, 26 per lane, 6 lanes, 20-27 m/s, right-hand traffic, positions are a pure function of time so they never stop), only updated when the player is within 480 m of the ring; player collision; minimap dots. Cars fade out (scale 0) at the ends of the strip and reappear at the other end.
+
+## v145 Ring Road north/south arms
+North (z=-780) and south (z=+780) arms 30 m wide (3 lanes each way, median, rails) joined to the east strip (extended to z +-795); 3 N/S connectors each (avenues 2, 5, 8); 'مخرج نزلة' exit signs on posts before each connector (east, north, south); arm traffic 264 cars (one instanced mesh, time-function positions); collision, minimap lines and dots. West end stops at x=-675 (v146: elevated viaduct over the Nile to close the loop). ~+4 draw calls.
