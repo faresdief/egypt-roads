@@ -210,3 +210,8 @@ The ring corners are now quarter circles (R 150 m centre line, 30 m road) instea
 - Each highway now has two slip lanes (one each side of its mouth, so entrance and exit): they start beside the ring's outer edge (deck height), run ~70 m parallel to the ring, then curve (R=80) outward and merge into the 6+6 highway at a shallow angle, tapering to nothing inside the highway. Their height follows the highway start ramp so they meet it. The ring's outer wall was opened along the lane section (z -115..235 on the east, x -235..115 on the north).
 - Probe163: 1290 lane samples clear. Laps probe still counts a lap. Note: straight through-travel from a city connector into the ring is blocked at the fork (x=700 / |z|=700) by design since v156; use the lanes.
 - Remaining: traffic braking.
+
+## v159 - Traffic braking on ring, arms, highways
+- Ring (east, west, N/S arms), highway and corner-arc cars were pure functions of time. Added roam.brk(): each lane car has a static leader (same-speed lanes keep order); a car slows smoothly (starts at 16 m, stops at ~3 m gap) for the car ahead or, on ring/arm/highway lanes, for the player standing within 2.4 m of its lane. Implemented by shifting the car's phase, so no new objects, no draw calls.
+- Probe164: player parked in a ring lane: the cars stop about 7 m (centre to centre) in front, followers queue at >=7.6 m, they resume when the player leaves. Laps probe still counts a lap.
+- Not changed: city agent cars already brake for the player and cars ahead (agStep); they still enter 'ghost' mode after a 3.5 s stall. Corner arcs brake car-to-car only. Queues stay bunched after releasing (no relaxation yet).
