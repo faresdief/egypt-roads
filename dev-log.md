@@ -131,4 +131,5 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - v126: near-miss bonus: passing within ~2-3.5 m of traffic at speed (>7) pays +4 جنيه (3 s cooldown). No new draw calls.
 - v127: daily login gift: first session each day pays 20 جنيه x streak day (max 7 days = 140), popup after 5 s. No draw calls.
 - v128: drift bonus: a sustained slide (side speed >2.5 at speed >8) of 1.2 s or more pays about 8 جنيه per second, max 60, popup when the slide ends. No draw calls.
+- v129: checkpoint rings: a glowing pink ring (one Mesh) appears ~190 m ahead on the nearest avenue; drive through for +30 جنيه and the next one spawns. +1 draw call.
 - v100 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
