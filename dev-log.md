@@ -122,4 +122,5 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - v117: kerbside market stalls along block sides (one static InstancedMesh, per-instance colour/height). +1 draw call.
 - v118: street-corner sign boards on poles (one static InstancedMesh, per-instance colour). +1 draw call.
 - v119: spinning cross-arm pinwheel poles at street corners (one InstancedMesh, per-instance colour, CPU spin). +1 draw call.
+- v120: gameplay: collectible gold coins along the avenues (+5 each, respawn after 30 s, one InstancedMesh, only coins within 150 m shown). +1 draw call.
 - v100 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
