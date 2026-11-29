@@ -84,4 +84,5 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - v79: stars twinkle (the 700 stars are split into two Points objects that fade in opposite phase over about 3.7 s). +1 draw call.
 - v80: moonlit glints on the Nile (900 small points on the water, one additive Points object, gentle pulse). +1 draw call.
 - v81: Egyptian flag on a pole at the top of the Cairo Tower (one plane, waves gently). +1 draw call.
-- v82 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
+- v82: small flags on the opera, mosque, taxi hub and airport tower (four quads merged into one mesh, static). +1 draw call.
+- v83 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
