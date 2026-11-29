@@ -163,3 +163,6 @@ North (z=-780) and south (z=+780) arms 30 m wide (3 lanes each way, median, rail
 
 ## v146 Ring Road closed (west bridge strip)
 West strip at x=-735 over the Nile: same 3+3 lanes, median, rails, poles, bridge slab and 72 piers in the water, traffic (156 cars, instanced). Arms now run x -720..765 and open into it, so the loop is closed (O). Deck is level with the road (flat physics). No exits on the west. collide(): ring clamp also covers x<B.x0 near the strip, desert-road crossing at z=-540 kept. About +8 draw calls.
+
+## v147 Highways
+Two 2.2 km highways: Alexandria desert road north from the north arm at x=-60 (z -795..-3000) and Suez road east from the east strip at z=60 (x 795..3000). 3+3 lanes, median, rails, poles; gantry signs (Alexandria 220 km / Suez 134 km / Cairo return), speed-limit signs every 500 m (decor), welcome gates with end walls, 288 instanced cars (one mesh, time-function positions, 25-31 m/s), collisions, minimap. Four draw calls (road, furniture, signs, cars). Distances on signs are the real-world ones; the roads are short.
