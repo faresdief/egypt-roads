@@ -95,4 +95,5 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - v90: steam rising from street vents at about 30 intersections (4 soft puffs each in one Points object, rise 5.5 m and fade, CPU-updated). +1 draw call.
 - v91: pedestrians strolling along the sidewalks (about 90 simple figures in one InstancedMesh, each walks back and forth along one block side at 0.7-1.4 m/s, small bob). +1 draw call.
 - v92: fireflies along the Giza sand road (160 yellow-green points near the ground in one Points object, each wanders and twinkles on its own beat). +1 draw call.
-- v93 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
+- v93: lit Ferris wheel on the west bank of the Nile (96 rim lights, 12 spokes and 12 coloured gondolas as glow points in one Points object, radius 34 m, turns once in about 52 s). +1 draw call.
+- v94 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
