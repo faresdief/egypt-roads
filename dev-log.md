@@ -169,3 +169,9 @@ Two 2.2 km highways: Alexandria desert road north from the north arm at x=-60 (z
 
 ## v148 Laps + entrance fix
 Ring lap counter (sector tracking E,N,W,S,E), achievements lap1/lap5/lap20, daily mission 'lap', rewards +150 first lap then +60. Fix: ring medians were collision walls blocking the Pyramids desert road (west strip, z=-540) and the Alexandria/Suez highway mouths; medians now have gaps (visual and collision). Measured ring surface y=0.3 vs ground -0.03 (ground level). No draw-call change.
+
+## v149 Highway speed-run
+Time trial on the Suez (east) and Alexandria (north) highways: enter the highway mouth at speed to start, reach the far end (2.1 km) within 75 s. Reward 150 + 4 per spare second; progress popups every 20 s; cancels if you leave the road or turn back. Achievements hw1 (finish) and hw60 (under 60 s), daily mission 'hw', best time saved. Logic only, no new geometry, draw calls unchanged.
+
+## v150 Ring Road crossings
+The medians were continuous collision walls on all four sides, so you could not reach the opposite carriageway. Added 20 m U-turn/crossing gaps every ~200 m (east 7+Suez, north/south arms 6 each, west strip 6+Pyramids), in the visual median, median rails and collision. Probe: crossing the median at each gap is clear (only edge nudges), non-gap controls are blocked. Draw calls unchanged.
