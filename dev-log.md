@@ -138,3 +138,4 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - v132: daily mission 'pass N rings' added to the mission pool.
 - v133: near-miss achievements (25 / 100 near passes).
 - v134: daily missions 'N near passes' and 'N drifts' in the mission pool.
+- v135: drift achievements (20 drifts, one 5 s drift).
