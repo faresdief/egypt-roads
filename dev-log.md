@@ -92,4 +92,5 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - v87: strings of warm festival lights hung across 16 streets in the old district (glow points in one Points object, soft shimmer, height 6.6-8.2 m so cars pass under). +1 draw call.
 - v88: drifting sand dust over the Giza plateau (140 soft tan points in one Points object, slow wind drift with a gentle rise and fall, wraps inside a 200x120 m box). +1 draw call.
 - v89: a flock of 36 pigeons circling over the old district (one Points object, slow orbits at 15-24 m with a wing-beat bob). +1 draw call.
-- v90 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
+- v90: steam rising from street vents at about 30 intersections (4 soft puffs each in one Points object, rise 5.5 m and fade, CPU-updated). +1 draw call.
+- v91 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
