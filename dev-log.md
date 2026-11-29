@@ -99,4 +99,5 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - v94: lit cruise boat sailing along the Nile (deck windows, hull lamps, mast and red stern light, about 60 glow points in one Points object, 5 m/s, wraps far away at the ends). +1 draw call.
 - v95: paper scraps tumbling along the streets (450 small flat quads in one InstancedMesh, each drifts 1.2-3 m/s along a street edge, hops and tumbles, scales in and out so it never pops). +1 draw call.
 - v96: moths fluttering around the street lamps (about 1500 small bright points in one Points object, three per lamp on every third lamp, only lamps within 150 m of the camera are updated). +1 draw call.
-- v97 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
+- v97: stray cats trotting along the curbs (about 70 small orange boxes in one InstancedMesh, each walks a block side back and forth with eased pauses at the ends and a tiny bob). +1 draw call.
+- v98 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
