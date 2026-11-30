@@ -324,3 +324,7 @@ The ring corners are now quarter circles (R 150 m centre line, 30 m road) instea
 ## v182 (roadmap v202): Suez city
 - New merged mesh `suezcity182` at the east end of the Suez highway (x 2620..2975): two rows of mid-rise buildings each side, set back 66 m or more from the road centre, a Suez Canal strip and two port cranes behind the end gate (x 3030..3140). One draw call, about 2k triangles.
 - Honest limits: buildings and cranes have no collision (they sit off the road, but a car driven off the highway can pass through them). The highway end gate still blocks the road. Only visible at the far end of the highway, so spawn view is unchanged.
+
+## v183 (roadmap v203): Alexandria city
+- New merged mesh `alexcity183` at the north end of the Alexandria highway (z -2620..-2975): two rows of lighter mid-rise buildings each side, a sea strip and corniche wall behind the end gate, and a small fort with a lighthouse tower in the middle of it (a simple stand-in for Qaitbay, not a model of it). One draw call.
+- Honest limits: no collision on buildings or fort; the end gate still blocks the road; night lighting is dim.

@@ -1214,6 +1214,18 @@ SB(70,.3,720,3085,.05,60,[.1,.35,.6]);SB(8,.6,720,3045,.2,60,[.75,.68,.52]);SB(8
 for(const sd of[-1,1]){const zc=60+sd*110;for(const l of[-9,9]){SB(1.4,34,1.4,3040,17,zc+l,[.8,.14,.1]);SB(1.4,34,1.4,3130,17,zc+l,[.8,.14,.1])}SB(100,2,22,3085,34,zc,[.85,.85,.85]);SB(2,16,2,3085,26,zc,[.8,.14,.1])}
 const cg=new T.BufferGeometry();cg.setAttribute('position',new T.BufferAttribute(new Float32Array(SP),3));cg.setAttribute('normal',new T.BufferAttribute(new Float32Array(SN2),3));cg.setAttribute('color',new T.BufferAttribute(new Float32Array(SO),3));
 const cm=new T.Mesh(cg,new T.MeshStandardMaterial({vertexColors:true,roughness:.85,metalness:0,emissive:col(0x14120c),emissiveIntensity:.5}));cm.name='suezcity182';sc3.add(cm)}
+// v183: Alexandria city at the north end of the Alexandria highway (merged, like v182)
+{const SP=[],SN2=[],SO=[],rs=mul32(203),SB=(w,hh,d,x,y,z,c)=>{const g=new T.BoxGeometry(w,hh,d).toNonIndexed();g.translate(x,y,z);const pa=g.attributes.position,na=g.attributes.normal;for(let q=0;q<pa.count;q++){SP.push(pa.getX(q),pa.getY(q),pa.getZ(q));SN2.push(na.getX(q),na.getY(q),na.getZ(q));SO.push(c[0],c[1],c[2])}};
+const PAL=[[.9,.88,.8],[.95,.93,.88],[.82,.78,.68],[.86,.8,.72],[.72,.78,.84],[.92,.84,.7]];
+for(const sd of[-1,1])for(let row=0;row<2;row++)for(let z=-2620-row*9;z>-2975;){const d=13+rs()*8,w=15+rs()*9,hh=row?16+rs()*22:9+rs()*14,c=PAL[Math.floor(rs()*PAL.length)],xc=-60+sd*(66+row*38+w/2);
+SB(w,hh,d,xc,hh/2,z-d/2,c);SB(w+.8,.9,d+.8,xc,hh+.45,z-d/2,[c[0]*.65,c[1]*.65,c[2]*.65]);
+for(let y=4;y<hh-2;y+=4.5)SB(w+.12,1.3,d+.12,xc,y,z-d/2,[.22,.27,.34]);
+z-=d+4+rs()*8}
+// Mediterranean strip behind the end gate, a corniche wall and a lighthouse fort
+SB(720,.3,70,-60,.05,-3085,[.08,.38,.62]);SB(720,.6,8,-60,.2,-3045,[.85,.8,.68]);
+SB(30,12,30,-60,6,-3105,[.8,.72,.55]);SB(18,8,18,-60,16,-3105,[.84,.76,.6]);SB(8,26,8,-60,33,-3105,[.9,.86,.74]);SB(5,5,5,-60,48.5,-3105,[1,.9,.5])
+const cg=new T.BufferGeometry();cg.setAttribute('position',new T.BufferAttribute(new Float32Array(SP),3));cg.setAttribute('normal',new T.BufferAttribute(new Float32Array(SN2),3));cg.setAttribute('color',new T.BufferAttribute(new Float32Array(SO),3));
+const am=new T.Mesh(cg,new T.MeshStandardMaterial({vertexColors:true,roughness:.85,metalness:0,emissive:col(0x14120c),emissiveIntensity:.5}));am.name='alexcity183';sc3.add(am)}
 // traffic
 const LH=[],perH=this.low?10:this.coarse?16:24,rnh=mul32(147);HW.forEach((h,hi)=>{const L=h.hi-h.lo;for(let k=0;k<12;k++){const ob=k<6,l=(ob?1:-1)*(3.85+3.7*(k%6)),v=(ob?h.out:-h.out)*(24+(k%6)*1.6+(ob?0:1)),sp=L/perH;for(let q=0;q<perH;q++)LH.push({hi,l,a0:h.lo+q*sp+(rnh()-.5)*sp*.3,v,c:rnh()})}});
 const imH=new T.InstancedMesh(this.rcG,this.rcM,LH.length);LH.forEach((c,n)=>imH.setColorAt(n,new T.Color().setRGB(...this.rcP[Math.floor(c.c*this.rcP.length)]).convertSRGBToLinear()));imH.name='hwycars147';imH.frustumCulled=false;sc3.add(imH);this.hwI=imH;this.hwL=LH;
