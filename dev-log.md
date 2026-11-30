@@ -272,3 +272,9 @@ The ring corners are now quarter circles (R 150 m centre line, 30 m road) instea
 - Cause 1: the ring's west deck height (6 m) applied to the whole deck footprint, including the Pyramids road that passes underneath at z=-540. The car was lifted to deck height under the ring. The road corridor (+-9.6 m) now stays at ground level.
 - Cause 2: the west median gap was only 20 m wide, and its ends caught a car that drifted to the road edge. The gap is now 80 m wide (z -580..-500), visual and collision.
 - Drive test with a touch-like bot along the road: median contacts 139 to 0. Remaining contacts are the normal road-edge walls of the 16 m corridor.
+
+## v172 (west ring passable at the Pyramids road crossing)
+- Fares: on the ring itself near the Pyramids road he could not pass and crashed.
+- Cause: the Pyramids road corridor (z -549..-531) is clamped to +-8 m of the road for any car at the west ring's x range, and v171 dropped the ring's height to 0 inside the corridor. A car ON the ring deck therefore hit an invisible wall across the ring at z=-548/-532 and was dropped to ground height.
+- Fix: the game now tracks whether the car is on the ring deck (entered the deck footprint outside the road corridor). A car on the deck keeps deck height (6 m) across the crossing and skips the road-corridor clamp and the bridge wall rects. A car coming along the road stays on the ground and under the ring.
+- Touch-like bot driving the ring through z=-540, both directions, 30 runs: before 30/30 stopped near z=-533; after 26/30 pass, the others are random-jerk runs. Traces show hY 6 across the crossing.
