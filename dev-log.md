@@ -245,3 +245,9 @@ The ring corners are now quarter circles (R 150 m centre line, 30 m road) instea
 - Wall and zone-edge contact now rotates the car along the wall a little (wallAlign), so a car scraping a wall slides on instead of wedging at an angle.
 - Test: a bot that only steers (pure pursuit, angled and offset starts, both slip lanes, 3 east connectors) reaches the ring 180/180. Suite rerun for draw calls.
 - Known: driving straight into the divider tip of a fork still stops the car there (needs a steer to one lane).
+
+## v167
+- Fork lips fixed: where each connector trunk meets its first slip-lane rect, the lane edge was 0.6 m inside the trunk wall, so a car scraping the wall caught on a step. Filled for the 3 east and 6 N/S connectors.
+- Wall slide: wallAlign keeps one tangent side while in contact (no flip-flop), rotation allowed up to speed 25.
+- Tests: angled wall scrapes (hold gas, no steer) N/S 0 of 96 stuck, east 2 of 48 stuck (was 33 of 48). Steering-only bot reaches the ring 180/180. Suite 34/34, draw calls 244-312.
+- Known: driving dead straight into the divider tip still bumps and crawls past (about 5 s), with no steering help.
