@@ -301,3 +301,10 @@ The ring corners are now quarter circles (R 150 m centre line, 30 m road) instea
 ## v178 (roadmap items 197 and 198)
 - Item 197: car colours already exist (paint swatches in the workshop, saved per car), so no change.
 - Item 198: free-roam has a new "صورة" button in the right-hand tools column. It captures the current game frame (no HUD) as a PNG: the phone share sheet when available, otherwise a file download. Capture happens right after the frame is rendered, so there is no extra render and no draw-call change.
+
+## v179 (roadmap items 199 and 200) - ramp tip pocket fix and regression
+- Found by the city bot (hold gas, then reverse and steer like a player): the tapered end of the slip lanes made a row of small 6 m high height blocks about 3 m apart with gaps under 1 m, a pocket where a car at street level (e.g. around x 429, z -759) got jammed and could not reverse out. The tiny tip blocks (lane half width under 1.9 m) are no longer added to the deck height list, so there is no pocket. The visible ramp mesh is unchanged.
+- Before and after, same seeds 5 to 10 (420 drives): 4 real wedges (car moved under 3 m after 3 reverse and steer tries) before, 1 after (near x 360, z 599, not yet investigated, probably another spot).
+- Item 199: the main menu already has the options (manual gearbox, ABS, TCS, steering assist, low quality, tilt steering, invert tilt), mute works in game, and quality.js auto-scales render quality. Steering sensitivity was not added because it would change the driving feel. No code change for that item.
+- Item 200 regression on this build (390px, touch-style bots): suite 34/34, draw calls 245 to 265; fork bot 0 stuck of 180; ring laps 8 of 8 (both directions, 4 start points); taxi jobs 12 of 12.
+- Roadmap v173 to v200 summary: v173 road name pill (real-map, cancelled), v174 minimap marker outline, v175 Pyramids car park bays, v176 real-map edge lines (cancelled mode), v177 lighter first install, v178 screenshot button, v179 ramp tip pocket fix. The other items were checked and were already fine or already built.
