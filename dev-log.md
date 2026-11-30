@@ -256,3 +256,8 @@ The ring corners are now quarter circles (R 150 m centre line, 30 m road) instea
 - Safety net (stuckNet): if the gas is held and the car moves less than 3.5 m in 1.6 s inside a ring fork zone, it hops 9 m along the nearer slip lane at speed 8 and shows a short popup. Outside forks it only helps when the car has not moved 1.2 m, is almost stopped and just touched a wall: it pushes it 3 m off the wall and along it.
 - Touch-like test: gas held, taps of 0.1-0.35 s at random plus pursuit steering, 180 starts (3 east connectors, offsets -6..6, angles -0.3..0.3, both lanes): 0 stay stuck (8 before the net). Angled scrapes: east 0/48, N/S 1/96 (a building).
 - Tried an open gore ramp between the lanes (hY + mesh + collision). The ring embankment visuals did not match, so I removed it. Divider tip is unchanged.
+
+## v169 (fork junction rebuilt without divider)
+- Fares: the white divider/gore at the ring fork still blocked him. The gore between the two slip lanes is now a real road surface (one mesh, same height as the lanes), with matching ground height and collision. No divider, no tip, no step: the connector opens into one wide road that splits into the two slip lanes.
+- Fork-zone teleport hop in stuckNet removed (the road never moves the car). Only the generic wall-push remains.
+- Touch-like bot 0/180 stuck. Angled scrapes: N/S 1/96 (a building), east 1/48 (traffic on ring).
