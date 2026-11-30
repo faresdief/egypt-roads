@@ -289,3 +289,6 @@ The ring corners are now quarter circles (R 150 m centre line, 30 m road) instea
 
 ## v175 (roadmap item 181) - Pyramids car park bays
 - The Pyramids car park (circle at x -1345 beside the Pyramids road) now has painted parking bay lines on both sides of the road: one flat transparent plane (canvas texture), no collision, road corridor left clear. Gate with the "الأهرامات" board, palms, lamps, Sphinx and pyramids were already there and are unchanged. Real site layout was not traced from a map, this is a small visual touch only.
+
+## v176 (roadmap item 183) - real-map edge lines
+- Real-map mode: wide roads now have thin white edge lines next to the existing centre line. Same merged mesh, no extra draw calls, no collision change. Kerbs were skipped (bridges already have parapets; plain kerbs would change the look).
