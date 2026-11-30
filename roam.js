@@ -410,6 +410,8 @@ class Roam{
       CY(27,27,18,LX,9,LZ,GR,28);CY(27.4,27.4,1,LX,18.3,LZ,[.3,.3,.32],28);
       tl(38,1.6,LX,24,LZ,[.78,.8,.82],0,.32);tl(30,.3,LX,24.9,LZ,GL,0,.32);
       SB(10,12,3,LX,6,LZ+28,GL);SB(8,.6,10,LX,.6,LZ+34,[.5,.5,.5])}
+     // v193: corniche street lamps on the sea-side kerb, merged into the city mesh (no extra draw calls)
+     for(let lx=-380;lx<=280;lx+=30){if(Math.abs(lx-200)<26)continue;SB(.3,7,.3,lx,3.5,-3042.5,[.25,.26,.3]);SB(1.8,.4,1.2,lx,7.2,-3042.5,[1,.92,.55]);SB(.25,.25,2.2,lx,6.8,-3041.5,[.25,.26,.3])}
      const cg=new T.BufferGeometry();cg.setAttribute('position',new T.BufferAttribute(new Float32Array(SP),3));cg.setAttribute('normal',new T.BufferAttribute(new Float32Array(SN2),3));cg.setAttribute('color',new T.BufferAttribute(new Float32Array(SO),3));
      const am=new T.Mesh(cg,new T.MeshStandardMaterial({vertexColors:true,roughness:.85,metalness:0,emissive:col(0x14120c),emissiveIntensity:.5}));am.name='hwyalexcity183';sc3.add(am);
      {const qc=document.createElement('canvas');qc.width=512;qc.height=128;const x=qc.getContext('2d');x.fillStyle='#8a5a1c';x.fillRect(0,0,512,128);x.strokeStyle='#f4f8f4';x.lineWidth=8;x.strokeRect(6,6,500,116);x.fillStyle='#f4f8f4';x.textAlign='center';x.textBaseline='middle';x.font='700 62px Tahoma,Arial,sans-serif';x.fillText('قلعة قايتباي',256,46);x.font='700 34px Tahoma,Arial,sans-serif';x.fillText('Qaitbay Citadel',256,96);

@@ -370,3 +370,6 @@ The ring corners are now quarter circles (R 150 m centre line, 30 m road) instea
 
 ## v192 Alexandria fuel stations
 - Two stations in Alexandria: ES street (-170,-2800) and corniche (60,-3028), same orange marker, sign and refuel as the others, and shown on the minimap. Fare flow in Alexandria re-checked (a headless run boarded after about 14 s, the game just runs slow there).
+
+## v193 Corniche street lamps
+- Traffic in Alexandria was skipped: city and highway traffic are tied to the grid and highway descriptors, a new system would add draw calls and collision risk. Instead: 21 street lamps along the sea-side kerb of the corniche, merged into the city mesh (no extra draw calls). Not drivable area, no collision.
