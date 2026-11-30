@@ -320,3 +320,7 @@ The ring corners are now quarter circles (R 150 m centre line, 30 m road) instea
 - Accepted links: watch?v=, youtu.be/, shorts/embed/live, playlist?list=, watch?v=...&list=..., on youtube.com, m.youtube.com, music.youtube.com and youtu.be. Anything else is refused with a message. The built-in radio is turned off while YouTube plays.
 - Limits (YouTube rules and browsers): the player stays visible at 216x216 with nothing drawn over it while playing; phones usually need a tap on the player to start; playback normally stops when the screen locks or the app is in the background; videos that block embedding are skipped in a playlist (up to 5 in a row) or reported; private playlists do not load; needs internet.
 - Tested here: link parsing (10 cases), panel layout at 390px, the "can't load YouTube" path (network blocked in the test browser), close. Real playback was NOT tested: the test browser cannot reach YouTube. Untested on a real phone.
+
+## v182 (roadmap v202): Suez city
+- New merged mesh `suezcity182` at the east end of the Suez highway (x 2620..2975): two rows of mid-rise buildings each side, set back 66 m or more from the road centre, a Suez Canal strip and two port cranes behind the end gate (x 3030..3140). One draw call, about 2k triangles.
+- Honest limits: buildings and cranes have no collision (they sit off the road, but a car driven off the highway can pass through them). The highway end gate still blocks the road. Only visible at the far end of the highway, so spawn view is unchanged.

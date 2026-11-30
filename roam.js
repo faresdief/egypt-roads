@@ -358,6 +358,18 @@ class Roam{
      S(16,2,h.w,fa-h.out*10-h.out*.9,0,8.4,ry,h);
      for(let a=ra+h.out*500;Math.abs(a-ra)<Math.abs(fa-ra)-60;a+=h.out*500)S(1.8,1.8,3,a,27.4,2.6,ry,h)}
     const sm=new T.Mesh(mergeG(SGs),new T.MeshStandardMaterial({map:sTx,emissiveMap:sTx,emissive:0xffffff,emissiveIntensity:.5,roughness:.7}));sm.name='hwysign147';sc3.add(sm);
+    // v182: Suez city at the east end of the Suez highway (one merged vertex-coloured mesh)
+    {const SP=[],SN2=[],SO=[],rs=mul32(202),SB=(w,hh,d,x,y,z,c)=>{const g=new T.BoxGeometry(w,hh,d).toNonIndexed();g.translate(x,y,z);const pa=g.attributes.position,na=g.attributes.normal;for(let q=0;q<pa.count;q++){SP.push(pa.getX(q),pa.getY(q),pa.getZ(q));SN2.push(na.getX(q),na.getY(q),na.getZ(q));SO.push(c[0],c[1],c[2])}};
+     const PAL=[[.78,.7,.55],[.85,.82,.74],[.7,.62,.5],[.88,.86,.82],[.62,.7,.78],[.8,.66,.5]];
+     for(const sd of[-1,1])for(let row=0;row<2;row++)for(let x=2620+row*9;x<2975;){const w=13+rs()*8,d=15+rs()*9,hh=row?16+rs()*22:9+rs()*14,c=PAL[Math.floor(rs()*PAL.length)],zc=60+sd*(66+row*38+d/2);
+      SB(w,hh,d,x+w/2,hh/2,zc,c);SB(w+.8,.9,d+.8,x+w/2,hh+.45,zc,[c[0]*.62,c[1]*.62,c[2]*.62]);
+      for(let y=4;y<hh-2;y+=4.5)SB(w+.12,1.3,d+.12,x+w/2,y,zc,[.2,.24,.3]);
+      x+=w+4+rs()*8}
+     // Suez Canal strip behind the end gate, and a port crane
+     SB(70,.3,720,3085,.05,60,[.1,.35,.6]);SB(8,.6,720,3045,.2,60,[.75,.68,.52]);SB(8,.6,720,3125,.2,60,[.75,.68,.52]);
+     for(const sd of[-1,1]){const zc=60+sd*110;for(const l of[-9,9]){SB(1.4,34,1.4,3040,17,zc+l,[.8,.14,.1]);SB(1.4,34,1.4,3130,17,zc+l,[.8,.14,.1])}SB(100,2,22,3085,34,zc,[.85,.85,.85]);SB(2,16,2,3085,26,zc,[.8,.14,.1])}
+     const cg=new T.BufferGeometry();cg.setAttribute('position',new T.BufferAttribute(new Float32Array(SP),3));cg.setAttribute('normal',new T.BufferAttribute(new Float32Array(SN2),3));cg.setAttribute('color',new T.BufferAttribute(new Float32Array(SO),3));
+     const cm=new T.Mesh(cg,new T.MeshStandardMaterial({vertexColors:true,roughness:.85,metalness:0,emissive:col(0x14120c),emissiveIntensity:.5}));cm.name='suezcity182';sc3.add(cm)}
     // traffic
     const LH=[],perH=this.low?10:this.coarse?16:24,rnh=mul32(147);HW.forEach((h,hi)=>{const L=h.hi-h.lo;for(let k=0;k<12;k++){const ob=k<6,l=(ob?1:-1)*(3.85+3.7*(k%6)),v=(ob?h.out:-h.out)*(24+(k%6)*1.6+(ob?0:1)),sp=L/perH;for(let q=0;q<perH;q++)LH.push({hi,l,a0:h.lo+q*sp+(rnh()-.5)*sp*.3,v,c:rnh()})}});
     const imH=new T.InstancedMesh(this.rcG,this.rcM,LH.length);LH.forEach((c,n)=>imH.setColorAt(n,new T.Color().setRGB(...this.rcP[Math.floor(c.c*this.rcP.length)]).convertSRGBToLinear()));imH.name='hwycars147';imH.frustumCulled=false;sc3.add(imH);this.hwI=imH;this.hwL=LH;
