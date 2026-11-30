@@ -292,3 +292,8 @@ The ring corners are now quarter circles (R 150 m centre line, 30 m road) instea
 
 ## v176 (roadmap item 183) - real-map edge lines
 - Real-map mode: wide roads now have thin white edge lines next to the existing centre line. Same merged mesh, no extra draw calls, no collision change. Kerbs were skipped (bridges already have parapets; plain kerbs would change the look).
+
+## v177 (roadmap items 194 and 195) - lighter first install
+- Item 194: scene audit at the free-roam spawn (795 meshes, about 400k triangles before culling, 333 draw calls). Triangles are spread over many small instanced props with no single large contributor, so any cut would change the look. No change.
+- Item 195: the service worker no longer precaches og-image.jpg (social preview only) and realmap-data.json (228 KB, only used by the cancelled real-map mode). First install downloads about 340 KB less. Both are still cached on first use if ever requested, and the game shell, three.js and index.html are cached as before.
+- ROADMAP.md updated: real-map mode cancelled, remaining items are main game only.
