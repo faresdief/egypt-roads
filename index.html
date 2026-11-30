@@ -1698,11 +1698,15 @@ clearJob(){const j=this.job;if(j){if(j.mk)this.scene.remove(j.mk);if(j.mk2)this.
 pickKind(){const d=this.d;if(d.ch<CH.length&&CH[d.ch].k!=='any')return CH[d.ch].k;const x=Math.random();if(x<.36)return'fare';if(x<.51)return'rush';if(x<.63)return'gentle';if(x<.73)return'tour';if(x<.85)return'delivery';if(x<.92)return'rescue';if(x<.96)return d.lvl>=2?'vip':'fare';return d.lvl>=3?'airport':'fare'}
 lmarks(){const o=[];for(const[l,n]of[[this.tower,'برج القاهرة'],[this.opera,'دار الأوبرا'],[this.gez,'نادي الجزيرة'],[this.mosque,'الجامع'],[this.hub,'موقف التاكسي'],...(this.sts||[]).map(q=>[q,'بنزينة']),[this.shop,'الورشة'],[this.airpt,'المطار'],[this.pyr,'الأهرامات'],[this.nile,'كورنيش النيل']]){if(!l)continue;const q=this.nearNode(l.x,l.z);o.push({x:sc(q.i),z:sc(q.j),n})}return o}
 setMk(c,pos,r){if(this.job.mk)this.scene.remove(this.job.mk);const m=this.mkMarker(c,r||9),w=WR(pos.x,pos.z);m.position.set(w[0],0,w[1]);this.scene.add(m);this.job.mk=m}
-newJob(){const p=this.pl,k=this.pickKind(),pu=this.randPoint(p.x,p.z,140,420),dr=this.randPoint(pu.x,pu.z,320,880);let dist=Math.abs(pu.x-dr.x)+Math.abs(pu.z-dr.z),name=k==='delivery'?'طلب مطعم':pick(NAMES);
+alexPts(){return[{x:-200,z:-3028,ew:1,sd:1},{x:0,z:-3028,ew:1,sd:1},{x:250,z:-3028,ew:1,sd:1},{x:-250,z:-2900,ew:0,sd:1},{x:130,z:-2900,ew:0,sd:1},{x:-300,z:-2800,ew:1,sd:1},{x:200,z:-2800,ew:1,sd:1},{x:200,z:-3100,ew:1,sd:1}]}
+newJob(){const p=this.pl;let k=this.pickKind();const inAlex=p.z<-2760&&p.x>-420&&p.x<320;let pu,dr;
+if(inAlex){if(k!=='fare'&&k!=='rush'&&k!=='gentle'&&k!=='tour')k='fare';const A=this.alexPts().sort(()=>Math.random()-.5);pu=A.find(q=>Math.hypot(q.x-p.x,q.z-p.z)>60)||A[0];dr=A.find(q=>q!==pu&&Math.hypot(q.x-pu.x,q.z-pu.z)>150)||A.find(q=>q!==pu)}
+else{pu=this.randPoint(p.x,p.z,140,420);dr=this.randPoint(pu.x,pu.z,320,880)}
+let dist=Math.abs(pu.x-dr.x)+Math.abs(pu.z-dr.z),name=k==='delivery'?'طلب مطعم':pick(NAMES);
 if(k==='vip')name=pick(VIPS);
 if(k==='airport'&&this.airpt){const q=this.nearNode(this.airpt.x,this.airpt.z);dr.x=sc(q.i);dr.z=sc(q.j);dist=Math.abs(pu.x-dr.x)+Math.abs(pu.z-dr.z)}
 const j={kind:k,stage:'pickup',pu,dr,dist,name,crash:0,dmg0:0,fail:0,wps:[],wi:0};
-if(k==='tour'){const L=this.lmarks().sort(()=>Math.random()-.5).slice(0,2);let q=pu,s=0;for(const w of L){s+=Math.abs(q.x-w.x)+Math.abs(q.z-w.z);q=w}s+=Math.abs(q.x-dr.x)+Math.abs(q.z-dr.z);j.wps=L;dist=s;j.dist=s}
+if(k==='tour'){const L=(inAlex?[{x:200,z:-3100,n:'قلعة قايتباي'},{x:-300,z:-3028,n:'مكتبة الإسكندرية'}]:this.lmarks()).sort(()=>Math.random()-.5).slice(0,2);let q=pu,s=0;for(const w of L){s+=Math.abs(q.x-w.x)+Math.abs(q.z-w.z);q=w}s+=Math.abs(q.x-dr.x)+Math.abs(q.z-dr.z);j.wps=L;dist=s;j.dist=s}
 j.tmax=k==='rush'?dist/11+12:k==='tour'?dist/8+35:k==='delivery'?dist/9.5+16:k==='rescue'?dist/9.5+18:k==='vip'?dist/11+14:k==='airport'?dist/8+35:dist/9+20;
 j.mk=this.mkMarker(k==='rescue'?0xffc040:0x30ff80,8);j.mk.position.set(pu.x,0,pu.z);this.scene.add(j.mk);
 if(k!=='delivery'){const pp=this.mkPerson(k==='vip'?0xf2b705:pick([0x3a6ea5,0xa5483a,0x4a8a4a,0x8a6ab0,0xd0a030]));const side=pu.sd,px2=pu.x+(pu.ew?0:side*3.3),pz2=pu.z+(pu.ew?side*3.3:0),pw=WR(px2,pz2);pp.position.set(pw[0],0,pw[1]);pp.rotation.y=pu.ew?(pu.sd>0?Math.PI:0):(pu.sd>0?-Math.PI/2:Math.PI/2);j.pp=pp;this.scene.add(pp)}
