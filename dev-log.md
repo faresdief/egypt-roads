@@ -337,3 +337,6 @@ The ring corners are now quarter circles (R 150 m centre line, 30 m road) instea
 - New: two Ring Road stations, east ring outer lanes at (788,-170) and west ring outer lanes at (-743,200), same beam and sign (post at the deck edge, sign above the road). No walls: the car just stops in its lane. Refuel logic shared with the old stations.
 - New: minimap shows an orange square with a white dot for all 5 stations (clamped to the edge of the minimap when far, like the Pyramids marker).
 - Tested: teleport + fuelStep at all 5 stations fills the tank (30% to 100%, coins 200 to 158) and the car is not moved. Limit: driving-in by hand on the ring not bot-tested; no collision objects were added.
+
+## v185: fuel burn halved
+- fuelStep divisor 5500 to 11000. One full tank was about 5.5 km of driving (18.2% per km), now about 11 km (9.1% per km, measured 9.09%/km holding gas). At about 210 km/h flat out that is roughly 95 s before and 190 s after. Upgrades still scale it (fcap). Refuel price unchanged (0.6 EGP per percent).
