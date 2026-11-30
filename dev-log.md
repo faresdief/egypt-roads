@@ -346,3 +346,7 @@ The ring corners are now quarter circles (R 150 m centre line, 30 m road) instea
 - Fee: crossing the plaza line in any lane takes 5 EGP, once per crossing. With under 5 coins you pass free ("عدّيت ببلاش"). No speed forcing, no steering help, no collision objects.
 - Test (traffic removed so the bot is not blocked by cars): hold-gas bot in all 12 lanes, both directions, coins 100 and 0: 48 of 48 passed, 0 damage, no stall; fee 5 exactly once with 100 coins, 0 with 0 coins. With normal traffic the bot starting from rest can rear-end slower cars, which is the existing highway behaviour.
 - Limit: booths are visual only (a car can clip through a booth); the toll also triggers if you cross the line in reverse.
+
+## v187: fix floating cities and toll plaza
+- Bug found while preparing the drivable Alexandria: the ring block lifts every scene object created after it by 6 m (the raised ring) unless its name starts with "hwy". My v182 Suez city, v183 Alexandria city and v186 toll plaza meshes were not named that way, so they floated 6 m above the ground (plaza booths and canopy 6 m above the road). Renamed to hwy* (hwysuezcity182, hwyalexcity183, hwytollplaza186, hwytollsign186). Checked y offsets now 0 (sign 8.2 = its own height).
+- Lesson: any new object near the highways must have a name starting with "hwy".
