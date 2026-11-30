@@ -1229,7 +1229,7 @@ for(const off of ew?[r[2]+.7,r[3]-.7]:[r[0]+.7,r[1]-.7]){for(let t=Math.min(L2,H
 for(let t=Math.min(L2,H2)+4;t<Math.max(L2,H2)-4;t+=10){const px=ew?t:cx,pz=ew?cz:t;if(inR(px,pz,i))continue;ew?SB(4,.02,.3,px,.34,pz,YLL):SB(.3,.02,4,px,.34,pz,YLL)}}
 else{for(const off of[-24,24])for(let t=r[2];t<r[3];t+=6)SB(.3,.02,6,-60+off,.34,t+3,WHL)}});
 // blocks of buildings between the streets: [x0,x1,zTop,zBottom]
-const BK=[[-395,-264,-2814,-3012],[-236,-91,-2814,-3012],[-29,116,-2814,-3012],[144,295,-2814,-3012],[-395,-91,-2620,-2786],[-29,295,-2620,-2786]];
+const BK=[[-236,-91,-2814,-3012],[-29,116,-2814,-3012],[144,295,-2814,-3012],[-395,-91,-2620,-2786],[-29,295,-2620,-2786]];
 for(const b of BK){for(let x=b[0];x<b[1]-13;){const w=14+rs()*8;if(x+w>b[1])break;for(let z=b[2];z>b[3]+13;){const d=14+rs()*8;if(z-d<b[3])break;const hh=9+rs()*rs()*34,c=PAL[Math.floor(rs()*PAL.length)],xc=x+w/2,zc=z-d/2;
 SB(w,hh,d,xc,hh/2,zc,c);SB(w+.8,.9,d+.8,xc,hh+.45,zc,[c[0]*.65,c[1]*.65,c[2]*.65]);
 for(let y=4;y<hh-2;y+=4.5)SB(w+.12,1.3,d+.12,xc,y,zc,[.22,.27,.34]);
@@ -1248,11 +1248,21 @@ for(let t=-H+1.5;t<=H;t+=3.2){SB(1.5,1.6,1.5,FX+t,8.8,FZ-H,SAND2);if(Math.abs(t)
 for(const sx of[-1,1])for(const sz of[-1,1]){CY(5.5,5.8,14,FX+sx*H,7,FZ+sz*H,SAND,8);CY(5.8,5.8,1.2,FX+sx*H,14.6,FZ+sz*H,SANDD,8);CY(4.2,4.2,2,FX+sx*H,15.6,FZ+sz*H,SAND2,8)}
 SB(22,14,22,FX,7,FZ,SAND);SB(22.6,1,22.6,FX,14.5,FZ,SANDD);SB(13,10,13,FX,20,FZ,SAND2);SB(13.6,.8,13.6,FX,25.4,FZ,SANDD);
 CY(4.2,3.6,12,FX,31.8,FZ,SAND2,8);CY(4.6,4.6,.8,FX,38.2,FZ,SANDD,8);CY(2.3,2.3,3.2,FX,40.2,FZ,[1,.88,.4],8);CY(0,2.8,2.6,FX,43.1,FZ,SANDD,8)}
+// v190: Bibliotheca Alexandrina in the west block: granite drum, tilted disc roof, glass wall, plaza
+{const LX=-330,LZ=-2915,GR=[.42,.42,.44],GL=[.35,.55,.62],tl=(r,hh,x,y,z,c,rx,rz)=>{const g=new T.CylinderGeometry(r,r,hh,28).toNonIndexed();g.rotateX(rx);g.rotateZ(rz);g.translate(x,y,z);const pa=g.attributes.position,na=g.attributes.normal;for(let q=0;q<pa.count;q++){SP.push(pa.getX(q),pa.getY(q),pa.getZ(q));SN2.push(na.getX(q),na.getY(q),na.getZ(q));SO.push(c[0],c[1],c[2])}};
+SB(120,.2,176,LX,.2,LZ,[.7,.68,.62]);
+CY(27,27,18,LX,9,LZ,GR,28);CY(27.4,27.4,1,LX,18.3,LZ,[.3,.3,.32],28);
+tl(38,1.6,LX,24,LZ,[.78,.8,.82],0,.32);tl(30,.3,LX,24.9,LZ,GL,0,.32);
+SB(10,12,3,LX,6,LZ+28,GL);SB(8,.6,10,LX,.6,LZ+34,[.5,.5,.5])}
 const cg=new T.BufferGeometry();cg.setAttribute('position',new T.BufferAttribute(new Float32Array(SP),3));cg.setAttribute('normal',new T.BufferAttribute(new Float32Array(SN2),3));cg.setAttribute('color',new T.BufferAttribute(new Float32Array(SO),3));
 const am=new T.Mesh(cg,new T.MeshStandardMaterial({vertexColors:true,roughness:.85,metalness:0,emissive:col(0x14120c),emissiveIntensity:.5}));am.name='hwyalexcity183';sc3.add(am);
 {const qc=document.createElement('canvas');qc.width=512;qc.height=128;const x=qc.getContext('2d');x.fillStyle='#8a5a1c';x.fillRect(0,0,512,128);x.strokeStyle='#f4f8f4';x.lineWidth=8;x.strokeRect(6,6,500,116);x.fillStyle='#f4f8f4';x.textAlign='center';x.textBaseline='middle';x.font='700 62px Tahoma,Arial,sans-serif';x.fillText('قلعة قايتباي',256,46);x.font='700 34px Tahoma,Arial,sans-serif';x.fillText('Qaitbay Citadel',256,96);
 const qt=new T.CanvasTexture(qc);qt.encoding=T.sRGBEncoding;qt.anisotropy=4;const qs=new T.Mesh(new T.PlaneGeometry(12,3),new T.MeshBasicMaterial({map:qt,fog:false}));qs.position.set(176,6.5,-3011);qs.rotation.y=-Math.PI/2;qs.name='hwyqaitbaysign189';sc3.add(qs);
-const qp=new T.Mesh(new T.BoxGeometry(.4,6,.4),new T.MeshStandardMaterial({color:0x444444}));qp.position.set(176,3,-3011);qp.name='hwyqaitbaypost189';sc3.add(qp)}}
+const qp=new T.Mesh(new T.BoxGeometry(.4,6,.4),new T.MeshStandardMaterial({color:0x444444}));qp.position.set(176,3,-3011);qp.name='hwyqaitbaypost189';sc3.add(qp)}
+{const bc=document.createElement('canvas');bc.width=512;bc.height=128;const x=bc.getContext('2d');x.fillStyle='#8a5a1c';x.fillRect(0,0,512,128);x.strokeStyle='#f4f8f4';x.lineWidth=8;x.strokeRect(6,6,500,116);x.fillStyle='#f4f8f4';x.textAlign='center';x.textBaseline='middle';x.font='700 56px Tahoma,Arial,sans-serif';x.fillText('مكتبة الإسكندرية',256,46);x.font='700 32px Tahoma,Arial,sans-serif';x.fillText('Bibliotheca Alexandrina',256,96);
+const bt=new T.CanvasTexture(bc);bt.encoding=T.sRGBEncoding;bt.anisotropy=4;const bs=new T.Mesh(new T.PlaneGeometry(12,3),new T.MeshBasicMaterial({map:bt,fog:false}));bs.position.set(-300,6.5,-3011);bs.rotation.y=Math.PI/2;bs.name='hwybibsign190';sc3.add(bs);
+const bp=new T.Mesh(new T.BoxGeometry(.4,6,.4),new T.MeshStandardMaterial({color:0x444444}));bp.position.set(-300,3,-3011);bp.name='hwybibpost190';sc3.add(bp)}
+}
 // v186: Alexandria toll plaza (كارتة), visual only: low islands and booths between the lanes, no walls across any lane
 {const SP=[],SN2=[],SO=[],ZT=-2450,LX=-60,SB=(w,hh,d,x,y,z,c)=>{const g=new T.BoxGeometry(w,hh,d).toNonIndexed();g.translate(x,y,z);const pa=g.attributes.position,na=g.attributes.normal;for(let q=0;q<pa.count;q++){SP.push(pa.getX(q),pa.getY(q),pa.getZ(q));SN2.push(na.getX(q),na.getY(q),na.getZ(q));SO.push(c[0],c[1],c[2])}};
 const YL=[.95,.8,.1],WH=[.92,.92,.9],BL=[.1,.3,.55],DK=[.12,.14,.18];
