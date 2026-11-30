@@ -185,6 +185,12 @@ class Roam{
    for(const sz of[-6.2,6.2]){const p=new T.Mesh(new T.BoxGeometry(1.8,9,1.8),stone);p.position.set(gx,4.5,zr+sz);sc3.add(p);dR.push({x0:gx-1.1,z0:zr+sz-1.1,x1:gx+1.1,z1:zr+sz+1.1})}
    const gb=new T.Mesh(new T.BoxGeometry(.9,3.2,14),gm);gb.position.set(gx,10,zr);gb.material=[stone,stone,stone,stone,gm,gm];sc3.add(gb);
    const gb2=new T.Mesh(new T.PlaneGeometry(14,3.2),gm);gb2.position.set(gx+.5,10,zr);gb2.rotation.y=Math.PI/2;sc3.add(gb2);const gb3=gb2.clone();gb3.position.set(gx-.5,10,zr);gb3.rotation.y=-Math.PI/2;sc3.add(gb3);
+   // v175: painted parking bays beside the road at the Pyramids car park (one flat transparent plane)
+   {const pc=document.createElement('canvas');pc.width=512;pc.height=384;const q=pc.getContext('2d');q.strokeStyle='rgba(235,235,225,.85)';q.lineWidth=3;const K=512/40;
+    for(const [y0,y1] of[[0.5*K+(15-15)*K,0],[0,0]]){}
+    for(const [za,zb] of[[-15,-9.5],[9.5,15]]){const ya=(za+15)*K,yb=(zb+15)*K;q.beginPath();q.moveTo(0,za<0?yb:ya);q.lineTo(512,za<0?yb:ya);q.stroke();for(let i=0;i<=14;i++){const xx=2+i*(508/14);q.beginPath();q.moveTo(xx,ya);q.lineTo(xx,yb);q.stroke()}}
+    const pt=new T.CanvasTexture(pc);pt.encoding=T.sRGBEncoding;const pmt=new T.MeshStandardMaterial({map:pt,emissiveMap:pt,emissive:0xffffff,emissiveIntensity:.35,roughness:1,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-6});
+    const pk=new T.Mesh(new T.PlaneGeometry(40,30),pmt);pk.rotation.x=-Math.PI/2;pk.position.set(-1345,.3,zr);sc3.add(pk)}
    // palms and lamps along the road
    const trm=new T.MeshStandardMaterial({color:col(0x5a4328),roughness:.9}),lfm=new T.MeshStandardMaterial({color:col(0x2f5a2c),roughness:.8,emissive:col(0x0c1c0c),emissiveIntensity:.4}),lamp=new T.MeshBasicMaterial({color:col(0xffd27a)});
    for(let q=0;q<14;q++)for(const sz of[-8.5,8.5]){const px=gx-30-q*(280/13),h=5.5+(q%2)*1.2;const tr=new T.Mesh(new T.CylinderGeometry(.22,.34,h,5),trm);tr.position.set(px,h/2,zr+sz);sc3.add(tr);
