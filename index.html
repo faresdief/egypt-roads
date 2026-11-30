@@ -1070,7 +1070,7 @@ this.mkLights(sc3);this.mkPeds(sc3);
 // v143: Ring Road (الدائري) east of the city: 3 lanes each way, median, rails, gantry signs, 3 connectors
 {const RX=780,RZ=630,RW=30,CJ=[2,6,9],RH=6,i0=sc3.children.length;this.ringH=RH;const mG=gs=>{const P=[],N=[],U=[],I=[];for(const g of gs){const b=P.length/3,pa=g.attributes.position,na=g.attributes.normal,ua=g.attributes.uv;for(let q=0;q<pa.count;q++){P.push(pa.getX(q),pa.getY(q),pa.getZ(q));N.push(na.getX(q),na.getY(q),na.getZ(q));U.push(ua.getX(q),ua.getY(q))}for(const ix of g.index.array)I.push(ix+b)}const m=new T.BufferGeometry();m.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));m.setAttribute('normal',new T.BufferAttribute(new Float32Array(N),3));m.setAttribute('uv',new T.BufferAttribute(new Float32Array(U),2));m.setIndex(I);return m},
 mseg=(cx,qs,w)=>qs.map(q=>{const g=new T.BoxGeometry(w,.35,q[1]-q[0],1,1,Math.max(1,Math.round((q[1]-q[0])/20)));g.translate(cx,.35,(q[0]+q[1])/2);return g});
-const cut=(lo,hi,G)=>{const o=[];let a=lo;for(const g of G){if(g[0]>a)o.push([a,Math.min(g[0],hi)]);a=Math.max(a,g[1])}if(a<hi)o.push([a,hi]);return o},gc=cs=>cs.map(c=>[c-10,c+10]);this.rcut=cut;this.rgc=gc;const GE=this.gapE=[...gc([-595,-395,-195,5,205,405,605]),[-15,135],[-495,-345],[345,495]].sort((a,b)=>a[0]-b[0]);this.gapA=[...gc([-500,-300,150,350,550]),[-210,90],[-495,-345],[225,375]].sort((a,b)=>a[0]-b[0]);this.gapW=[...gc([-395,-195,5,205,405,605]),[-550,-530]].sort((a,b)=>a[0]-b[0]);
+const cut=(lo,hi,G)=>{const o=[];let a=lo;for(const g of G){if(g[0]>a)o.push([a,Math.min(g[0],hi)]);a=Math.max(a,g[1])}if(a<hi)o.push([a,hi]);return o},gc=cs=>cs.map(c=>[c-10,c+10]);this.rcut=cut;this.rgc=gc;const GE=this.gapE=[...gc([-595,-395,-195,5,205,405,605]),[-15,135],[-495,-345],[345,495]].sort((a,b)=>a[0]-b[0]);this.gapA=[...gc([-500,-300,150,350,550]),[-210,90],[-495,-345],[225,375]].sort((a,b)=>a[0]-b[0]);this.gapW=[...gc([-395,-195,5,205,405,605]),[-580,-500]].sort((a,b)=>a[0]-b[0]);
 this.ringX=RX;this.ringZ=RZ;this.ringCon=CJ.map(j=>({z:sc(j),hw:hwEW(j),sh:0}));this.conX0=sc(NB)+HWN+18;this.conZ=(c,x)=>{const t=Math.min(1,Math.max(0,(x-this.conX0)/(RX-RW/2+1-this.conX0))),a=.3;return c.z+c.sh*((t<a?t*t/(2*a):t-a/2)/(1-a/2))};
 const asph=(draw,rx,ry,wr)=>new T.MeshStandardMaterial({map:ctex(256,256,draw,rx,ry),roughness:.9,emissive:col(0x14161c),emissiveIntensity:.8,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4});
 // ring carriageway texture: 30 m across (256 px), 20 m per tile along
@@ -1462,7 +1462,7 @@ tlState(l){const t=(this.tlT+l.off)%32;return t<16?'ew':t<19?'ewa':t<29?'ns':'ns
 hY(x,z){if(!this.ringH||this.g.state!=='ROAM')return 0;if(x>-700&&x<664&&z>-664&&z<664)return 0;const H=this.ringH;
 if(x>764&&x<796&&z>=-630&&z<=630)return H;
 if(((z>764&&z<796)||(z<-764&&z>-796))&&x>=-585&&x<=630)return H;
-if(x<-719&&x>-751&&z>=-630&&z<=630)return H;
+if(x<-719&&x>-751&&z>=-630&&z<=630){if(Math.abs(z-sc(1))>9.6)return H;return 0}
 for(const a of this.ringArcs){const dx=x-a[0],dz=z-a[1];if(dx*a[3]>0&&dz*a[4]>0){const r=Math.hypot(dx,dz);if(r>134&&r<166)return H}}
 if(x>795.5&&Math.abs(z-60)<26)return H*Math.max(0,1-(x-795.5)/100);
 if(z<-795.5&&Math.abs(x+60)<26)return H*Math.max(0,1-(-795.5-z)/100);
