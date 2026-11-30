@@ -266,3 +266,9 @@ The ring corners are now quarter circles (R 150 m centre line, 30 m road) instea
 - Fares: the ring median still closed the ramp entrances/exits. The median is now cut open across the full width of every connector (east z=-420, 60, 420; N/S x=-420, -60, 300) and the Alexandria/Suez highway junctions, visual and collision.
 - The slip-lane outer edge was a staircase of squares that caught the car at shallow angles. It is now a smooth circular wall (R 55 around the lane centre), so the car slides along it. Ring-to-city stuck cases in a straight-gas probe dropped 102/162 to 48/162, and nearly all of the rest end outside the fork.
 - Touch-like bot 0/180, angled scrapes N/S 1/96 (building), east 0/48.
+
+## v171 (Pyramids road under the west ring)
+- Fares: the road toward the Pyramids rises into the Ring Road and he crashes into it.
+- Cause 1: the ring's west deck height (6 m) applied to the whole deck footprint, including the Pyramids road that passes underneath at z=-540. The car was lifted to deck height under the ring. The road corridor (+-9.6 m) now stays at ground level.
+- Cause 2: the west median gap was only 20 m wide, and its ends caught a car that drifted to the road edge. The gap is now 80 m wide (z -580..-500), visual and collision.
+- Drive test with a touch-like bot along the road: median contacts 139 to 0. Remaining contacts are the normal road-edge walls of the 16 m corridor.
