@@ -376,3 +376,6 @@ The ring corners are now quarter circles (R 150 m centre line, 30 m road) instea
 
 ## v194 Fishing boats
 - 8 static fishing boats (hull, cabin, mast) on the Alexandria sea, merged into the city mesh (no extra draw calls). They are off the road area, no collision, not animated.
+
+## v195 Corniche palms
+- 22 stylised palm trees (trunk, crossed fronds, crown) on the sea-side kerb between the lamps, merged into the city mesh (no extra draw calls). Off the road, no collision.
