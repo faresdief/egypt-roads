@@ -359,3 +359,7 @@ The ring corners are now quarter circles (R 150 m centre line, 30 m road) instea
 ## v189 Qaitbay Citadel
 - Stylised fort at (200,-3150) on the Alexandria sea: walls with merlons, 4 corner towers, keep, lighthouse. Stone pier, causeway and apron (drivable) reach it from the corniche. Sign on the corniche.
 - Wedge-free waypoint bot 6/6 (corniche, causeway, apron, back). Fort walls have no collision; cars stop at the apron edge.
+
+## v190 Bibliotheca Alexandrina
+- West block of Alexandria (x -330, z -2915): granite drum, tilted disc roof with glass, front glass panel, plaza. Replaces one generic building block. Sign on the corniche.
+- Streets untouched. The building has no collision (cars stay on streets via the road union).
