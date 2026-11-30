@@ -278,3 +278,8 @@ The ring corners are now quarter circles (R 150 m centre line, 30 m road) instea
 - Cause: the Pyramids road corridor (z -549..-531) is clamped to +-8 m of the road for any car at the west ring's x range, and v171 dropped the ring's height to 0 inside the corridor. A car ON the ring deck therefore hit an invisible wall across the ring at z=-548/-532 and was dropped to ground height.
 - Fix: the game now tracks whether the car is on the ring deck (entered the deck footprint outside the road corridor). A car on the deck keeps deck height (6 m) across the crossing and skips the road-corridor clamp and the bridge wall rects. A car coming along the road stays on the ground and under the ring.
 - Touch-like bot driving the ring through z=-540, both directions, 30 runs: before 30/30 stopped near z=-533; after 26/30 pass, the others are random-jerk runs. Traces show hY 6 across the crossing.
+
+## v173 (roadmap item 179) - road names in Real Cairo mode
+- Real Cairo mode now shows the name of the road you are on (from the OpenStreetMap data already in realmap-data.json, 217 named roads) in a small pill above the speed box. DOM only, no new draw calls. Shows nothing when off road or the road has no name.
+- Roam (the city) already had green street-name boards, Pyramids road board and Ring gantry signs, so nothing was added there.
+- Roadmap items 173 to 178 (driving checks) found no hard wedges and shipped no code. See ROADMAP.md.
