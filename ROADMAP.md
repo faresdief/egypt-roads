@@ -10,7 +10,7 @@ One item per version. Each version ships alone, is tested with touch-style steer
 - v177: Taxi flow. Pickup and dropoff spots, bot runs, no wedging at kerbs.
 - v178: Free-roam sweep. 200 random-start bot runs over the whole map, fix the top stuck spots.
 
-## Phase 2: real-map polish (v179 to v183)
+## Phase 2: polish (v179 to v183). Real-map mode is cancelled: no more items there. Done: road names (v173 live), minimap marker (v174), Pyramids bays (v175), items 182 and 183 closed. Code stays unless Fares asks to remove it.
 - v179: Road names and signs on the main roads, matched to the real map.
 - v180: Minimap clean-up. Clearer ring, ramps and current position marker.
 - v181: Pyramids area. Gate, parking and approach road shaped like the real site.
