@@ -261,3 +261,8 @@ The ring corners are now quarter circles (R 150 m centre line, 30 m road) instea
 - Fares: the white divider/gore at the ring fork still blocked him. The gore between the two slip lanes is now a real road surface (one mesh, same height as the lanes), with matching ground height and collision. No divider, no tip, no step: the connector opens into one wide road that splits into the two slip lanes.
 - Fork-zone teleport hop in stuckNet removed (the road never moves the car). Only the generic wall-push remains.
 - Touch-like bot 0/180 stuck. Angled scrapes: N/S 1/96 (a building), east 1/48 (traffic on ring).
+
+## v170 (open ring median at the ramps, smooth fork walls)
+- Fares: the ring median still closed the ramp entrances/exits. The median is now cut open across the full width of every connector (east z=-420, 60, 420; N/S x=-420, -60, 300) and the Alexandria/Suez highway junctions, visual and collision.
+- The slip-lane outer edge was a staircase of squares that caught the car at shallow angles. It is now a smooth circular wall (R 55 around the lane centre), so the car slides along it. Ring-to-city stuck cases in a straight-gas probe dropped 102/162 to 48/162, and nearly all of the rest end outside the fork.
+- Touch-like bot 0/180, angled scrapes N/S 1/96 (building), east 0/48.
