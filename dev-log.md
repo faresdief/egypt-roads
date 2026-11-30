@@ -297,3 +297,7 @@ The ring corners are now quarter circles (R 150 m centre line, 30 m road) instea
 - Item 194: scene audit at the free-roam spawn (795 meshes, about 400k triangles before culling, 333 draw calls). Triangles are spread over many small instanced props with no single large contributor, so any cut would change the look. No change.
 - Item 195: the service worker no longer precaches og-image.jpg (social preview only) and realmap-data.json (228 KB, only used by the cancelled real-map mode). First install downloads about 340 KB less. Both are still cached on first use if ever requested, and the game shell, three.js and index.html are cached as before.
 - ROADMAP.md updated: real-map mode cancelled, remaining items are main game only.
+
+## v178 (roadmap items 197 and 198)
+- Item 197: car colours already exist (paint swatches in the workshop, saved per car), so no change.
+- Item 198: free-roam has a new "صورة" button in the right-hand tools column. It captures the current game frame (no HUD) as a PNG: the phone share sheet when available, otherwise a file download. Capture happens right after the frame is rendered, so there is no extra render and no draw-call change.
