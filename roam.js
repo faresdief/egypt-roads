@@ -212,7 +212,7 @@ class Roam{
   for(let k=0;k<NB*4&&tq<nt;k++)tree(sc(0)-HWN-2.4,sc(0)+10+k*(NB*PITCH-20)/(NB*4),1.15);
   tr.count=cr.count=tq;o.scale.set(1,1,1);o.rotation.set(0,0,0);sc3.add(tr,cr);
   // boulevard median (solid)
-  this.med=[];const mm=new T.Mesh(new T.BoxGeometry(LEN,.5,1.6,26,1,1),new T.MeshStandardMaterial({color:col(0x6c6c70),roughness:.9}));mm.position.set(0,.25,sc(BLV));sc3.add(mm);
+  this.med=[];const mm=new T.InstancedMesh(new T.BoxGeometry(1,.5,1.6),new T.MeshStandardMaterial({color:col(0x6c6c70),roughness:.9}),NB);{const M4=new T.Matrix4();for(let i=0;i<NB;i++){const a=sc(i)+HWN+1,b=sc(i+1)-HWN-1;M4.makeScale(b-a,1,1).setPosition((a+b)/2,.25,sc(BLV));mm.setMatrixAt(i,M4)}mm.instanceMatrix.needsUpdate=true;mm.frustumCulled=false;mm.name='median165'}sc3.add(mm);
   for(let i=0;i<NB;i++){this.med.push({x0:sc(i)+HWN+1,x1:sc(i+1)-HWN-1,z0:sc(BLV)-.85,z1:sc(BLV)+.85})}
   // street lamps and light pools
   const lp=[];for(let k=0;k<=NB;k++){const hwz=hwEW(k);for(let s=0;s<NB;s++)for(const f of[20,60,100]){const a=sc(s)+f;for(const sd of[-1,1]){lp.push([a,sc(k)+sd*(hwz-.8)]);lp.push([sc(k)+sd*(HWN-.8),a])}}}
@@ -680,7 +680,7 @@ class Roam{
   if(Math.hypot(a.veh.x-pl.x,a.veh.z-pl.z)>330)this.newAgent(a)}
  // ---------- simulation ----------
  update(dt){if(this.dlg)return;const n=Math.max(1,Math.min(8,Math.ceil(dt*120))),h=dt/n;for(let i=0;i<n;i++)this.sim(h);this.post(dt)}
- forkAssist(p,h,st){if(this.g.state!=='ROAM'||p.speed<2||!this.ringH||!this.ringCon)return;const R=60,x=p.x,z=p.z,lt=(u,v0)=>v0+R*(1-Math.cos(Math.asin(Math.min(1,(u-700)/R))));let ax=0,u=0,n=1,cur=0,v0=3,c=0;
+ forkAssist(p,h,st){if(this.g.state!=='ROAM'||p.speed<2||!this.ringH||!this.ringCon)return;const R=60,x=p.x,z=p.z,lt=(u,v0)=>v0+R*(1-Math.cos(Math.asin(Math.min(1,(u-700)/R))));if(Math.abs(st)>.3)return;let ax=0,u=0,n=1,cur=0,v0=3,c=0;
   if(x>699&&x<761){for(const q of this.ringCon){const w=q.hw-5;if(Math.abs(z-q.z)<lt(x,w)+7){ax=1;c=q.z;v0=w;u=x;cur=z-q.z;break}}}
   else if(Math.abs(z)>699&&Math.abs(z)<761){for(const xc of[-420,-60,300])if(Math.abs(x-xc)<lt(Math.abs(z),3)+7){ax=2;c=xc;v0=3;u=Math.abs(z);n=z>0?1:-1;cur=x-xc;break}}
   if(!ax)return;const F=this.fk||(this.fk={d:1});const th=Math.asin(Math.min(1,(u-700)/R)),tgt=lt(u,v0);

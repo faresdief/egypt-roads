@@ -234,3 +234,8 @@ The ring corners are now quarter circles (R 150 m centre line, 30 m road) instea
 - Fares could not get past barriers. Driving straight into any ring fork (3 east, 3 north, 3 south, including the boulevard) stopped dead at the gore tip. New roam.forkAssist(): the car is guided along the slip lane onto the ring, on the side it already leans to, else the steered side. Straight drives from all 10 test starts now end on the ring at speed.
 - City avenues with no ring connector ran into the ring wall; now a road-end barrier (1 instanced mesh, solid) stops the car at the city edge (x or z = +-663).
 - Test: /downloads/t/suite.mjs 34 checks, probe176 straight-drive from every connector.
+
+## v165
+- Boulevard median (z=60) is now drawn in separate pieces with open gaps at every cross street. Before, one long slab was drawn across the gaps, so it looked like a barrier across the road even though physics was open (66 of 66 crossing drives pass).
+- Fork assist only runs when the player is not steering (steer < 0.3), so it never fights the wheel.
+- Suite 34/34, draw calls 244-264.
