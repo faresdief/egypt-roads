@@ -130,7 +130,7 @@ function makeCar(d,lit){const pc=S.paints&&S.paints[d.id],painted=pc!=null;if(pa
  let spot=null;if(lit){spot=new T.SpotLight(0xfff0d0,0,110,.55,.55,1.2);spot.position.set(0,.9,zf-.2);const tg=new T.Object3D();tg.position.set(0,.4,zf+40);g.add(spot,tg);spot.target=tg}
  const glows=[];for(const sd of[-1,1]){const s=new T.Sprite(new T.SpriteMaterial({map:glowTex(),color:0xff2a1a,transparent:true,blending:T.AdditiveBlending,depthWrite:false,opacity:0}));s.position.set(sd*(van?.66:.4),van?1.05:.7,zr-.12);s.scale.set(.9,.9,.9);bd.add(s);glows.push(s)}
  return{g,bd,wheels,tl,hl,spot,def:d,geo,ggeo,orig:geo.attributes.position.array.slice(),gorig:ggeo.attributes.position.array.slice(),crack,glows}}
-function updCar(c,v,dt,night){const w=(S.WRon&&S.WR)?S.WR(v.x,v.z):null;c.g.position.set(w?w[0]:v.x,S.HY?S.HY(v.x,v.z):0,w?w[1]:v.z);c.g.rotation.y=v.h;c.bd.rotation.x=cl(-v.ax*.0035,-.05,.05);c.bd.rotation.z=cl(v.ay*.004,-.06,.06);
+function updCar(c,v,dt,night){const w=(S.WRon&&S.WR)?S.WR(v.x,v.z):null;c.g.position.set(w?w[0]:v.x,S.HY?S.HY(v.x,v.z):0,w?w[1]:v.z);c.g.rotation.y=v.h;if(S.HY){const y0=c.g.position.y;let pt=0;if(y0>0||S.HY(v.x+Math.sin(v.h)*3,v.z+Math.cos(v.h)*3)>0){pt=-Math.atan2(S.HY(v.x+Math.sin(v.h)*3,v.z+Math.cos(v.h)*3)-S.HY(v.x-Math.sin(v.h)*3,v.z-Math.cos(v.h)*3),6)}c.g.rotation.order='YXZ';c.pp=(c.pp||0)+(pt-(c.pp||0))*Math.min(1,dt*8);c.g.rotation.x=c.pp}c.bd.rotation.x=cl(-v.ax*.0035,-.05,.05);c.bd.rotation.z=cl(v.ay*.004,-.06,.06);
  for(const w of c.wheels){w.sp.rotation.x+=v.vx/c.def.Rw*dt;if(w.front)w.piv.rotation.y=v.dl}
  const b=v.brk>.15;c.tl.emissiveIntensity=b?3.2:.5;for(const s of c.glows)s.material.opacity=b?.9:(night?.22:0)}
 class World{
