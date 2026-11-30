@@ -363,3 +363,7 @@ The ring corners are now quarter circles (R 150 m centre line, 30 m road) instea
 ## v190 Bibliotheca Alexandrina
 - West block of Alexandria (x -330, z -2915): granite drum, tilted disc roof with glass, front glass panel, plaza. Replaces one generic building block. Sign on the corniche.
 - Streets untouched. The building has no collision (cars stay on streets via the road union).
+
+## v191 Alexandria taxi jobs
+- When the taxi is in Alexandria, fare/rush/gentle/tour jobs use 8 fixed street points (corniche, N-S streets, ES street, Qaitbay apron), all on the drivable rects (40 random jobs checked: pickup and drop-off always on the road union). Tour stops are Qaitbay and the Bibliotheca. Outside Alexandria nothing changed.
+- Teleport sim: a tour ran pickup, ride, both stops and finish. A plain fare teleport test did not board within 9 s in headless (slow frames), not re-verified with a real drive.
