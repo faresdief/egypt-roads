@@ -45,3 +45,8 @@ One item per version. Each version ships alone, is tested with touch-style steer
 ## Honest limits
 - Not yet tested on a real phone. Bot tests use touch-like jerky steering, not a person.
 - Dates are not promised. Each item ships when it passes its tests.
+
+## After v200 (requested later, current order stays: finish v177 to v200 first)
+- v201: Radio plays songs from YouTube links or a public YouTube playlist link the user pastes. Uses the official YouTube IFrame Player API only, no downloading. Caveats: the player must stay visible and at least 200x200 px with nothing drawn over it (YouTube rules), so it shows as a small player panel and not a hidden audio stream. Mobile browsers need a tap to start playback. Playback usually stops when the phone screen locks or the browser goes to the background. Some videos block embedding and will be skipped. Private or unlisted-restricted playlists will not load.
+- v202: The Suez road leads to a separate city named Suez, with its own streets and landmarks.
+- v203: The Alexandria road leads to the city of Alexandria, with sea, corniche and landmarks.
