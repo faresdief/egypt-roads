@@ -410,6 +410,8 @@ class Roam{
       CY(27,27,18,LX,9,LZ,GR,28);CY(27.4,27.4,1,LX,18.3,LZ,[.3,.3,.32],28);
       tl(38,1.6,LX,24,LZ,[.78,.8,.82],0,.32);tl(30,.3,LX,24.9,LZ,GL,0,.32);
       SB(10,12,3,LX,6,LZ+28,GL);SB(8,.6,10,LX,.6,LZ+34,[.5,.5,.5])}
+     // v194: fishing boats on the Mediterranean (static, merged into the city mesh)
+     [[-360,-3078,0],[-285,-3110,1],[-190,-3074,2],[-105,-3128,0],[-25,-3088,1],[65,-3115,2],[120,-3075,0],[285,-3095,1]].forEach(([bx,bz,bc])=>{const HC=[[.85,.85,.82],[.2,.4,.7],[.75,.2,.18]][bc];SB(9,1,3,bx,.7,bz,HC);SB(2.6,1.6,2.2,bx-1.2,1.8,bz,[.92,.9,.85]);SB(.2,5,.2,bx+2,3.3,bz,[.3,.25,.2]);SB(.9,.4,.9,bx+4.7,1.4,bz,[.2,.2,.22])});
      // v193: corniche street lamps on the sea-side kerb, merged into the city mesh (no extra draw calls)
      for(let lx=-380;lx<=280;lx+=30){if(Math.abs(lx-200)<26)continue;SB(.3,7,.3,lx,3.5,-3042.5,[.25,.26,.3]);SB(1.8,.4,1.2,lx,7.2,-3042.5,[1,.92,.55]);SB(.25,.25,2.2,lx,6.8,-3041.5,[.25,.26,.3])}
      const cg=new T.BufferGeometry();cg.setAttribute('position',new T.BufferAttribute(new Float32Array(SP),3));cg.setAttribute('normal',new T.BufferAttribute(new Float32Array(SN2),3));cg.setAttribute('color',new T.BufferAttribute(new Float32Array(SO),3));

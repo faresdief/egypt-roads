@@ -373,3 +373,6 @@ The ring corners are now quarter circles (R 150 m centre line, 30 m road) instea
 
 ## v193 Corniche street lamps
 - Traffic in Alexandria was skipped: city and highway traffic are tied to the grid and highway descriptors, a new system would add draw calls and collision risk. Instead: 21 street lamps along the sea-side kerb of the corniche, merged into the city mesh (no extra draw calls). Not drivable area, no collision.
+
+## v194 Fishing boats
+- 8 static fishing boats (hull, cabin, mast) on the Alexandria sea, merged into the city mesh (no extra draw calls). They are off the road area, no collision, not animated.
