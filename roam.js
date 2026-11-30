@@ -390,11 +390,25 @@ class Roam{
        SB(w,hh,d,xc,hh/2,zc,c);SB(w+.8,.9,d+.8,xc,hh+.45,zc,[c[0]*.65,c[1]*.65,c[2]*.65]);
        for(let y=4;y<hh-2;y+=4.5)SB(w+.12,1.3,d+.12,xc,y,zc,[.22,.27,.34]);
        z-=d+6}x+=w+6}}
-     // Mediterranean strip behind the corniche, a quay wall and a small fort with a lighthouse tower
-     SB(720,.3,70,-60,.05,-3085,[.08,.38,.62]);SB(720,.6,8,-60,.2,-3045,[.85,.8,.68]);
-     SB(30,12,30,-60,6,-3105,[.8,.72,.55]);SB(18,8,18,-60,16,-3105,[.84,.76,.6]);SB(8,26,8,-60,33,-3105,[.9,.86,.74]);SB(5,5,5,-60,48.5,-3105,[1,.9,.5])
+     // Mediterranean, quay wall (open at the causeway), stone pier and Qaitbay Citadel at the east end of the corniche
+     const CY=(r1,r2,hh,x,y,z,c,n)=>{const g=new T.CylinderGeometry(r1,r2,hh,n||8).toNonIndexed();g.translate(x,y,z);const pa=g.attributes.position,na=g.attributes.normal;for(let q=0;q<pa.count;q++){SP.push(pa.getX(q),pa.getY(q),pa.getZ(q));SN2.push(na.getX(q),na.getY(q),na.getZ(q));SO.push(c[0],c[1],c[2])}};
+     const SAND=[.82,.72,.52],SAND2=[.88,.8,.62],SANDD=[.58,.5,.37],STN=[.6,.58,.52];
+     SB(720,.3,200,-60,.05,-3150,[.08,.38,.62]);SB(613,.6,8,-113.5,.2,-3045,[.85,.8,.68]);SB(93,.6,8,253.5,.2,-3045,[.85,.8,.68]);
+     SB(80,.2,140,200,.2,-3120,STN);
+     for(const r of[[193,207,-3085,-3040],[175,225,-3115,-3085]]){SB(r[1]-r[0],.06,r[3]-r[2],(r[0]+r[1])/2,.3,(r[2]+r[3])/2,ASP);ST.push(r);this.ringD2.push(r)}
+     for(let t=-3046;t>-3085;t-=8)SB(.3,.02,4,200,.34,t,YLL);
+     {const FX=200,FZ=-3150,H=22,W3=3;
+      SB(2*H,8,W3,FX,4,FZ-H,SAND);SB(W3,8,2*H,FX-H,4,FZ,SAND);SB(W3,8,2*H,FX+H,4,FZ,SAND);
+      SB(H-4,8,W3,FX-(H+4)/2,4,FZ+H,SAND);SB(H-4,8,W3,FX+(H+4)/2,4,FZ+H,SAND);
+      for(let t=-H+1.5;t<=H;t+=3.2){SB(1.5,1.6,1.5,FX+t,8.8,FZ-H,SAND2);if(Math.abs(t)>5||t<0||true){if(Math.abs(t)>4)SB(1.5,1.6,1.5,FX+t,8.8,FZ+H,SAND2)}SB(1.5,1.6,1.5,FX-H,8.8,FZ+t,SAND2);SB(1.5,1.6,1.5,FX+H,8.8,FZ+t,SAND2)}
+      for(const sx of[-1,1])for(const sz of[-1,1]){CY(5.5,5.8,14,FX+sx*H,7,FZ+sz*H,SAND,8);CY(5.8,5.8,1.2,FX+sx*H,14.6,FZ+sz*H,SANDD,8);CY(4.2,4.2,2,FX+sx*H,15.6,FZ+sz*H,SAND2,8)}
+      SB(22,14,22,FX,7,FZ,SAND);SB(22.6,1,22.6,FX,14.5,FZ,SANDD);SB(13,10,13,FX,20,FZ,SAND2);SB(13.6,.8,13.6,FX,25.4,FZ,SANDD);
+      CY(4.2,3.6,12,FX,31.8,FZ,SAND2,8);CY(4.6,4.6,.8,FX,38.2,FZ,SANDD,8);CY(2.3,2.3,3.2,FX,40.2,FZ,[1,.88,.4],8);CY(0,2.8,2.6,FX,43.1,FZ,SANDD,8)}
      const cg=new T.BufferGeometry();cg.setAttribute('position',new T.BufferAttribute(new Float32Array(SP),3));cg.setAttribute('normal',new T.BufferAttribute(new Float32Array(SN2),3));cg.setAttribute('color',new T.BufferAttribute(new Float32Array(SO),3));
-     const am=new T.Mesh(cg,new T.MeshStandardMaterial({vertexColors:true,roughness:.85,metalness:0,emissive:col(0x14120c),emissiveIntensity:.5}));am.name='hwyalexcity183';sc3.add(am)}
+     const am=new T.Mesh(cg,new T.MeshStandardMaterial({vertexColors:true,roughness:.85,metalness:0,emissive:col(0x14120c),emissiveIntensity:.5}));am.name='hwyalexcity183';sc3.add(am);
+     {const qc=document.createElement('canvas');qc.width=512;qc.height=128;const x=qc.getContext('2d');x.fillStyle='#8a5a1c';x.fillRect(0,0,512,128);x.strokeStyle='#f4f8f4';x.lineWidth=8;x.strokeRect(6,6,500,116);x.fillStyle='#f4f8f4';x.textAlign='center';x.textBaseline='middle';x.font='700 62px Tahoma,Arial,sans-serif';x.fillText('قلعة قايتباي',256,46);x.font='700 34px Tahoma,Arial,sans-serif';x.fillText('Qaitbay Citadel',256,96);
+      const qt=new T.CanvasTexture(qc);qt.encoding=T.sRGBEncoding;qt.anisotropy=4;const qs=new T.Mesh(new T.PlaneGeometry(12,3),new T.MeshBasicMaterial({map:qt,fog:false}));qs.position.set(176,6.5,-3011);qs.rotation.y=-Math.PI/2;qs.name='hwyqaitbaysign189';sc3.add(qs);
+      const qp=new T.Mesh(new T.BoxGeometry(.4,6,.4),new T.MeshStandardMaterial({color:0x444444}));qp.position.set(176,3,-3011);qp.name='hwyqaitbaypost189';sc3.add(qp)}}
     // v186: Alexandria toll plaza (كارتة), visual only: low islands and booths between the lanes, no walls across any lane
     {const SP=[],SN2=[],SO=[],ZT=-2450,LX=-60,SB=(w,hh,d,x,y,z,c)=>{const g=new T.BoxGeometry(w,hh,d).toNonIndexed();g.translate(x,y,z);const pa=g.attributes.position,na=g.attributes.normal;for(let q=0;q<pa.count;q++){SP.push(pa.getX(q),pa.getY(q),pa.getZ(q));SN2.push(na.getX(q),na.getY(q),na.getZ(q));SO.push(c[0],c[1],c[2])}};
      const YL=[.95,.8,.1],WH=[.92,.92,.9],BL=[.1,.3,.55],DK=[.12,.14,.18];
