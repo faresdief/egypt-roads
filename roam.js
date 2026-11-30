@@ -252,6 +252,7 @@ class Roam{
      const b=P.length/3;const E=[];
      pts.forEach(p=>{const L=Math.hypot(p.tu,p.tv),nu=-p.tv/L,nv=p.tu/L,h=RH*Math.min(1,p.s/110);for(const sd of[-1,1]){const lu=p.u+nu*p.hw*sd,lv=p.v+nv*p.hw*sd,w=M(lu,lv);P.push(w[0],.3+h,w[1]);U.push(sd<0?0:1,p.s/20)}p.y=h;p.e=[[p.u-nu*p.hw,p.v-nv*p.hw],[p.u+nu*p.hw,p.v+nv*p.hw]];const w=M(p.u,p.v);this.rampS.push([w[0],w[1],Math.max(p.hw,.3),h]);if(p.hw>.5){const hf=p.hw*.8;this.rampD.push([w[0]-hf,w[0]+hf,w[1]-hf,w[1]+hf])}});
      for(let k=0;k<pts.length-1;k++){const a=b+2*k,A=[P[3*a],P[3*a+2]],B=[P[3*a+3],P[3*a+5]],C=[P[3*a+6],P[3*a+8]];const cy=(B[1]-A[1])*(C[0]-A[0])-(B[0]-A[0])*(C[1]-A[1]);if(cy>0)I.push(a,a+1,a+2,a+1,a+3,a+2);else I.push(a,a+2,a+1,a+1,a+2,a+3)}
+     (this.goreL=this.goreL||[]).push({M,d,pts});
      for(let k=0;k<pts.length-1;k++){const p=pts[k],q=pts[k+1];for(let e=0;e<2;e++){if(Math.max(p.e[e][0],q.e[e][0])>745)continue;const w0=M(p.e[e][0],p.e[e][1]),w1=M(q.e[e][0],q.e[e][1]);this.rampSK.push([w0[0],w0[1],w1[0],w1[1],.3+p.y,.3+q.y])}}}}
    const mg=new T.BufferGeometry();mg.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));mg.setAttribute('uv',new T.BufferAttribute(new Float32Array(U),2));mg.setIndex(I);mg.computeVertexNormals();
    const cim=new T.Mesh(mg,cm);cim.name='ringcon143';sc3.add(cim);
@@ -297,7 +298,7 @@ class Roam{
    for(let k=0;k<pts.length-1;k++){const p=pts[k],q=pts[k+1];for(let e=0;e<2;e++){if(skF(Math.max(p.e[e][0],q.e[e][0]),Math.min(p.e[e][0],q.e[e][0])))continue;const w0=M(p.e[e][0],p.e[e][1]),w1=M(q.e[e][0],q.e[e][1]);this.rampSK.push([w0[0],w0[1],w1[0],w1[1],.3+p.y,.3+q.y])}}};
   for(const n of[-1,1])for(const i of AI){const M=(u,v)=>[sc(i)+v,n*u],tr=[];for(let u=666;u<=700.1;u+=34/10)tr.push({u,v:0,hw:HWN,s:u-666,tu:1,tv:0});addStrip(M,tr);
    for(const d of[-1,1]){const pts=[],v0=d*(HWN-HWL);let s=34,pu=700,pv=v0;for(let k=0;k<=32;k++){const th=k/32*Math.PI/2,u=700+R*Math.sin(th),v=v0+d*R*(1-Math.cos(th));if(k)s+=Math.hypot(u-pu,v-pv);pu=u;pv=v;pts.push({u,v,hw:HWL,s,tu:Math.cos(th),tv:d*Math.sin(th),br:1})}
-    const v1=pv;for(let t=3;t<=LP;t+=3){s+=3;pts.push({u:760,v:v1+d*t,hw:HWL*Math.min(1,Math.max(0,1-(t-20)/60)),s,tu:0,tv:d,br:1})}addStrip(M,pts)}}
+    const v1=pv;for(let t=3;t<=LP;t+=3){s+=3;pts.push({u:760,v:v1+d*t,hw:HWL*Math.min(1,Math.max(0,1-(t-20)/60)),s,tu:0,tv:d,br:1})}addStrip(M,pts);(this.goreL=this.goreL||[]).push({M,d,pts})}}
 
   {const hh=b=>RH*Math.min(1,Math.max(0,1-(Math.max(b,798.5)-795.5)/100));
    for(const M of[(u,v)=>[u,60+v],(u,v)=>[-60+v,-u]])for(const d of[-1,1]){const pts=[];let s=0;const B0=798.5,Rr=80;
@@ -388,10 +389,17 @@ class Roam{
      const pi5=new T.InstancedMesh(new T.BoxGeometry(2.6,RH-.3,2.6),new T.MeshStandardMaterial({color:col(0x5a5d62),roughness:.9}),PL.length);PL.forEach((p,n)=>{o5.rotation.set(0,0,0);o5.position.set(p[0],(RH-.3)/2-.03,p[1]);o5.updateMatrix();pi5.setMatrixAt(n,o5.matrix)});pi5.name='ringpillar153';pi5.frustumCulled=false;sc3.add(pi5);
      const SK=[],sk=(x0,z0,x1,z1,hw,ya,yb)=>{const dx=x1-x0,dz=z1-z0,L=Math.hypot(dx,dz),nx=-dz/L,nz=dx/L;for(const s2 of[-1,1]){const ox=nx*hw*s2,oz=nz*hw*s2;SK.push([x0+ox,z0+oz,x1+ox,z1+oz,ya,yb])}};
      for(const c of this.ringCon)for(let k=0;k<4;k++){const xa=666+k*8.5,xb=xa+8.5;sk(xa,c.z,xb,c.z,c.hw,.3+RH*(xa-666)/110,.3+RH*(xb-666)/110)}for(const i of[2,5,8])for(const n of[-1,1])for(let k=0;k<4;k++){const za=n*(666+k*8.5),zb=n*(674.5+k*8.5);sk(sc(i),za,sc(i),zb,HWN,.3+RH*k*8.5/110,.3+RH*(k+1)*8.5/110)}sk(795.5,60,895.5,60,25,RH+.3,.3);sk(-60,-795.5,-60,-895.5,25,RH+.3,.3);
+     {const GP=[],GU=[],GI=[],GQ=this.goreQ=[],GL=this.goreL||[];for(let n=0;n+1<GL.length;n+=2){const A=GL[n],B=GL[n+1],M=A.M,ax=M(1,0)[0]!==M(0,0)[0]?'x':'z',NN=33;
+      const ed=(L,p)=>L.d<0?p.e[1]:p.e[0];const b=GP.length/3;
+      for(let k=0;k<NN;k++){const pa=A.pts[k],pb=B.pts[k],ea=M(...ed(A,pa)),eb=M(...ed(B,pb)),y=.3+pa.y;GP.push(ea[0],y,ea[1],eb[0],y,eb[1]);GU.push(0,pa.s/20,.2,pa.s/20)}
+      for(let k=0;k<NN-1;k++){const a=b+2*k,A0=[GP[3*a],GP[3*a+2]],B0=[GP[3*a+3],GP[3*a+5]],C0=[GP[3*a+6],GP[3*a+8]];const cy=(B0[1]-A0[1])*(C0[0]-A0[0])-(B0[0]-A0[0])*(C0[1]-A0[1]);if(cy>0)GI.push(a,a+1,a+2,a+1,a+3,a+2);else GI.push(a,a+2,a+1,a+1,a+2,a+3);
+       const xs=[GP[3*a],GP[3*a+3],GP[3*a+6],GP[3*a+9]],zs=[GP[3*a+2],GP[3*a+5],GP[3*a+8],GP[3*a+11]],c0=ax==='x'?xs[0]:Math.abs(zs[0]),c1=ax==='x'?xs[2]:Math.abs(zs[2]);
+       GQ.push({x0:Math.min(...xs),x1:Math.max(...xs),z0:Math.min(...zs),z1:Math.max(...zs),ax,c0,c1,h0:GP[3*a+1]-.3,h1:GP[3*a+7]-.3})}}
+      const gg=new T.BufferGeometry();gg.setAttribute('position',new T.BufferAttribute(new Float32Array(GP),3));gg.setAttribute('uv',new T.BufferAttribute(new Float32Array(GU),2));gg.setIndex(GI);gg.computeVertexNormals();const gm=new T.Mesh(gg,new T.MeshStandardMaterial({color:col(0x2a2d33),roughness:.9,emissive:col(0x14161c),emissiveIntensity:.8,polygonOffset:true,polygonOffsetFactor:-5,polygonOffsetUnits:-5,side:T.DoubleSide}));gm.name='ringconGore153';gm.frustumCulled=false;sc3.add(gm)}
      for(const k of this.rampSK)SK.push(k);const SP=[],SI=[];for(const k of SK){const b=SP.length/3;SP.push(k[0],-.03,k[1],k[0],k[4],k[1],k[2],k[5],k[3],k[2],-.03,k[3]);SI.push(b,b+1,b+2,b,b+2,b+3)}
      const sg2=new T.BufferGeometry();sg2.setAttribute('position',new T.BufferAttribute(new Float32Array(SP),3));sg2.setIndex(SI);sg2.computeVertexNormals();const sk2=new T.Mesh(sg2,new T.MeshStandardMaterial({color:col(0x7a7e84),roughness:.9,side:T.DoubleSide}));sk2.name='ringskirt153';sk2.frustumCulled=false;sc3.add(sk2)}
     }
-   const D=this.ringD=[[RX-RW/2-.5,RX+RW/2+.5,-RZ,RZ]];for(const c of this.ringCon){const xa=sc(NB)+HWN-3;D.push([xa,700,c.z-c.hw+.4,c.z+c.hw-.4])}for(const r of this.rampD)D.push(r);for(const c of this.ringCon)for(const sd of[-1,1])D.push([696,710,Math.min(c.z+sd*(c.hw-.4),c.z+sd*(c.hw-3)),Math.max(c.z+sd*(c.hw-.4),c.z+sd*(c.hw-3))]);for(const xc of[-420,-60,300])for(const nz of[-1,1])for(const sd of[-1,1]){const a=xc+sd*4.6,b=xc+sd*7.6;D.push([Math.min(a,b),Math.max(a,b),nz>0?696:-710,nz>0?710:-696])}
+   const D=this.ringD=[[RX-RW/2-.5,RX+RW/2+.5,-RZ,RZ]];for(const c of this.ringCon){const xa=sc(NB)+HWN-3;D.push([xa,700,c.z-c.hw+.4,c.z+c.hw-.4])}for(const r of this.rampD)D.push(r);for(const q of this.goreQ)D.push([q.x0,q.x1,q.z0,q.z1]);for(const c of this.ringCon)for(const sd of[-1,1])D.push([696,710,Math.min(c.z+sd*(c.hw-.4),c.z+sd*(c.hw-3)),Math.max(c.z+sd*(c.hw-.4),c.z+sd*(c.hw-3))]);for(const xc of[-420,-60,300])for(const nz of[-1,1])for(const sd of[-1,1]){const a=xc+sd*4.6,b=xc+sd*7.6;D.push([Math.min(a,b),Math.max(a,b),nz>0?696:-710,nz>0?710:-696])}
    this.ringMed=this.rcut(-RZ,RZ,this.gapE).map(q=>({x0:RX-2.35,x1:RX+2.35,z0:q[0],z1:q[1]}));for(const r of this.ringD2)D.push(r);this.ringMed.push(...this.ringMed2,...this.ringMed3);for(let i=i0;i<sc3.children.length;i++){const m=sc3.children[i],nm=m.name||'';if(/^hwy|^ringcon143$|^ringconNS145$|^ringwestpier146$|153$/.test(nm))continue;m.position.y+=RH}S.HY=(x,z)=>this.hY(x,z)}
   this.bounds={x0:sc(0)-HWN-14,x1:sc(NB)+HWN-1,z0:sc(0)-HWN-14,z1:sc(NB)+HWN+14};
   {const B=this.bounds,wm=new T.MeshStandardMaterial({color:col(0x3a3d46),emissive:col(0xff7a1a),emissiveIntensity:.22,roughness:.8}),W=(cx,cz,sx,sz)=>{const m=new T.Mesh(new T.BoxGeometry(sx,1.3,sz,Math.max(1,Math.round(sx/70)),1,Math.max(1,Math.round(sz/70))),wm);m.position.set(cx,.65,cz);sc3.add(m)};
@@ -614,7 +622,7 @@ class Roam{
   for(const a of this.ringArcs){const dx=x-a[0],dz=z-a[1];if(dx*a[3]>0&&dz*a[4]>0){const r=Math.hypot(dx,dz);if(r>134&&r<166)return H}}
   if(x>795.5&&Math.abs(z-60)<26)return H*Math.max(0,1-(x-795.5)/100);
   if(z<-795.5&&Math.abs(x+60)<26)return H*Math.max(0,1-(-795.5-z)/100);
-  if(x>=666&&x<=766){for(const c of this.ringCon)if(x<=700&&Math.abs(z-c.z)<c.hw)return H*Math.min(1,(x-666)/110)}if((x>699&&x<900)||(Math.abs(z)>699&&Math.abs(z)<900))for(const q of this.rampS){const dx=x-q[0],dz=z-q[1];if(dx*dx+dz*dz<q[2]*q[2])return q[3]}
+  if(x>=666&&x<=766){for(const c of this.ringCon)if(x<=700&&Math.abs(z-c.z)<c.hw)return H*Math.min(1,(x-666)/110)}if((x>699&&x<900)||(Math.abs(z)>699&&Math.abs(z)<900)){if(this.goreQ)for(const g of this.goreQ){if(x<g.x0||x>g.x1||z<g.z0||z>g.z1)continue;const c=g.ax==='x'?x:Math.abs(z),t=g.c1===g.c0?0:Math.min(1,Math.max(0,(c-g.c0)/(g.c1-g.c0)));return g.h0+(g.h1-g.h0)*t}}if((x>699&&x<900)||(Math.abs(z)>699&&Math.abs(z)<900))for(const q of this.rampS){const dx=x-q[0],dz=z-q[1];if(dx*dx+dz*dz<q[2]*q[2])return q[3]}
   if(Math.abs(z)>=666&&Math.abs(z)<=766){for(const i of[2,5,8])if(Math.abs(z)<=700&&Math.abs(x-sc(i))<HWN)return H*Math.min(1,(Math.abs(z)-666)/110)}
   return 0}
  arcCar(c){const a=this.ringArcs[c.ai],AR=this.ringAR,L=AR*Math.PI/2,u=((c.a0+c.v*this.rcT)%L+L)%L,f=a[2]+(c.fw?u:L-u)/AR,cf=Math.cos(f),sf=Math.sin(f),sg=c.fw?1:-1;return[a[0]+c.r*cf,a[1]+c.r*sf,-sf*sg,cf*sg,u,L]}
@@ -685,7 +693,7 @@ class Roam{
   const R=60,x=p.x,z=p.z,lt=(u,v0)=>v0+R*(1-Math.cos(Math.asin(Math.min(1,(u-700)/R))));let ax=0,u=0,n=1,cur=0,v0=3,c=0;
   if(this.ringCon&&x>690&&x<766){let b=1e9;for(const q of this.ringCon){const d=Math.abs(z-q.z);if(d<b&&d<80){b=d;ax=1;c=q.z;v0=q.hw-5;u=x;cur=z-q.z}}}
   if(!ax&&Math.abs(z)>690&&Math.abs(z)<766){let b=1e9;for(const xc of[-420,-60,300]){const d=Math.abs(x-xc);if(d<b&&d<80){b=d;ax=2;c=xc;v0=3;u=Math.abs(z);n=z>0?1:-1;cur=x-xc}}}
-  if(ax){const d=cur>=0?1:-1,u2=Math.min(757,Math.max(u,700)+9),th=Math.asin(Math.min(1,(u2-700)/R)),tgt=d*lt(u2,v0);let hx,hz;if(ax===1){p.x=u2;p.z=c+tgt;hx=Math.cos(th);hz=d*Math.sin(th)}else{p.z=n*u2;p.x=c+tgt;hx=d*Math.sin(th);hz=n*Math.cos(th)}p.h=Math.atan2(hx,hz);p.vx=Math.max(p.vx,8);this.g.popup('اتحرك من مكانك');return}
+  if(false){const d=cur>=0?1:-1,u2=Math.min(757,Math.max(u,700)+9),th=Math.asin(Math.min(1,(u2-700)/R)),tgt=d*lt(u2,v0);let hx,hz;if(ax===1){p.x=u2;p.z=c+tgt;hx=Math.cos(th);hz=d*Math.sin(th)}else{p.z=n*u2;p.x=c+tgt;hx=d*Math.sin(th);hz=n*Math.cos(th)}p.h=Math.atan2(hx,hz);p.vx=Math.max(p.vx,8);this.g.popup('اتحرك من مكانك');return}
   const w=this.wn;if(w&&this.wf-w[2]<120){p.x+=w[0]*3;p.z+=w[1]*3;let tx=-w[1],tz=w[0];if(Math.sin(p.h)*tx+Math.cos(p.h)*tz<0){tx=-tx;tz=-tz}p.h=Math.atan2(tx,tz);p.vx=Math.max(p.vx,6)}}
  forkAssist(p,h,st){if(this.g.state!=='ROAM'||p.speed<2||!this.ringH||!this.ringCon)return;const R=60,x=p.x,z=p.z,lt=(u,v0)=>v0+R*(1-Math.cos(Math.asin(Math.min(1,(u-700)/R))));if(Math.abs(st)>.3)return;let ax=0,u=0,n=1,cur=0,v0=3,c=0;
   if(x>699&&x<761){for(const q of this.ringCon){const w=q.hw-5;if(Math.abs(z-q.z)<lt(x,w)+7){ax=1;c=q.z;v0=w;u=x;cur=z-q.z;break}}}
