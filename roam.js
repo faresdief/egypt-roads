@@ -391,7 +391,7 @@ class Roam{
      for(const k of this.rampSK)SK.push(k);const SP=[],SI=[];for(const k of SK){const b=SP.length/3;SP.push(k[0],-.03,k[1],k[0],k[4],k[1],k[2],k[5],k[3],k[2],-.03,k[3]);SI.push(b,b+1,b+2,b,b+2,b+3)}
      const sg2=new T.BufferGeometry();sg2.setAttribute('position',new T.BufferAttribute(new Float32Array(SP),3));sg2.setIndex(SI);sg2.computeVertexNormals();const sk2=new T.Mesh(sg2,new T.MeshStandardMaterial({color:col(0x7a7e84),roughness:.9,side:T.DoubleSide}));sk2.name='ringskirt153';sk2.frustumCulled=false;sc3.add(sk2)}
     }
-   const D=this.ringD=[[RX-RW/2-.5,RX+RW/2+.5,-RZ,RZ]];for(const c of this.ringCon){const xa=sc(NB)+HWN-3;D.push([xa,700,c.z-c.hw+.4,c.z+c.hw-.4])}for(const r of this.rampD)D.push(r);
+   const D=this.ringD=[[RX-RW/2-.5,RX+RW/2+.5,-RZ,RZ]];for(const c of this.ringCon){const xa=sc(NB)+HWN-3;D.push([xa,700,c.z-c.hw+.4,c.z+c.hw-.4])}for(const r of this.rampD)D.push(r);for(const c of this.ringCon)for(const sd of[-1,1])D.push([696,710,Math.min(c.z+sd*(c.hw-.4),c.z+sd*(c.hw-3)),Math.max(c.z+sd*(c.hw-.4),c.z+sd*(c.hw-3))]);for(const xc of[-420,-60,300])for(const nz of[-1,1])for(const sd of[-1,1]){const a=xc+sd*4.6,b=xc+sd*7.6;D.push([Math.min(a,b),Math.max(a,b),nz>0?696:-710,nz>0?710:-696])}
    this.ringMed=this.rcut(-RZ,RZ,this.gapE).map(q=>({x0:RX-2.35,x1:RX+2.35,z0:q[0],z1:q[1]}));for(const r of this.ringD2)D.push(r);this.ringMed.push(...this.ringMed2,...this.ringMed3);for(let i=i0;i<sc3.children.length;i++){const m=sc3.children[i],nm=m.name||'';if(/^hwy|^ringcon143$|^ringconNS145$|^ringwestpier146$|153$/.test(nm))continue;m.position.y+=RH}S.HY=(x,z)=>this.hY(x,z)}
   this.bounds={x0:sc(0)-HWN-14,x1:sc(NB)+HWN-1,z0:sc(0)-HWN-14,z1:sc(NB)+HWN+14};
   {const B=this.bounds,wm=new T.MeshStandardMaterial({color:col(0x3a3d46),emissive:col(0xff7a1a),emissiveIntensity:.22,roughness:.8}),W=(cx,cz,sx,sz)=>{const m=new T.Mesh(new T.BoxGeometry(sx,1.3,sz,Math.max(1,Math.round(sx/70)),1,Math.max(1,Math.round(sz/70))),wm);m.position.set(cx,.65,cz);sc3.add(m)};
@@ -680,7 +680,7 @@ class Roam{
   if(Math.hypot(a.veh.x-pl.x,a.veh.z-pl.z)>330)this.newAgent(a)}
  // ---------- simulation ----------
  update(dt){if(this.dlg)return;const n=Math.max(1,Math.min(8,Math.ceil(dt*120))),h=dt/n;for(let i=0;i<n;i++)this.sim(h);this.post(dt)}
- wallAlign(p,h,k){const w=this.wn;if(!w||w[2]!==this.wf||p.speed>9||this.g.state!=='ROAM')return;let tx=-w[1],tz=w[0];if(Math.sin(p.h)*tx+Math.cos(p.h)*tz<0){tx=-tx;tz=-tz}const dh=Math.atan2(Math.sin(Math.atan2(tx,tz)-p.h),Math.cos(Math.atan2(tx,tz)-p.h));p.h+=dh*Math.min(1,h*5)}
+ wallAlign(p,h,k){const w=this.wn;if(!w||w[2]!==this.wf||p.speed>25||this.g.state!=='ROAM')return;let tx=-w[1],tz=w[0];const W=this.wt;let sg;if(W&&this.wf-W.f<30)sg=W.s;else{sg=Math.sin(p.h)*tx+Math.cos(p.h)*tz<0?-1:1;if(Math.abs(Math.sin(p.h)*tx+Math.cos(p.h)*tz)<.12)sg=(tx+tz>=0?1:-1)}this.wt={f:this.wf,s:sg};tx*=sg;tz*=sg;const dh=Math.atan2(Math.sin(Math.atan2(tx,tz)-p.h),Math.cos(Math.atan2(tx,tz)-p.h));p.h+=dh*Math.min(1,h*5)}
  forkAssist(p,h,st){if(this.g.state!=='ROAM'||p.speed<2||!this.ringH||!this.ringCon)return;const R=60,x=p.x,z=p.z,lt=(u,v0)=>v0+R*(1-Math.cos(Math.asin(Math.min(1,(u-700)/R))));if(Math.abs(st)>.3)return;let ax=0,u=0,n=1,cur=0,v0=3,c=0;
   if(x>699&&x<761){for(const q of this.ringCon){const w=q.hw-5;if(Math.abs(z-q.z)<lt(x,w)+7){ax=1;c=q.z;v0=w;u=x;cur=z-q.z;break}}}
   else if(Math.abs(z)>699&&Math.abs(z)<761){for(const xc of[-420,-60,300])if(Math.abs(x-xc)<lt(Math.abs(z),3)+7){ax=2;c=xc;v0=3;u=Math.abs(z);n=z>0?1:-1;cur=x-xc;break}}
