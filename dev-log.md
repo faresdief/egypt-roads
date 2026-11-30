@@ -328,3 +328,12 @@ The ring corners are now quarter circles (R 150 m centre line, 30 m road) instea
 ## v183 (roadmap v203): Alexandria city
 - New merged mesh `alexcity183` at the north end of the Alexandria highway (z -2620..-2975): two rows of lighter mid-rise buildings each side, a sea strip and corniche wall behind the end gate, and a small fort with a lighthouse tower in the middle of it (a simple stand-in for Qaitbay, not a model of it). One draw call.
 - Honest limits: no collision on buildings or fort; the end gate still blocks the road; night lighting is dim.
+
+## v184 check (no change shipped): city collision
+- Tried adding collision for the Suez and Alexandria buildings. A teleport test showed the car is held on the highway (z about 34 for the Suez side, 25 m from the centre line) even inside a building footprint, so the buildings and the fort cannot be reached by driving. Collision would add nothing, so it was reverted. Live build stays v183. Limit corrected: the "no collision" note in v182/v183 is harmless, the buildings are unreachable.
+
+## v184 (Fares): gas stations
+- Existing stations (3, at city intersections): (-420,300), (300,-420), (-60,-540). Orange light beam plus an orange sign. Stop within 10 m at under 5 km/h and the tank fills (0.6 EGP per percent, needs 8% or more missing). They had no minimap marker.
+- New: two Ring Road stations, east ring outer lanes at (788,-170) and west ring outer lanes at (-743,200), same beam and sign (post at the deck edge, sign above the road). No walls: the car just stops in its lane. Refuel logic shared with the old stations.
+- New: minimap shows an orange square with a white dot for all 5 stations (clamped to the edge of the minimap when far, like the Pyramids marker).
+- Tested: teleport + fuelStep at all 5 stations fills the tank (30% to 100%, coins 200 to 158) and the car is not moved. Limit: driving-in by hand on the ring not bot-tested; no collision objects were added.
