@@ -340,3 +340,9 @@ The ring corners are now quarter circles (R 150 m centre line, 30 m road) instea
 
 ## v185: fuel burn halved
 - fuelStep divisor 5500 to 11000. One full tank was about 5.5 km of driving (18.2% per km), now about 11 km (9.1% per km, measured 9.09%/km holding gas). At about 210 km/h flat out that is roughly 95 s before and 190 s after. Upgrades still scale it (fcap). Refuel price unchanged (0.6 EGP per percent).
+
+## v186: Alexandria toll plaza (كارتة)
+- Toll plaza on the Alexandria highway at z -2450 (just before the Alexandria city block): canopy over the road, 10 booth islands between the lanes (low curbs plus small booths and posts), white stripes before and after, "كارتة / Toll Gate 5 EGP" sign facing both directions. Two draw calls (mesh `tollplaza186` and the signs).
+- Fee: crossing the plaza line in any lane takes 5 EGP, once per crossing. With under 5 coins you pass free ("عدّيت ببلاش"). No speed forcing, no steering help, no collision objects.
+- Test (traffic removed so the bot is not blocked by cars): hold-gas bot in all 12 lanes, both directions, coins 100 and 0: 48 of 48 passed, 0 damage, no stall; fee 5 exactly once with 100 coins, 0 with 0 coins. With normal traffic the bot starting from rest can rear-end slower cars, which is the existing highway behaviour.
+- Limit: booths are visual only (a car can clip through a booth); the toll also triggers if you cross the line in reverse.
