@@ -251,3 +251,8 @@ The ring corners are now quarter circles (R 150 m centre line, 30 m road) instea
 - Wall slide: wallAlign keeps one tangent side while in contact (no flip-flop), rotation allowed up to speed 25.
 - Tests: angled wall scrapes (hold gas, no steer) N/S 0 of 96 stuck, east 2 of 48 stuck (was 33 of 48). Steering-only bot reaches the ring 180/180. Suite 34/34, draw calls 244-312.
 - Known: driving dead straight into the divider tip still bumps and crawls past (about 5 s), with no steering help.
+
+## v168
+- Safety net (stuckNet): if the gas is held and the car moves less than 3.5 m in 1.6 s inside a ring fork zone, it hops 9 m along the nearer slip lane at speed 8 and shows a short popup. Outside forks it only helps when the car has not moved 1.2 m, is almost stopped and just touched a wall: it pushes it 3 m off the wall and along it.
+- Touch-like test: gas held, taps of 0.1-0.35 s at random plus pursuit steering, 180 starts (3 east connectors, offsets -6..6, angles -0.3..0.3, both lanes): 0 stay stuck (8 before the net). Angled scrapes: east 0/48, N/S 1/96 (a building).
+- Tried an open gore ramp between the lanes (hY + mesh + collision). The ring embankment visuals did not match, so I removed it. Divider tip is unchanged.

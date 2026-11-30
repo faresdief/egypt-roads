@@ -681,6 +681,12 @@ class Roam{
  // ---------- simulation ----------
  update(dt){if(this.dlg)return;const n=Math.max(1,Math.min(8,Math.ceil(dt*120))),h=dt/n;for(let i=0;i<n;i++)this.sim(h);this.post(dt)}
  wallAlign(p,h,k){const w=this.wn;if(!w||w[2]!==this.wf||p.speed>25||this.g.state!=='ROAM')return;let tx=-w[1],tz=w[0];const W=this.wt;let sg;if(W&&this.wf-W.f<30)sg=W.s;else{sg=Math.sin(p.h)*tx+Math.cos(p.h)*tz<0?-1:1;if(Math.abs(Math.sin(p.h)*tx+Math.cos(p.h)*tz)<.12)sg=(tx+tz>=0?1:-1)}this.wt={f:this.wf,s:sg};tx*=sg;tz*=sg;const dh=Math.atan2(Math.sin(Math.atan2(tx,tz)-p.h),Math.cos(Math.atan2(tx,tz)-p.h));p.h+=dh*Math.min(1,h*5)}
+ stuckNet(p,h,k){if(this.g.state!=='ROAM'||this.tow)return;if(!k.up||k.down||p.speed>14){this.stk=0;this.sk=null;return}const S0=this.sk||(this.sk={x:p.x,z:p.z});this.stk=(this.stk||0)+h;if(this.stk<1.6)return;this.stk=0;const mv=Math.hypot(p.x-S0.x,p.z-S0.z);S0.x=p.x;S0.z=p.z;if(mv>3.5)return;const inF=(p.x>690&&p.x<766&&this.ringCon&&this.ringCon.some(q=>Math.abs(p.z-q.z)<80))||(Math.abs(p.z)>690&&Math.abs(p.z)<766&&[-420,-60,300].some(q=>Math.abs(p.x-q)<80));if(!inF&&(mv>1.2||p.speed>1.5))return;
+  const R=60,x=p.x,z=p.z,lt=(u,v0)=>v0+R*(1-Math.cos(Math.asin(Math.min(1,(u-700)/R))));let ax=0,u=0,n=1,cur=0,v0=3,c=0;
+  if(this.ringCon&&x>690&&x<766){let b=1e9;for(const q of this.ringCon){const d=Math.abs(z-q.z);if(d<b&&d<80){b=d;ax=1;c=q.z;v0=q.hw-5;u=x;cur=z-q.z}}}
+  if(!ax&&Math.abs(z)>690&&Math.abs(z)<766){let b=1e9;for(const xc of[-420,-60,300]){const d=Math.abs(x-xc);if(d<b&&d<80){b=d;ax=2;c=xc;v0=3;u=Math.abs(z);n=z>0?1:-1;cur=x-xc}}}
+  if(ax){const d=cur>=0?1:-1,u2=Math.min(757,Math.max(u,700)+9),th=Math.asin(Math.min(1,(u2-700)/R)),tgt=d*lt(u2,v0);let hx,hz;if(ax===1){p.x=u2;p.z=c+tgt;hx=Math.cos(th);hz=d*Math.sin(th)}else{p.z=n*u2;p.x=c+tgt;hx=d*Math.sin(th);hz=n*Math.cos(th)}p.h=Math.atan2(hx,hz);p.vx=Math.max(p.vx,8);this.g.popup('اتحرك من مكانك');return}
+  const w=this.wn;if(w&&this.wf-w[2]<120){p.x+=w[0]*3;p.z+=w[1]*3;let tx=-w[1],tz=w[0];if(Math.sin(p.h)*tx+Math.cos(p.h)*tz<0){tx=-tx;tz=-tz}p.h=Math.atan2(tx,tz);p.vx=Math.max(p.vx,6)}}
  forkAssist(p,h,st){if(this.g.state!=='ROAM'||p.speed<2||!this.ringH||!this.ringCon)return;const R=60,x=p.x,z=p.z,lt=(u,v0)=>v0+R*(1-Math.cos(Math.asin(Math.min(1,(u-700)/R))));if(Math.abs(st)>.3)return;let ax=0,u=0,n=1,cur=0,v0=3,c=0;
   if(x>699&&x<761){for(const q of this.ringCon){const w=q.hw-5;if(Math.abs(z-q.z)<lt(x,w)+7){ax=1;c=q.z;v0=w;u=x;cur=z-q.z;break}}}
   else if(Math.abs(z)>699&&Math.abs(z)<761){for(const xc of[-420,-60,300])if(Math.abs(x-xc)<lt(Math.abs(z),3)+7){ax=2;c=xc;v0=3;u=Math.abs(z);n=z>0?1:-1;cur=x-xc;break}}
@@ -692,7 +698,7 @@ class Roam{
   const dh=Math.atan2(Math.sin(hh-p.h),Math.cos(hh-p.h));p.h+=dh*Math.min(1,h*14)}
  sim(h){const g=this.g,p=this.pl,k=g.keys;let s=(k.right?1:0)-(k.left?1:0);if(g.opt.tilt&&g.coarse)s=cl(s+(g.opt.inv?-1:1)*g.tilt/20,-1,1);s=cl(s+(g.wv||0),-1,1);
   const I={steer:s,thr:k.up?1:0,brk:k.down?1:0,hb:k.hb?1:0};p.grip=(this.onRoad(p.x,p.z)?1:.88)*(this.rain&&this.rain.on?.92:1);if(p.dmg>=100){I.thr=0}
-  this.wf=(this.wf|0)+1;p.step(h,I);this.collide();this.wallAlign(p,h,k);for(const a of this.ag)this.agStep(a,h);this.dist=(this.dist||0)+p.speed*h;this.tlFine(h)}
+  this.wf=(this.wf|0)+1;p.step(h,I);this.collide();this.wallAlign(p,h,k);this.stuckNet(p,h,k);for(const a of this.ag)this.agStep(a,h);this.dist=(this.dist||0)+p.speed*h;this.tlFine(h)}
  hit(f,px,pz){const p=this.pl,g=this.g;if(f>1.2&&px!==undefined&&this.pcar)S.dent(this.pcar,p,px,pz,f);p.dmg=Math.min(100,p.dmg+f*.7);this.bump=Math.max(this.bump,Math.min(1.5,f/8));if(f>2){g.audio.thud();if(f>4&&this.job&&this.job.stage==='ride'&&Date.now()-(this.lastHitSay||0)>5000){this.lastHitSay=Date.now();this.say(pick(L_HIT))}if(f>4){this.d.crashes++;if(this.job)this.job.crash=(this.job.crash|0)+1}}}
  say(t){if(!this.job||!this.job.name)return;this.g.popup(this.job.name+': '+t)}
  collide(){const p=this.pl,d=p.d,sn=Math.sin(p.h),cs=Math.cos(p.h),hl=d.len/2-1.1,R=d.wid/2+.1;
