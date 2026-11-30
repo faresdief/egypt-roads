@@ -283,3 +283,6 @@ The ring corners are now quarter circles (R 150 m centre line, 30 m road) instea
 - Real Cairo mode now shows the name of the road you are on (from the OpenStreetMap data already in realmap-data.json, 217 named roads) in a small pill above the speed box. DOM only, no new draw calls. Shows nothing when off road or the road has no name.
 - Roam (the city) already had green street-name boards, Pyramids road board and Ring gantry signs, so nothing was added there.
 - Roadmap items 173 to 178 (driving checks) found no hard wedges and shipped no code. See ROADMAP.md.
+
+## v174 (roadmap item 180) - minimap position marker
+- The orange position triangle on the minimap now has a thin white outline so it stands out from the white traffic dots on the Ring Road. Canvas only, nothing else on the minimap changed (ring, ramps and streets were already clear in a 390px check).
