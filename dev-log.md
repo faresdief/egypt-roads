@@ -286,3 +286,6 @@ The ring corners are now quarter circles (R 150 m centre line, 30 m road) instea
 
 ## v174 (roadmap item 180) - minimap position marker
 - The orange position triangle on the minimap now has a thin white outline so it stands out from the white traffic dots on the Ring Road. Canvas only, nothing else on the minimap changed (ring, ramps and streets were already clear in a 390px check).
+
+## v175 (roadmap item 181) - Pyramids car park bays
+- The Pyramids car park (circle at x -1345 beside the Pyramids road) now has painted parking bay lines on both sides of the road: one flat transparent plane (canvas texture), no collision, road corridor left clear. Gate with the "الأهرامات" board, palms, lamps, Sphinx and pyramids were already there and are unchanged. Real site layout was not traced from a map, this is a small visual touch only.
