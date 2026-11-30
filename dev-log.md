@@ -239,3 +239,9 @@ The ring corners are now quarter circles (R 150 m centre line, 30 m road) instea
 - Boulevard median (z=60) is now drawn in separate pieces with open gaps at every cross street. Before, one long slab was drawn across the gaps, so it looked like a barrier across the road even though physics was open (66 of 66 crossing drives pass).
 - Fork assist only runs when the player is not steering (steer < 0.3), so it never fights the wheel.
 - Suite 34/34, draw calls 244-264.
+
+## v166
+- Removed the fork assist completely: the road never steers the car. The player steers.
+- Wall and zone-edge contact now rotates the car along the wall a little (wallAlign), so a car scraping a wall slides on instead of wedging at an angle.
+- Test: a bot that only steers (pure pursuit, angled and offset starts, both slip lanes, 3 east connectors) reaches the ring 180/180. Suite rerun for draw calls.
+- Known: driving straight into the divider tip of a fork still stops the car there (needs a steer to one lane).
