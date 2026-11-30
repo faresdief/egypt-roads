@@ -226,3 +226,6 @@ The ring corners are now quarter circles (R 150 m centre line, 30 m road) instea
 ## v162 - Arm minimap shows slip lanes
 - North/south arm minimap draws connectors up to the fork and the parallel slip lanes (and the Alexandria entry lanes) from rampS. Canvas only.
 - Left as is on purpose: city-car ghost mode (it resolves intersection deadlocks; changing it risks gridlock).
+
+## v163
+- Cars now pitch to follow ring ramps and the raised ring (world.js updCar, slope sampled 3 m ahead/behind, smoothed). City cars unaffected (no extra work off the ring).
