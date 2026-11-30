@@ -1111,6 +1111,11 @@ pz.forEach((z,n)=>{o3.position.set(RX,4.8,z);o3.updateMatrix();pim.setMatrixAt(n
 // gantries: two posts + beam, a sign over each carriageway
 const GZ=[-420,-60,300],gp=new T.InstancedMesh(new T.BoxGeometry(.7,7.4,.7),new T.MeshStandardMaterial({color:col(0x8a8f95),metalness:.4,roughness:.6}),GZ.length*2),gb=new T.InstancedMesh(new T.BoxGeometry(RW+1.4,.8,.8),new T.MeshStandardMaterial({color:col(0x8a8f95),metalness:.4,roughness:.6}),GZ.length);
 GZ.forEach((z,n)=>{for(let s=0;s<2;s++){o3.position.set(RX+(s?1:-1)*(RW/2+.3),3.7,z);o3.updateMatrix();gp.setMatrixAt(n*2+s,o3.matrix)}o3.position.set(RX,7.6,z);o3.updateMatrix();gb.setMatrixAt(n,o3.matrix)});gp.name='gantryP143';gb.name='gantryB143';sc3.add(gp,gb);
+// v164: road-end barriers where a city avenue has no ring connector, so a straight drive stops at a clear barrier instead of the ring wall (1 instanced mesh)
+{const E=[],hwE=9;const CE=[2,6,9],CN=[2,5,8];this.endB=[];const add=(cx,cz,rw,rd)=>{E.push([cx,cz,rw>rd]);this.endB.push({x0:cx-rw/2,x1:cx+rw/2,z0:cz-rd/2,z1:cz+rd/2})};
+for(let i=0;i<11;i++){if(!CE.includes(i))add(663,sc(i),2,2*hwE);if(!CN.includes(i)){add(sc(i),663,2*hwE,2);add(sc(i),-663,2*hwE,2)}}
+const eb=new T.InstancedMesh(new T.BoxGeometry(1,1.1,1),new T.MeshStandardMaterial({color:col(0xe5531f),roughness:.7,emissive:col(0x4a1600),emissiveIntensity:.6}),E.length);
+E.forEach((q,n)=>{o3.position.set(q[0],.55,q[1]);o3.scale.set(q[2]?2*hwE:2,1,q[2]?2:2*hwE);o3.rotation.set(0,0,0);o3.updateMatrix();eb.setMatrixAt(n,o3.matrix)});o3.scale.set(1,1,1);eb.name='roadend164';sc3.add(eb)}
 const sg=document.createElement('canvas');sg.width=512;sg.height=128;{const x=sg.getContext('2d');x.fillStyle='#0f5a3a';x.fillRect(0,0,512,128);x.strokeStyle='#e8efe8';x.lineWidth=8;x.strokeRect(6,6,500,116);x.fillStyle='#f4f8f4';x.textAlign='center';x.textBaseline='middle';x.font='700 66px Tahoma,Arial,sans-serif';x.fillText('الدائري',256,46);x.font='700 34px Tahoma,Arial,sans-serif';x.fillText('Ring Road  \u2022  الطريق الدائري',256,100)}
 const stx=new T.CanvasTexture(sg);stx.encoding=T.sRGBEncoding;stx.anisotropy=4;
 const sim=new T.InstancedMesh(new T.PlaneGeometry(11,2.75),new T.MeshStandardMaterial({map:stx,emissiveMap:stx,emissive:0xffffff,emissiveIntensity:.5,roughness:.7}),GZ.length*4);
@@ -1519,9 +1524,18 @@ a.veh.x=(a.ax?a.pos:sc(a.line))+a.ox;a.veh.z=(a.ax?sc(a.line):a.pos)+a.oz;const 
 if(Math.hypot(a.veh.x-pl.x,a.veh.z-pl.z)>330)this.newAgent(a)}
 // ---------- simulation ----------
 update(dt){if(this.dlg)return;const n=Math.max(1,Math.min(8,Math.ceil(dt*120))),h=dt/n;for(let i=0;i<n;i++)this.sim(h);this.post(dt)}
+forkAssist(p,h,st){if(this.g.state!=='ROAM'||p.speed<2||!this.ringH||!this.ringCon)return;const R=60,x=p.x,z=p.z,lt=(u,v0)=>v0+R*(1-Math.cos(Math.asin(Math.min(1,(u-700)/R))));let ax=0,u=0,n=1,cur=0,v0=3,c=0;
+if(x>699&&x<761){for(const q of this.ringCon){const w=q.hw-5;if(Math.abs(z-q.z)<lt(x,w)+7){ax=1;c=q.z;v0=w;u=x;cur=z-q.z;break}}}
+else if(Math.abs(z)>699&&Math.abs(z)<761){for(const xc of[-420,-60,300])if(Math.abs(x-xc)<lt(Math.abs(z),3)+7){ax=2;c=xc;v0=3;u=Math.abs(z);n=z>0?1:-1;cur=x-xc;break}}
+if(!ax)return;const F=this.fk||(this.fk={d:1});const th=Math.asin(Math.min(1,(u-700)/R)),tgt=lt(u,v0);
+const d=Math.abs(cur)>.3?(cur>0?1:-1):(Math.abs(st)>.2?(st>0?1:-1):F.d);F.d=d;
+const vx=ax===1?Math.cos(th):d*Math.sin(th),vz=ax===1?d*Math.sin(th):n*Math.cos(th),hh=Math.atan2(vx,vz);
+const fwd=Math.sin(p.h)*vx+Math.cos(p.h)*vz;if(fwd<.7)return;
+const err=d*tgt-cur,k=Math.min(1,h*40);const mv=err*k;if(ax===1)p.z+=mv;else p.x+=mv;
+const dh=Math.atan2(Math.sin(hh-p.h),Math.cos(hh-p.h));p.h+=dh*Math.min(1,h*14)}
 sim(h){const g=this.g,p=this.pl,k=g.keys;let s=(k.right?1:0)-(k.left?1:0);if(g.opt.tilt&&g.coarse)s=cl(s+(g.opt.inv?-1:1)*g.tilt/20,-1,1);s=cl(s+(g.wv||0),-1,1);
 const I={steer:s,thr:k.up?1:0,brk:k.down?1:0,hb:k.hb?1:0};p.grip=(this.onRoad(p.x,p.z)?1:.88)*(this.rain&&this.rain.on?.92:1);if(p.dmg>=100){I.thr=0}
-p.step(h,I);this.collide();for(const a of this.ag)this.agStep(a,h);this.dist=(this.dist||0)+p.speed*h;this.tlFine(h)}
+this.forkAssist(p,h,s);p.step(h,I);this.collide();for(const a of this.ag)this.agStep(a,h);this.dist=(this.dist||0)+p.speed*h;this.tlFine(h)}
 hit(f,px,pz){const p=this.pl,g=this.g;if(f>1.2&&px!==undefined&&this.pcar)S.dent(this.pcar,p,px,pz,f);p.dmg=Math.min(100,p.dmg+f*.7);this.bump=Math.max(this.bump,Math.min(1.5,f/8));if(f>2){g.audio.thud();if(f>4&&this.job&&this.job.stage==='ride'&&Date.now()-(this.lastHitSay||0)>5000){this.lastHitSay=Date.now();this.say(pick(L_HIT))}if(f>4){this.d.crashes++;if(this.job)this.job.crash=(this.job.crash|0)+1}}}
 say(t){if(!this.job||!this.job.name)return;this.g.popup(this.job.name+': '+t)}
 collide(){const p=this.pl,d=p.d,sn=Math.sin(p.h),cs=Math.cos(p.h),hl=d.len/2-1.1,R=d.wid/2+.1;
@@ -1531,6 +1545,7 @@ if(dd>=R)continue;if(dd<1e-4){const a=cx-r.x0,b=r.x1-cx,c=cz-r.z0,e=r.z1-cz,m=Ma
 p.x+=nx*ov;p.z+=nz*ov;const wv=p.wv(),vin=wv[0]*nx+wv[1]*nz;if(vin<0){p.setWv((wv[0]-1.25*vin*nx)*.96,(wv[1]-1.25*vin*nz)*.96);this.hit(-vin,cx-nx*.9,cz-nz*.9)}}};
 for(let i=i0-1;i<=i0+1;i++)for(let j=j0-1;j<=j0+1;j++){const L=this.bl[i*100+j];if(L)for(const r of L)wrect(r)}
 if(Math.abs(p.z-sc(BLV))<6)for(const r of this.med)wrect(r);
+if(this.endB&&(Math.abs(p.x)>650||Math.abs(p.z)>650))for(const r of this.endB)wrect(r);
 if(p.x<-690&&this.desR)for(const r of this.desR)wrect(r);
 if((p.x>this.ringX-20||Math.abs(p.z)>740||p.x<-700)&&this.ringMed)for(const r of this.ringMed)wrect(r);
 let arcIn=0;{const B0=this.bounds;if(this.ringArcs&&(p.x>B0.x1||p.x<B0.x0||p.z<B0.z0||p.z>B0.z1)){const AR=this.ringAR;for(const a of this.ringArcs){const dx=p.x-a[0],dz=p.z-a[1];if(dx*a[3]<=0||dz*a[4]<=0)continue;const r=Math.hypot(dx,dz);if(r<1)continue;arcIn=1;let rt=r;if(r<AR+2.35&&r>AR-2.35)rt=r>AR?AR+2.35:AR-2.35;if(rt<AR-15.5)rt=AR-15.5;if(rt>AR+15.5)rt=AR+15.5;if(rt!==r){const nx=dx/r,nz=dz/r,sg=rt>r?1:-1;p.x=a[0]+nx*rt;p.z=a[1]+nz*rt;const wv=p.wv(),mx=nx*sg,mz=nz*sg,vin=wv[0]*mx+wv[1]*mz;if(vin<0){p.setWv(wv[0]-1.4*vin*mx,wv[1]-1.4*vin*mz);this.hit(-vin*.5)}}break}}}

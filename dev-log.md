@@ -229,3 +229,8 @@ The ring corners are now quarter circles (R 150 m centre line, 30 m road) instea
 
 ## v163
 - Cars now pitch to follow ring ramps and the raised ring (world.js updCar, slope sampled 3 m ahead/behind, smoothed). City cars unaffected (no extra work off the ring).
+
+## v164 - Fork assist and road-end barriers
+- Fares could not get past barriers. Driving straight into any ring fork (3 east, 3 north, 3 south, including the boulevard) stopped dead at the gore tip. New roam.forkAssist(): the car is guided along the slip lane onto the ring, on the side it already leans to, else the steered side. Straight drives from all 10 test starts now end on the ring at speed.
+- City avenues with no ring connector ran into the ring wall; now a road-end barrier (1 instanced mesh, solid) stops the car at the city edge (x or z = +-663).
+- Test: /downloads/t/suite.mjs 34 checks, probe176 straight-drive from every connector.
