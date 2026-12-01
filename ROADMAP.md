@@ -10,7 +10,7 @@ Reading of Fares's note (Dec 1, 1:20 PM): "make it work on all ships, plan up to
 - [done] v205 Boarding prompt: stop on the marker, the fare (50 EGP) is shown, boarding refused with less
 - [done] v206 Sailing screen: short crossing scene, then arrival
 - [done] v207 Cairo dock on the Nile side of the main city, with a sign and a drop-off marker
-- v208 Alexandria port dock and a second ship in the Mediterranean
+- [done] v208 Alexandria port dock and a second ship in the Mediterranean
 - v209 Ride from Alexandria to Cairo (same fare rule)
 - v210 More ships: every ship in the game has a dock and a route (the "all ships" part)
 - v211 Ticket HUD: fare, route name and trip time on the sailing screen
