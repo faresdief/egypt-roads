@@ -1048,9 +1048,10 @@ pickKind(){const d=this.d;if(d.ch<CH.length&&CH[d.ch].k!=='any')return CH[d.ch].
  setMk(c,pos,r){if(this.job.mk)this.scene.remove(this.job.mk);const m=this.mkMarker(c,r||9),w=WR(pos.x,pos.z);m.position.set(w[0],0,w[1]);this.scene.add(m);this.job.mk=m}
  alexPts(){return[{x:-200,z:-3028,ew:1,sd:1},{x:0,z:-3028,ew:1,sd:1},{x:250,z:-3028,ew:1,sd:1},{x:-250,z:-2900,ew:0,sd:1},{x:130,z:-2900,ew:0,sd:1},{x:-300,z:-2800,ew:1,sd:1},{x:200,z:-2800,ew:1,sd:1},{x:200,z:-3100,ew:1,sd:1}]}
  suezPts(){return[{x:3024,z:-200,ew:0,sd:-1},{x:3024,z:150,ew:0,sd:-1},{x:3024,z:330,ew:0,sd:-1},{x:2800,z:-200,ew:0,sd:-1},{x:2800,z:150,ew:0,sd:-1},{x:2800,z:330,ew:0,sd:-1},{x:2900,z:-120,ew:1,sd:1},{x:2950,z:240,ew:1,sd:1},{x:2900,z:60,ew:1,sd:1}]}
+ luxPts(){return[{x:60,z:2300,ew:0,sd:1},{x:60,z:2480,ew:0,sd:-1},{x:60,z:2620,ew:0,sd:1},{x:-10,z:2409,ew:1,sd:1},{x:130,z:2409,ew:1,sd:-1},{x:-10,z:2549,ew:1,sd:1},{x:130,z:2549,ew:1,sd:-1},{x:0,z:2689,ew:1,sd:-1},{x:120,z:2689,ew:1,sd:1},{x:-51,z:2500,ew:0,sd:1},{x:171,z:2500,ew:0,sd:-1}]}
  psPts(){return[{x:1505,z:-2380,ew:0,sd:1},{x:1505,z:-2520,ew:0,sd:-1},{x:1505,z:-2650,ew:0,sd:1},{x:1400,z:-2450,ew:1,sd:1},{x:1600,z:-2450,ew:1,sd:-1},{x:1400,z:-2580,ew:1,sd:1},{x:1600,z:-2580,ew:1,sd:-1},{x:1300,z:-2680,ew:1,sd:-1},{x:1450,z:-2680,ew:1,sd:1},{x:1650,z:-2680,ew:1,sd:-1}]}
- newJob(){const p=this.pl;let k=this.pickKind();const inSuez=p.x>2600,inAlex=p.z<-2760&&p.x>-420&&p.x<320,inPS=p.z<-2290&&p.z>-2730&&p.x>1225&&p.x<1785;let pu,dr;
-  if(inAlex||inSuez||inPS){if(k!=='fare'&&k!=='rush'&&k!=='gentle'&&k!=='tour')k='fare';const A=(inPS?this.psPts():inSuez?this.suezPts():this.alexPts()).sort(()=>Math.random()-.5);pu=A.find(q=>Math.hypot(q.x-p.x,q.z-p.z)>60)||A[0];dr=A.find(q=>q!==pu&&Math.hypot(q.x-pu.x,q.z-pu.z)>150)||A.find(q=>q!==pu)}
+ newJob(){const p=this.pl;let k=this.pickKind();const inSuez=p.x>2600,inAlex=p.z<-2760&&p.x>-420&&p.x<320,inPS=p.z<-2290&&p.z>-2730&&p.x>1225&&p.x<1785,inLX=p.z>2190&&p.z<2705&&p.x>-65&&p.x<185;let pu,dr;
+  if(inAlex||inSuez||inPS||inLX){if(k!=='fare'&&k!=='rush'&&k!=='gentle'&&(k!=='tour'||inLX))k='fare';const A=(inLX?this.luxPts():inPS?this.psPts():inSuez?this.suezPts():this.alexPts()).sort(()=>Math.random()-.5);pu=A.find(q=>Math.hypot(q.x-p.x,q.z-p.z)>60)||A[0];dr=A.find(q=>q!==pu&&Math.hypot(q.x-pu.x,q.z-pu.z)>150)||A.find(q=>q!==pu)}
   else{pu=this.randPoint(p.x,p.z,140,420);dr=this.randPoint(pu.x,pu.z,320,880)}
   let dist=Math.abs(pu.x-dr.x)+Math.abs(pu.z-dr.z),name=k==='delivery'?'طلب مطعم':pick(NAMES);
   if(k==='vip')name=pick(VIPS);
