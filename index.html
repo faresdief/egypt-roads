@@ -1370,6 +1370,17 @@ const pmesh=new T.Mesh(pg,new T.MeshStandardMaterial({color:col(0x6a6d70),roughn
 pm2(tx('الأقصر','Luxor',true),16,4,SX,5.4,GZ-.5,Math.PI,'hwylx234sign');
 pm2(tx('مرحباً بكم في الأقصر','Welcome to Luxor',false),30,6,SX,13,EZ-.2,Math.PI,'hwylx234gate')}
 this.hwy.push({ax:'z',lc:SX,lo:SZ0,hi:SZ1,out:1,r:2,w:4,lux:1});this.ringD2.push([SX-25.5,SX+25.5,SZ0-6,SZ1])}
+// v236: Luxor street grid at the end of the south highway (one merged vertex-coloured mesh, drivable rects in ringD2, psIn extended so the ring arc clamp leaves it alone)
+{const LR=[[45,75,2199,2698],[-60,180,2400,2418],[-60,180,2540,2558],[-60,180,2680,2698],[-60,-42,2400,2698],[162,180,2400,2698]];
+for(const r of LR)this.ringD2.push(r);this.lxR2=LR;const pi0=this.psIn;this.psIn=(x,z)=>(pi0&&pi0(x,z))||(x>-65&&x<185&&z>2190&&z<2705)||(x>33&&x<87&&z>789);
+const P=[],N=[],C=[],rs=mul32(236),SB=(w,h,d,x,y,z,c)=>{const g=new T.BoxGeometry(w,h,d).toNonIndexed();g.translate(x,y,z);const pa=g.attributes.position,na=g.attributes.normal;for(let q=0;q<pa.count;q++){P.push(pa.getX(q),pa.getY(q),pa.getZ(q));N.push(na.getX(q),na.getY(q),na.getZ(q));C.push(c[0],c[1],c[2])}};
+const ASP=[.16,.17,.2],YLL=[.95,.8,.1],PAL=[[.88,.78,.6],[.82,.68,.5],[.9,.84,.7],[.75,.62,.45],[.92,.8,.62],[.8,.72,.58]];
+LR.forEach(r=>{const cx=(r[0]+r[1])/2,cz=(r[2]+r[3])/2,w=r[1]-r[0],d=r[3]-r[2];SB(w,.06,d,cx,.3,cz,ASP);const ew=w>d;for(let t=(ew?r[0]:r[2])+4;t<(ew?r[1]:r[3])-4;t+=10){ew?SB(4,.02,.3,t,.34,cz,YLL):SB(.3,.02,4,cx,.34,t,YLL)}});
+const BK=[];for(const xs of[[-40,43],[77,160]])for(const zs of[[2212,2398],[2420,2538],[2560,2678]])BK.push([xs[0],xs[1],zs[0],zs[1]]);
+for(const b of BK)for(let x=b[0];x<b[1]-11;){const w=12+rs()*8;if(x+w>b[1])break;for(let z=b[2];z<b[3]-11;){const d=12+rs()*8;if(z+d>b[3])break;const hh=7+rs()*rs()*16,c=PAL[Math.floor(rs()*PAL.length)],xc=x+w/2,zc=z+d/2;
+SB(w,hh,d,xc,hh/2,zc,c);SB(w+.8,.9,d+.8,xc,hh+.45,zc,[c[0]*.62,c[1]*.62,c[2]*.62]);for(let y=4;y<hh-2;y+=4.5)SB(w+.12,1.3,d+.12,xc,y,zc,[.2,.24,.3]);z+=d+5}x+=w+5}
+const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));g.setAttribute('normal',new T.BufferAttribute(new Float32Array(N),3));g.setAttribute('color',new T.BufferAttribute(new Float32Array(C),3));
+const cm=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.85,metalness:0,emissive:col(0x14120c),emissiveIntensity:.5}));cm.name='hwylx236city';sc3.add(cm)}
 const LH=[],perH=this.low?10:this.coarse?16:24,rnh=mul32(147);HW.forEach((h,hi)=>{const L=h.hi-h.lo;for(let k=0;k<12;k++){const ob=k<6,l=(ob?1:-1)*(3.85+3.7*(k%6)),v=(ob?h.out:-h.out)*(24+(k%6)*1.6+(ob?0:1)),sp=L/perH;for(let q=0;q<perH;q++)LH.push({hi,l,a0:h.lo+q*sp+(rnh()-.5)*sp*.3,v,c:rnh()})}});
 const imH=new T.InstancedMesh(this.rcG,this.rcM,LH.length);LH.forEach((c,n)=>imH.setColorAt(n,new T.Color().setRGB(...this.rcP[Math.floor(c.c*this.rcP.length)]).convertSRGBToLinear()));imH.name='hwycars147';imH.frustumCulled=false;sc3.add(imH);this.hwI=imH;this.hwL=LH;
 this.ringD2.push([-85.5,-34.5,-3000,-764],[764,3000,34.5,85.5])}

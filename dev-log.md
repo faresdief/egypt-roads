@@ -541,3 +541,6 @@ On the south highway: a gantry at z 905 with a green sign (الأقصر / Luxor)
 
 ## v235 Traffic on the Luxor road (shipped)
 The v233/v234 south highway block moved before the highway car list, so the existing instanced car mesh (hwycars147) now also holds 24 cars per lane on the Luxor road (12 lanes, same speeds, braking and player collision as Suez and Alexandria). The near-highway collision check and the minimap car dots now also run for z>740 / z>395. No new draw call (one mesh, 576 to 864 instances). Drive bot with traffic on: 0 wedges, same slow pace as the Suez run with traffic (the bot is capped at 16 m/s). Suite 34/34 (253 to 274 draw calls).
+
+## v236 Luxor street grid (shipped)
+The Luxor road now ends in a small city (z 2199..2698): a 30 m main street at x 45..75, three 18 m cross streets (z 2400, 2540, 2680, x -60..180), two side streets (x -60 and 162) and six blocks of sandy-coloured buildings in one merged mesh (hwylx236city, +1 draw call, vertex colours, no walls on entrances). Drivable rects pushed to ringD2; psIn extended so the ring arc clamp ignores the city and the highway. Street bot (probe356): 18/18 waypoints through every street and back down the highway, 0 recoveries, 0 wedges. Not yet: minimap streets, taxi jobs, fuel stations, landmark.
