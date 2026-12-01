@@ -7,7 +7,7 @@ Reading of Fares's note (Dec 1, 1:20 PM): "make it work on all ships, plan up to
 
 ## Phase 1: Ship ride to Cairo (v204 to v212)
 - [done] v204 Suez port dock: a pier with a sign "ميناء السويس" and a boarding marker next to the moving ship
-- v205 Boarding prompt: stop on the marker, the fare (50 EGP) is shown, boarding refused with less
+- [done] v205 Boarding prompt: stop on the marker, the fare (50 EGP) is shown, boarding refused with less
 - v206 Sailing screen: short crossing scene, then arrival
 - v207 Cairo dock on the Nile side of the main city, with a sign and a drop-off marker
 - v208 Alexandria port dock and a second ship in the Mediterranean

@@ -413,3 +413,6 @@ Idea, not built: board the ship at a big port and ride it to Cairo for about 50 
 
 ## v204: Suez port dock
 A wooden pier into the Canal at z 110..130, a "ميناء السويس / Suez Port" sign facing the corniche, and a blue boarding marker on the corniche at (3024,120). No boarding logic yet (v205). +1 draw call for the sign and the marker.
+
+## v205: Suez boarding prompt
+Stopping at the blue marker at the Suez port shows a popup: the 50 EGP ship ride to Cairo is "coming soon" with 50+ coins, or "need 50 EGP" below that. Nothing is charged yet, there is no trip yet (sailing screen is v206).
