@@ -1217,13 +1217,19 @@ for(const off of ew?[r[2]+.7,r[3]-.7]:[r[0]+.7,r[1]-.7]){for(let t=ew?r[0]:r[2];
 for(let t=(ew?r[0]:r[2])+4;t<(ew?r[1]:r[3])-4;t+=10){const px=ew?t:cx,pz=ew?cz:t;if(inR(px,pz,k))continue;ew?SB(4,.02,.3,px,.34,pz,YLL):SB(.3,.02,4,px,.34,pz,YLL)}});
 // blocks of buildings: [x0,x1,z0,z1] with z0<z1
 const BK=[[2814,3008,-290,-134],[2814,3008,-111,28],[2814,3008,92,231],[2814,3008,249,410],[2620,2786,-290,28],[2620,2786,92,410]];
-for(const b of BK){for(let x=b[0];x<b[1]-13;){const w=14+rs()*8;if(x+w>b[1])break;for(let z=b[2];z<b[3]-13;){const d=14+rs()*8;if(z+d>b[3])break;const hh=9+rs()*rs()*30,c=PAL[Math.floor(rs()*PAL.length)],xc=x+w/2,zc=z+d/2;
+for(const b of BK){if(b[2]===92&&b[0]===2814)continue;for(let x=b[0];x<b[1]-13;){const w=14+rs()*8;if(x+w>b[1])break;for(let z=b[2];z<b[3]-13;){const d=14+rs()*8;if(z+d>b[3])break;const hh=9+rs()*rs()*30,c=PAL[Math.floor(rs()*PAL.length)],xc=x+w/2,zc=z+d/2;
 SB(w,hh,d,xc,hh/2,zc,c);SB(w+.8,.9,d+.8,xc,hh+.45,zc,[c[0]*.62,c[1]*.62,c[2]*.62]);
 for(let y=4;y<hh-2;y+=4.5)SB(w+.12,1.3,d+.12,xc,y,zc,[.2,.24,.3]);
 z+=d+6}x+=w+6}}
 // Suez Canal strip behind the end gate, and a port crane
 SB(70,.3,720,3085,.05,60,[.1,.35,.6]);SB(8,.6,720,3045,.2,60,[.75,.68,.52]);SB(8,.6,720,3125,.2,60,[.75,.68,.52]);
 for(const sd of[-1,1]){const zc=60+sd*110;for(const l of[-9,9]){SB(1.4,34,1.4,3040,17,zc+l,[.8,.14,.1]);SB(1.4,34,1.4,3130,17,zc+l,[.8,.14,.1])}SB(100,2,22,3085,34,zc,[.85,.85,.85]);SB(2,16,2,3085,26,zc,[.8,.14,.1])}
+// v198: Al-Arbaeen Mosque on the block south of the highway (block 2814..3008 x 92..231 kept free of random buildings)
+{const mx=2910,mz=165,WH=[.95,.94,.9],GR=[.2,.55,.4],GD=[.85,.7,.2];
+SB(150,.5,120,mx,.4,mz,[.8,.76,.66]);SB(56,15,44,mx,8,mz,WH);SB(58,1.2,46,mx,15.6,mz,[.75,.72,.62]);
+for(let i=0;i<5;i++)SB(5,8,.4,mx-20+i*10,6,mz-22.2,[.15,.3,.35]);
+let r=17;for(let i=0;i<7;i++){const h=2.4;SB(r*1.7,h,r*1.7,mx,16.2+i*h+h/2,mz,i%2?GR:[.25,.62,.45]);r*=.84}SB(1,8,1,mx,36,mz,GD);SB(3,.8,.8,mx,38,mz,GD);
+for(const sx of[-1,1])for(const sz of[-1,1]){const cx=mx+sx*36,cz=mz+sz*28;SB(4.4,50,4.4,cx,25,cz,WH);SB(6,1.4,6,cx,34,cz,[.75,.72,.62]);SB(6,1.4,6,cx,44,cz,[.75,.72,.62]);SB(3.4,6,3.4,cx,53,cz,WH);SB(2.4,5,2.4,cx,58.5,cz,GR);SB(.8,5,.8,cx,63,cz,GD)}}
 // v197: cargo ship on the Canal and the Port Tawfik memorial on the west quay
 {const zs=300;SB(20,5,120,3085,2.5,zs,[.12,.16,.3]);SB(20.4,1.2,120.4,3085,5.4,zs,[.7,.1,.1]);SB(10,.5,12,3085,5.2,zs+60,[.12,.16,.3]);
 const CC=[[.8,.2,.15],[.2,.4,.75],[.9,.7,.15],[.2,.6,.3],[.85,.85,.85]];for(let i=0;i<8;i++)for(let j=0;j<2;j++)for(let l=0;l<(i%3?2:1)+1;l++)SB(8,3,11,3080+j*10-2,8+l*3.1,zs-52+i*11.5,CC[(i*2+j+l)%5]);

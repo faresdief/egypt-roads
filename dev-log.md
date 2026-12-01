@@ -389,3 +389,6 @@ The ring corners are now quarter circles (R 150 m centre line, 30 m road) instea
 
 ## v197: Suez Canal ship and Port Tawfik memorial
 Stylised cargo ship (hull, containers, bridge) on the Canal at z 300 and an obelisk memorial on the west quay at z 330, in the merged Suez city mesh (no extra draw calls). No collision (off the drivable area). Not an exact copy of the real memorial.
+
+## v198: Al-Arbaeen Mosque (Suez)
+Stylised mosque (hall, stepped green dome, four minarets) on the block south of the highway at x 2910 z 165. Block kept free of random buildings. In the merged Suez mesh, no extra draw calls, no collision. Not a replica.
