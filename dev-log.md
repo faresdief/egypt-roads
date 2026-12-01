@@ -379,3 +379,10 @@ The ring corners are now quarter circles (R 150 m centre line, 30 m road) instea
 
 ## v195 Corniche palms
 - 22 stylised palm trees (trunk, crossed fronds, crown) on the sea-side kerb between the lamps, merged into the city mesh (no extra draw calls). Off the road, no collision.
+
+## Alexandria hold-gas regression (no version)
+- 10 hold-gas starts (causeway, apron corners, corniche both ends, N-S streets, ES street, highway junction): max stuck 0.2 to 0.9 s, reverse moved the car up to 11 m. Two runs returned "not recovered" in the first pass only because reversing and then driving forward went back to the same wall; a repeat of those two starts recovered. No geometry change needed.
+
+## v196 Drivable Suez
+- Replaced the ribbon of Suez buildings with a street grid like Alexandria: highway continuation to x 3030, a corniche along the Canal (x 3012..3036, z -300..420), a cross street at x 2800 (split around the highway), two E-W streets at z -120 and z 240, six building blocks, asphalt with edge lines and dashes. Suez highway gate bar removed, outer rails skipped at the junction. Roads shown on the minimap (suezRoads).
+- Tests: waypoint bot 14/14, 0 wedges. Hold-gas from 10 starts all moved on (one "not recovered" reading was the bot driving back into the same wall; repeat recovered, reverse moved 7 to 9 m).
