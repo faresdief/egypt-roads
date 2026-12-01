@@ -437,3 +437,9 @@ Pause menu has a "كود هدية" button that opens a code box. OWNER gives 50,
 
 ## v212 Ticket HUD
 Sailing overlay now shows a ticket line: route (from -> to), fare 50 EGP and trip time 5 s. No change to ride logic.
+
+## Ride regression (no version bump)
+probe337: for each port ride (Alexandria, Suez, Cairo), state stays ROAM, fuel unchanged, taxi job unchanged (job was null in the probe, so an active taxi job was NOT tested), coins -50 exactly, overlay removed after 5 s. Nothing needed fixing.
+
+## v213 Port Said highway and gate sign
+A 30 m wide road branches north off the Suez highway at x=1505 (z 36 to -2300), with rails, a green "بورسعيد / Port Said" direction sign on the highway at x=1300, and a gate sign "مرحباً بكم في بورسعيد" at the north end. Port Said city itself comes in v214. The road is a drivable rect in ringD2. Fix needed: the ring-corner arc clamp in sim snapped any car at z<-630 and x>630 back to the ring, so the clamp is skipped inside the Port Said road. The Suez highway north rails are cut open at the junction. Bot probe340: out and back, 0 wedges. Gate end is a dead end (reverse to leave); no walls at the entrance.

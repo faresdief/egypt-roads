@@ -15,10 +15,10 @@ Reading of Fares's note (Dec 1, 1:20 PM): "make it work on all ships, plan up to
 - [done] v210 More ships: every ship in the game has a dock and a route (the "all ships" part)
 - [done] v211 Redeem codes (OWNER = 50,000 EGP, haha = 5,000 EGP) (added at Fares request)
 - [done] v212 Ticket HUD: fare, route name and trip time on the sailing screen
-- v213 Ride regression: coins, taxi job state, fuel and position are right after each trip
+- [done] Ride regression (no code change; probe337): coins, taxi job state, fuel and position are right after each trip
 
 ## Phase 2: Third city, Port Said (v213 to v224)
-- v213 Port Said highway from Cairo with the gate sign
+- [done] v213 Port Said highway from Cairo with the gate sign (branch off the Suez highway at x=1505, gate at z=-2290)
 - v214 Street grid and corniche
 - v215 Port Said lighthouse landmark
 - v216 Suez Canal Authority building landmark
