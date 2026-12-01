@@ -13,6 +13,7 @@ Reading of Fares's note (Dec 1, 1:20 PM): "make it work on all ships, plan up to
 - [done] v208 Alexandria port dock and a second ship in the Mediterranean
 - [done] v209 Ride from Alexandria to Cairo (same fare rule)
 - [done] v210 More ships: every ship in the game has a dock and a route (the "all ships" part)
+- [done] v211 Redeem codes (OWNER = 50,000 EGP, haha = 5,000 EGP) (added at Fares request)
 - v211 Ticket HUD: fare, route name and trip time on the sailing screen
 - v212 Ride regression: coins, taxi job state, fuel and position are right after each trip
 
