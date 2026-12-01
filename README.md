@@ -12,14 +12,14 @@
 
 ## How it was built and tested (English)
 
-Egypt Roads is a no-build, single-page 3D game: Three.js, plain JavaScript, real OpenStreetMap road data, and a service worker for offline play. It was built with AI-assisted development and checked with automated tests rather than by eye:
+Egypt Roads is a browser-based 3D driving game with Egypt-inspired cities (Cairo, Alexandria, Suez, Port Said), taxi jobs and touch controls. It is built with Three.js and plain JavaScript, with a service worker for offline play. It was built with AI-assisted development and checked with automated tests rather than by eye:
 
 - A headless browser test suite runs against the built page.
-- A test bot drives every street of the map and fails if the car gets stuck.
+- A test bot drives every street of the new cities and fails if the car gets stuck.
 - An automatic quality scaler adapts resolution and shadows to the measured frame rate, so it runs on weak phones.
-- Map data is converted from OpenStreetMap into a compact JSON file; `build.py` regenerates `index.html` from the source files.
+- `build.py` regenerates `index.html` from the source files.
 
-Latest addition: Port Said, with its street grid, corniche, lighthouse and the Suez Canal Authority building.
+Latest addition: Port Said, with its street grid, corniche, lighthouse, Suez Canal Authority building and harbour. An earlier prototype used OpenStreetMap road data for Cairo; the real-map mode is no longer part of the game.
 
 ## التحكم
 
