@@ -470,3 +470,11 @@ Instanced lamps (poles plus glow heads, 20 on the main street edges at x 1488.6 
 
 ## v222 Port Said dock
 Pier into the sea off the corniche at x 1590 (z -2692 to -2726), sign "ميناء بورسعيد / Port Said Port", blue boarding marker on the corniche at (1590,-2680) from mkStations. Driving onto it at speed under 5 with 50 EGP sails to Cairo with the same ticket screen and fare. The Port Said dock is skipped while a taxi job is active, so a passenger is never carried to another city. Only the Port Said to Cairo direction is added; the other ports still go where they went before.
+
+## v223 Canal ship traffic
+Second ship on the Suez Canal: a green tanker (hwycanalship223, one merged mesh, 96 m long) in its own lane at x 3107, sailing the opposite way to the cargo ship (x 3085) at 4 m/s, bouncing between z -200 and 330. No collision, off the roads. One extra draw call.
+
+## v224 Port Said regression
+Ran: street bot (13/13, 0 wedges), highway-to-gate bot (0 wedges), Port Said taxi jobs (8/8 incl. a tour, 0 wedges, all points inside the drivable rects), fuel stations, ride regression with the Port Said dock.
+Found one real bug: the corniche fuel station (1600,-2680) is 10 m from the dock marker (1590,-2680), so refuelling there also paid 50 EGP and started the ship ride (seen as -50 coins in the probe). Fix: the station moved to x 1700 (sign at z -2696). After the fix the refuel costs only the fuel and the dock still sails to Cairo from its own marker; with a taxi job active the dock does nothing.
+Also in this publish: the v223 dev-log and ROADMAP notes that did not reach the repo before.
