@@ -431,3 +431,6 @@ Stopped at the Alexandria port marker with 50+ coins: 50 EGP is charged, the 5 s
 
 ## v210: every port is a real ride
 Suez and the Cairo dock now sell the 50 EGP ride too. Suez goes to Cairo (-668,-180). Cairo goes to Alexandria (-120,-3028, on the corniche, 60 m from the marker). The overlay names the destination. Under 50 coins: refused, nothing charged. Each arrival is 16 m or more from its own marker so there is no instant re-board.
+
+## v211: redeem codes
+Pause menu has a "كود هدية" button that opens a code box. OWNER gives 50,000 EGP, haha gives 5,000 EGP (case-insensitive, can be used again). A wrong code shows "كود غلط". Client-side only: the codes are readable in race.js.
