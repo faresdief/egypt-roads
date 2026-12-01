@@ -380,6 +380,11 @@ class Roam{
      // Suez Canal strip behind the end gate, and a port crane
      SB(70,.3,720,3085,.05,60,[.1,.35,.6]);SB(8,.6,720,3045,.2,60,[.75,.68,.52]);SB(8,.6,720,3125,.2,60,[.75,.68,.52]);
      for(const sd of[-1,1]){const zc=60+sd*110;for(const l of[-9,9]){SB(1.4,34,1.4,3040,17,zc+l,[.8,.14,.1]);SB(1.4,34,1.4,3130,17,zc+l,[.8,.14,.1])}SB(100,2,22,3085,34,zc,[.85,.85,.85]);SB(2,16,2,3085,26,zc,[.8,.14,.1])}
+     // v197: cargo ship on the Canal and the Port Tawfik memorial on the west quay
+     {const zs=300;SB(20,5,120,3085,2.5,zs,[.12,.16,.3]);SB(20.4,1.2,120.4,3085,5.4,zs,[.7,.1,.1]);SB(10,.5,12,3085,5.2,zs+60,[.12,.16,.3]);
+      const CC=[[.8,.2,.15],[.2,.4,.75],[.9,.7,.15],[.2,.6,.3],[.85,.85,.85]];for(let i=0;i<8;i++)for(let j=0;j<2;j++)for(let l=0;l<(i%3?2:1)+1;l++)SB(8,3,11,3080+j*10-2,8+l*3.1,zs-52+i*11.5,CC[(i*2+j+l)%5]);
+      SB(14,14,12,3085,12,zs+46,[.92,.92,.9]);SB(12,3,10,3085,20.5,zs+46,[.92,.92,.9]);SB(2.5,7,2.5,3085,24,zs+46,[.8,.14,.1]);
+      SB(9,1.2,9,3046,1.2,330,[.8,.74,.6]);SB(6,2.4,6,3046,3,330,[.85,.8,.68]);SB(3.6,26,3.6,3046,16,330,[.9,.86,.74]);SB(2.4,4,2.4,3046,31,330,[.9,.86,.74]);SB(1.2,2,1.2,3046,34,330,[.86,.7,.2])}
      const cg=new T.BufferGeometry();cg.setAttribute('position',new T.BufferAttribute(new Float32Array(SP),3));cg.setAttribute('normal',new T.BufferAttribute(new Float32Array(SN2),3));cg.setAttribute('color',new T.BufferAttribute(new Float32Array(SO),3));
      const cm=new T.Mesh(cg,new T.MeshStandardMaterial({vertexColors:true,roughness:.85,metalness:0,emissive:col(0x14120c),emissiveIntensity:.5}));cm.name='hwysuezcity182';sc3.add(cm)}
     // v188: drivable Alexandria (replaces the v183 buildings): streets, corniche, blocks of buildings, sea and fort. Name starts with hwy so the ring lift skips it.

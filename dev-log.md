@@ -386,3 +386,6 @@ The ring corners are now quarter circles (R 150 m centre line, 30 m road) instea
 ## v196 Drivable Suez
 - Replaced the ribbon of Suez buildings with a street grid like Alexandria: highway continuation to x 3030, a corniche along the Canal (x 3012..3036, z -300..420), a cross street at x 2800 (split around the highway), two E-W streets at z -120 and z 240, six building blocks, asphalt with edge lines and dashes. Suez highway gate bar removed, outer rails skipped at the junction. Roads shown on the minimap (suezRoads).
 - Tests: waypoint bot 14/14, 0 wedges. Hold-gas from 10 starts all moved on (one "not recovered" reading was the bot driving back into the same wall; repeat recovered, reverse moved 7 to 9 m).
+
+## v197: Suez Canal ship and Port Tawfik memorial
+Stylised cargo ship (hull, containers, bridge) on the Canal at z 300 and an obelisk memorial on the west quay at z 330, in the merged Suez city mesh (no extra draw calls). No collision (off the drivable area). Not an exact copy of the real memorial.
