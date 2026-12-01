@@ -461,3 +461,6 @@ Toll plaza on the Port Said highway at z -1200: overhead canopy (y 6.4 to 7.8) a
 
 ## v219 Taxi jobs in Port Said
 When the taxi is inside the Port Said city (x 1225..1785, z -2730..-2290) new jobs use psPts: 10 pickup/drop points on the main street, both cross streets and the corniche, all inside the drivable rects. Kinds limited to fare, rush, gentle and tour (like Suez and Alexandria). Tour stops: the lighthouse (1740,-2680) and the Suez Canal Authority (1300,-2680), on the corniche since the buildings themselves are off-road.
+
+## v220 Port Said fuel stations
+Two more stations in the existing list (marker, sign, pole; refuel at speed under 5 within 10 m, minimap square): main street at (1505,-2340) with the sign at x 1486, and corniche at (1600,-2680) with the sign at z -2696. Both markers are on the drivable road, signs and poles are outside the rects.
