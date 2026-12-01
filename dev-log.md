@@ -478,3 +478,26 @@ Second ship on the Suez Canal: a green tanker (hwycanalship223, one merged mesh,
 Ran: street bot (13/13, 0 wedges), highway-to-gate bot (0 wedges), Port Said taxi jobs (8/8 incl. a tour, 0 wedges, all points inside the drivable rects), fuel stations, ride regression with the Port Said dock.
 Found one real bug: the corniche fuel station (1600,-2680) is 10 m from the dock marker (1590,-2680), so refuelling there also paid 50 EGP and started the ship ride (seen as -50 coins in the probe). Fix: the station moved to x 1700 (sign at z -2696). After the fix the refuel costs only the fuel and the dock still sails to Cairo from its own marker; with a taxi job active the dock does nothing.
 Also in this publish: the v223 dev-log and ROADMAP notes that did not reach the repo before.
+
+## v225 Draw-call measurement (no code change)
+Probe: probe347 (headless Chrome, 390x844, SwiftShader, game at v224, other cars hidden, 1.5 s settle at each spot). Draw calls per frame (renderer.info) and triangles:
+
+| Place | Calls | Triangles |
+|---|---|---|
+| Cairo center | 280 | 391,804 |
+| Cairo north | 273 | 391,350 |
+| Ring east | 272 | 461,084 |
+| Ring west | 265 | 384,024 |
+| Ring corner NE | 265 | 503,664 |
+| Nile bridge | 268 | 384,138 |
+| Suez highway mid | 253 | 482,488 |
+| Suez toll | 252 | 482,486 |
+| Suez city | 247 | 481,580 |
+| Alexandria | 256 | 506,726 |
+| Port Said highway (z -1200) | 259 | 502,032 |
+| Port Said gate | 255 | 500,668 |
+| Port Said main street | 250 | 500,494 |
+| Port Said corniche | 253 | 501,138 |
+| Port Said harbour | 254 | 501,140 |
+
+Findings: the highest count is Cairo center (280), still 50 under the 330 limit. Every place is between 247 and 280. The scene has 2,302 meshes of which about 1,560 are visible flags on at all times; the calls differ by place only because of frustum culling, so the far-mesh hiding planned for v226 has a small possible gain (about 10 to 25 calls at most in Cairo) and a risk of pop-in. Triangles are 384k to 507k and highest in Alexandria and the ring corner. These are numbers from a software renderer, so frame time was not measured (it would not match a phone).
