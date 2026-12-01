@@ -1,0 +1,66 @@
+# Egypt Roads roadmap, v204 to v250
+
+Rules for every version: free tools only, one visible change per version, a 390px screenshot, draw calls under 330, no walls on entrances or exits, the car is never auto-steered, no-stuck first, honest limits, and never touch the real-map mode (cancelled) or .github/workflows.
+Status is updated in dev-log.md. The plan can change when Fares asks.
+
+Reading of Fares's note (Dec 1, 1:20 PM): "make it work on all ships, plan up to v250". Taken as: the paid ship ride to Cairo (about 50 EGP, refuse boarding below that) works from every big port and every ship in the game, not only Suez. Not yet confirmed with him.
+
+## Phase 1: Ship ride to Cairo (v204 to v212)
+- [done] v204 Suez port dock: a pier with a sign "ميناء السويس" and a boarding marker next to the moving ship
+- [done] v205 Boarding prompt: stop on the marker, the fare (50 EGP) is shown, boarding refused with less
+- v206 Sailing screen: short crossing scene, then arrival
+- v207 Cairo dock on the Nile side of the main city, with a sign and a drop-off marker
+- v208 Alexandria port dock and a second ship in the Mediterranean
+- v209 Ride from Alexandria to Cairo (same fare rule)
+- v210 More ships: every ship in the game has a dock and a route (the "all ships" part)
+- v211 Ticket HUD: fare, route name and trip time on the sailing screen
+- v212 Ride regression: coins, taxi job state, fuel and position are right after each trip
+
+## Phase 2: Third city, Port Said (v213 to v224)
+- v213 Port Said highway from Cairo with the gate sign
+- v214 Street grid and corniche
+- v215 Port Said lighthouse landmark
+- v216 Suez Canal Authority building landmark
+- v217 Harbour with ships and cranes
+- v218 Toll plaza on the Port Said highway
+- v219 Taxi jobs in Port Said with tour stops
+- v220 Fuel stations
+- v221 Lamps and palms
+- v222 Port Said dock for the ship ride
+- v223 Canal ship traffic: a second ship sailing the other way
+- v224 Port Said regression, minimap and road check
+
+## Phase 3: Performance (v225 to v232)
+- v225 Measure draw calls per city and per stage, write the numbers in dev-log.md
+- v226 Hide far city meshes when the player is far away (visible only as a smaller distant look)
+- v227 Merge small meshes where it is safe
+- v228 Cheaper night lights
+- v229 Lower memory use on first load
+- v230 Faster first load (lazy city build)
+- v231 Re-measure on a 390px phone-size run and compare
+- v232 Cleanup of unused code, no visible change in the look
+
+## Phase 4: Polish (v233 to v243)
+- v233 Lamp glow at night in Suez and Alexandria
+- v234 Ship wake on the water
+- v235 Ship horn sound near the Canal
+- v236 City names on the minimap
+- v237 Taxi job variety for the new cities (airport-like trips from ports)
+- v238 Weather touch: light haze near the Canal
+- v239 Port and dock lights at night
+- v240 Small traffic in Suez
+- v241 Small traffic in Alexandria
+- v242 Parked cars and boats near docks
+- v243 Better road signs between the three cities
+
+## Phase 5: Stability and wrap-up (v244 to v250)
+- v244 Full drive test across all cities with the hold-gas bot
+- v245 Fix whatever v244 finds
+- v246 Touch-style bot test in every city
+- v247 Draw-call and memory report
+- v248 Final look check at 390px in every city
+- v249 Notes and dev-log cleanup
+- v250 Release summary for Fares: what was added since v196, honest limits
+
+## Not planned
+Real-map mode (cancelled), anything paid, changes to the look of existing designs beyond a requested feature.
