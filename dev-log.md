@@ -446,3 +446,6 @@ A 30 m wide road branches north off the Suez highway at x=1505 (z 36 to -2300), 
 
 ## v214 Port Said street grid and corniche
 North of the v213 gate: main street continues to a corniche (z -2680), two cross streets (z -2450, -2580), two side streets (x 1340, 1670), building blocks between them (one merged mesh hwyps214city) and a sea strip (hwyps214sea). Streets are drivable rects in ringD2 (buildings and sea are outside them, so cars stay on streets). Arc-clamp exemption now uses this.psIn(x,z). Bot probe342: 13/13 waypoints through every street, 0 wedges. No street trapped; entrance from the gate is open.
+
+## v215 Port Said lighthouse
+Striped red and white lighthouse (about 46 m) on a small round pier at the east end of the corniche (x 1762, z -2706), one merged mesh (hwyps215tower) plus a lit lantern (hwyps215lamp). Outside every street rect, so no drivable space changed.
