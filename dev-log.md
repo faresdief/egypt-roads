@@ -464,3 +464,6 @@ When the taxi is inside the Port Said city (x 1225..1785, z -2730..-2290) new jo
 
 ## v220 Port Said fuel stations
 Two more stations in the existing list (marker, sign, pole; refuel at speed under 5 within 10 m, minimap square): main street at (1505,-2340) with the sign at x 1486, and corniche at (1600,-2680) with the sign at z -2696. Both markers are on the drivable road, signs and poles are outside the rects.
+
+## v221 Port Said lamps and palms
+Instanced lamps (poles plus glow heads, 20 on the main street edges at x 1488.6 and 1521.4, 9 on the corniche sea side at z -2694) and 13 palms (trunk plus flat crown) on the sea side of the corniche. Four instanced meshes (hwyps221*), none inside a drivable rect. No collision.
