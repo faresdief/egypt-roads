@@ -515,3 +515,23 @@ roam.js has no PointLight or SpotLight. Night lighting is emissive materials and
 
 ## v229 Lower memory on first load (measured, not shipped)
 probe350 at Cairo center: JS heap 43 MB, 389 GPU geometries, 73 textures, nearly all 256x128 or smaller (largest 512x384). Memory is already small. No change worth the risk. Not shipped.
+
+## v230 Faster first load, lazy city build (measured, not shipped)
+probe351 under software WebGL (swiftshader, so slower than a phone GPU): page load to menu 13.6 to 14.2 s, menu click to ROAM 9.9 to 10.8 s. The city, ring road and highway cities are built in one pass, and the car, collision and ring code read them right away. Building cities lazily would touch taxi flow and free-roam stability for an unmeasured gain on real devices. Not shipped.
+
+## v231 and v232
+v231: all Phase 3 probes ran at 390px; numbers are in v225 to v230. v232 cleanup skipped: no measurable gain and any edit risks stable taxi and roam code. Phase 3 is finished with no code change needed: performance is flat at 245 to 280 draw calls. Next: Phase 4b Luxor.
+
+## Phase 4b plan: Luxor (v233+, plan only, no code yet)
+Existing highways: north (Alexandria, ax z, lc -60, z -795..-3000) and east (Suez, ax x, lc 60, x 795..3000), defined in HW at roam.js line 330. Ring south arm sits at z about 764..796, x -585..630, and has no highway mouth yet.
+Plan, one visible change per version:
+1. v233 South highway stub "Luxor / الأقصر" from the south arm: a third entry in HW (ax z, lc 60, z 795..2200, out +1), road mesh and median gap at the mouth, no city yet. Reuse the Suez widening, slip lanes and ring-median gap pattern. Check: lapSec, brk() traffic, minimap, median gap list near x 60.
+2. v234 Luxor gate and street grid at the end (psR2-style rects, psIn coverage, ringD2), names hwylx*.
+3. v235 Karnak-style landmark, v236 taxi jobs, v237 fuel station, then Aswan the same way.
+Each step needs: suite 34/34, a street bot that never wedges, no walls across the mouth.
+
+## Luxor groundwork findings (v233 prep, no code change)
+A third highway is not data-only. Hardcoded places that know about two highways (roam.js lines at time of writing): 330-366 HW and its road, furniture, texture repeat taken from HW[0]; 309 ramp height hh; 516 ringD2 rects; 647 ring walls (south wall z=795.8 runs across the whole arm, so a mouth needs a gap like the Suez/Alexandria ones); 882-888 hY(x,z) ramp height for the two mouths; 900/907 hwL cars (hi index, 576 cars); 962 forkAssist; 992 and 1135-1136 near-highway checks (p.z<-740||p.x>740) and minimap; the slip lanes (v158) and ring median gaps. Plan: a south highway at x=60 (z 795..2200) needs a gap in the south wall and median near x 60, a ramp in hY, a ringD2 rect, a hwL entry and a minimap/near check on p.z>740. Do it in two versions: v233 road and mouth only with no traffic (probe: drive from the ring to the far end, no wedge), v234 traffic, signs and slip lanes.
+
+## v233 South highway stub toward Luxor (shipped)
+New block at the end of the highway code: road mesh hwylx233road at x=60, z 795..2200 (50 m wide, same lane texture and ramp from the ring deck as Suez), a third entry in this.hwy (minimap only, no cars), ringD2 rect so the car may drive it, hY ramp for z>795.5, ring south rails skipped and the south outer wall opened at x 25..95 (mirror of the Alexandria mouth). No traffic, signs, slip lanes or city yet (v234+). Probe353 drive: arm to the far end (z 2190) and back to the arm, 12/12 waypoints, 0 recoveries, 0 wedges. Suite 34/34 (draw calls 255 to 272; one run showed 367 at stage 1, noise, rerun clean). +1 draw call on the road.

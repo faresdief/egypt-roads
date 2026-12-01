@@ -37,12 +37,12 @@ Reading of Fares's note (Dec 1, 1:20 PM): "make it work on all ships, plan up to
 - v227 Merge small meshes where it is safe (measured, not shipped, see dev-log)
 - v228 Cheaper night lights (checked, no dynamic lights exist, not shipped)
 - v229 Lower memory use on first load (measured: 43 MB heap, 73 small textures, not shipped)
-- v230 Faster first load (lazy city build)
-- v231 Re-measure on a 390px phone-size run and compare
-- v232 Cleanup of unused code, no visible change in the look
+- v230 Faster first load (measured 10 s menu to ROAM in software GL, not shipped)
+- [done] v231 Re-measure at 390px: all Phase 3 probes ran at 390px, 245 to 280 draw calls, 43 MB heap (see dev-log v225 to v230)
+- v232 Cleanup of unused code: skipped, no provable gain and risk to stable flows (revisit at wrap-up)
 
 ## Phase 4: Polish (v233 to v243)
-- v233 Lamp glow at night in Suez and Alexandria
+- [done] v233 South highway stub toward Luxor (road, mouth, minimap). Old v233 Lamp glow moved to Phase 4 later.
 - v234 Ship wake on the water
 - v235 Ship horn sound near the Canal
 - v236 City names on the minimap

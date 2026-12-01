@@ -313,7 +313,7 @@ class Roam{
     addStrip(M,pts,eu=>eu<799)}}
   const mg2=new T.BufferGeometry();mg2.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));mg2.setAttribute('uv',new T.BufferAttribute(new Float32Array(U),2));mg2.setIndex(I);mg2.computeVertexNormals();const cn2=new T.Mesh(mg2,cm);cn2.name='ringconNS145';sc3.add(cn2)}
     // arm rails
-    const R2=[];for(const zc of AZ)for(let x=AX0+5;x<AX1;x+=10)for(const dz of[-2.1,2.1,-15.2,15.2]){if(zc<0&&dz<-10&&Math.abs(x+60)<28)continue;if(Math.abs(dz)<3&&this.gapA.some(g=>x>g[0]-5&&x<g[1]+5))continue;const city=zc<0?dz>0:dz<0;if(Math.abs(dz)>10&&city&&AI.some(i=>Math.abs(x-sc(i))<HWN+6))continue;R2.push([x,zc+dz])}
+    const R2=[];for(const zc of AZ)for(let x=AX0+5;x<AX1;x+=10)for(const dz of[-2.1,2.1,-15.2,15.2]){if(zc<0&&dz<-10&&Math.abs(x+60)<28)continue;if(zc>0&&dz>10&&Math.abs(x-60)<28)continue;if(Math.abs(dz)<3&&this.gapA.some(g=>x>g[0]-5&&x<g[1]+5))continue;const city=zc<0?dz>0:dz<0;if(Math.abs(dz)>10&&city&&AI.some(i=>Math.abs(x-sc(i))<HWN+6))continue;R2.push([x,zc+dz])}
     const ri2=new T.InstancedMesh(new T.BoxGeometry(10,.7,.22),new T.MeshStandardMaterial({color:col(0xb8bcc2),metalness:.5,roughness:.5}),R2.length);R2.forEach((p,n)=>{o3.position.set(p[0],.75,p[1]);o3.rotation.set(0,0,0);o3.updateMatrix();ri2.setMatrixAt(n,o3.matrix)});ri2.name='ringarmrail145';sc3.add(ri2);
     // exit signs (one sign texture, instanced) on single posts
     const eg=document.createElement('canvas');eg.width=512;eg.height=128;{const x=eg.getContext('2d');x.fillStyle='#0f5a3a';x.fillRect(0,0,512,128);x.strokeStyle='#e8efe8';x.lineWidth=8;x.strokeRect(6,6,500,116);x.fillStyle='#f4f8f4';x.textAlign='center';x.textBaseline='middle';x.font='700 62px Tahoma,Arial,sans-serif';x.fillText('مخرج  نزلة',256,44);x.font='700 36px Tahoma,Arial,sans-serif';x.fillText('Exit  \u2197  1 km',256,98)}
@@ -513,6 +513,11 @@ class Roam{
     // traffic
     const LH=[],perH=this.low?10:this.coarse?16:24,rnh=mul32(147);HW.forEach((h,hi)=>{const L=h.hi-h.lo;for(let k=0;k<12;k++){const ob=k<6,l=(ob?1:-1)*(3.85+3.7*(k%6)),v=(ob?h.out:-h.out)*(24+(k%6)*1.6+(ob?0:1)),sp=L/perH;for(let q=0;q<perH;q++)LH.push({hi,l,a0:h.lo+q*sp+(rnh()-.5)*sp*.3,v,c:rnh()})}});
     const imH=new T.InstancedMesh(this.rcG,this.rcM,LH.length);LH.forEach((c,n)=>imH.setColorAt(n,new T.Color().setRGB(...this.rcP[Math.floor(c.c*this.rcP.length)]).convertSRGBToLinear()));imH.name='hwycars147';imH.frustumCulled=false;sc3.add(imH);this.hwI=imH;this.hwL=LH;
+    // v233: south highway toward Luxor (road and mouth only). Own block, HW and the two highways untouched.
+    {const SZ0=795,SZ1=2200,SL=SZ1-SZ0,SX=60;const g=new T.PlaneGeometry(50,SL,1,Math.round(SL/20));g.rotateX(-Math.PI/2);g.translate(SX,.3,(SZ0+SZ1)/2);const pa=g.attributes.position,ua=g.attributes.uv;
+     for(let q=0;q<pa.count;q++){ua.setXY(q,(pa.getX(q)-SX)/50+.5,1-(pa.getZ(q)-SZ0)/SL);pa.setY(q,.3+RH*Math.max(0,1-(pa.getZ(q)-SZ0)/100))}
+     const sr=new T.Mesh(g,asph(hwTex,1,SL/20));sr.name='hwylx233road';sc3.add(sr);
+     this.hwy.push({ax:'z',lc:SX,lo:SZ0,hi:SZ1,out:1,r:2,w:4,lux:1});this.ringD2.push([SX-25.5,SX+25.5,SZ0-6,SZ1])}
     this.ringD2.push([-85.5,-34.5,-3000,-764],[764,3000,34.5,85.5])}
    }
    // v213: Port Said road branching north off the Suez highway, with direction sign and gate sign (visual + drivable rect)
@@ -644,7 +649,7 @@ class Roam{
   this.bounds={x0:sc(0)-HWN-14,x1:sc(NB)+HWN-1,z0:sc(0)-HWN-14,z1:sc(NB)+HWN+14};
   {const B=this.bounds,wm=new T.MeshStandardMaterial({color:col(0x3a3d46),emissive:col(0xff7a1a),emissiveIntensity:.22,roughness:.8}),W=(cx,cz,sx,sz)=>{const m=new T.Mesh(new T.BoxGeometry(sx,1.3,sz,Math.max(1,Math.round(sx/70)),1,Math.max(1,Math.round(sz/70))),wm);m.position.set(cx,.65,cz);sc3.add(m)};
    const w0=B.x1-B.x0+4,d0=B.z1-B.z0+4;{const gx=[2,5,8].map(i=>[sc(i)-HWN,sc(i)+HWN]);for(const zw of[B.z0-1,B.z1+1]){let xc=B.x0-2;for(const g of gx.concat([[B.x1+3,B.x1+3]])){if(g[0]-xc>.5)W((xc+g[0])/2,zw,g[0]-xc,1.2);xc=g[1]}}}
-   {const A=this.ringArm;{const xe=A.x1;W((A.x0-235)/2,-795.8,-235-A.x0,1.2);W((115+xe)/2,-795.8,xe-115,1.2);W((A.x0+xe)/2,795.8,xe-A.x0,1.2)}{const WX=this.ringW,Z=this.ringZ,zr=sc(1);W(WX-15.8,(-Z-1+zr-9.5)/2,1.2,zr-9.5+Z+1);W(WX-15.8,(zr+9.5+Z+1)/2,1.2,Z+1-zr-9.5);0}}
+   {const A=this.ringArm;{const xe=A.x1;W((A.x0-235)/2,-795.8,-235-A.x0,1.2);W((115+xe)/2,-795.8,xe-115,1.2);W((A.x0+25)/2,795.8,25-A.x0,1.2);W((95+xe)/2,795.8,xe-95,1.2)}{const WX=this.ringW,Z=this.ringZ,zr=sc(1);W(WX-15.8,(-Z-1+zr-9.5)/2,1.2,zr-9.5+Z+1);W(WX-15.8,(zr+9.5+Z+1)/2,1.2,Z+1-zr-9.5);0}}
    W(B.x0-1,(B.z0+B.z1)/2,1.2,d0);{let zc=B.z0-2;const gs=this.ringCon.map(c=>[c.z-c.hw,c.z+c.hw]);for(const g of gs.concat([[B.z1+3,B.z1+3]])){if(g[0]-zc>.5)W(B.x1+1,(zc+g[0])/2,1.2,g[0]-zc);zc=g[1]}}
    {const RX=this.ringX,RZ=this.ringZ;W(RX+15.8,(-RZ-1-115)/2,1.2,-115+RZ+1);W(RX+15.8,(235+RZ+1)/2,1.2,RZ+1-235);0}}
   {const wt2=new T.Mesh(new T.PlaneGeometry(80,NB*PITCH+300,2,18),new T.MeshStandardMaterial({color:col(0x0d2a44),roughness:.15,metalness:.4,emissive:col(0x0a2438),emissiveIntensity:.7}));wt2.rotation.x=-Math.PI/2;wt2.position.set(this.bounds.x0-52,-.01,0);sc3.add(wt2);this.nile={x:sc(0),z:sc(5)}}
@@ -886,6 +891,7 @@ class Roam{
   for(const a of this.ringArcs){const dx=x-a[0],dz=z-a[1];if(dx*a[3]>0&&dz*a[4]>0){const r=Math.hypot(dx,dz);if(r>134&&r<166)return H}}
   if(x>795.5&&Math.abs(z-60)<26)return H*Math.max(0,1-(x-795.5)/100);
   if(z<-795.5&&Math.abs(x+60)<26)return H*Math.max(0,1-(-795.5-z)/100);
+  if(z>795.5&&Math.abs(x-60)<26)return H*Math.max(0,1-(z-795.5)/100);
   if(x>=666&&x<=766){for(const c of this.ringCon)if(x<=700&&Math.abs(z-c.z)<c.hw)return H*Math.min(1,(x-666)/110)}if((x>699&&x<900)||(Math.abs(z)>699&&Math.abs(z)<900)){if(this.goreQ)for(const g of this.goreQ){if(x<g.x0||x>g.x1||z<g.z0||z>g.z1)continue;const c=g.ax==='x'?x:Math.abs(z),t=g.c1===g.c0?0:Math.min(1,Math.max(0,(c-g.c0)/(g.c1-g.c0)));return g.h0+(g.h1-g.h0)*t}}if((x>699&&x<900)||(Math.abs(z)>699&&Math.abs(z)<900))for(const q of this.rampS){const dx=x-q[0],dz=z-q[1];if(dx*dx+dz*dz<q[2]*q[2])return q[3]}
   if(Math.abs(z)>=666&&Math.abs(z)<=766){for(const i of[2,5,8])if(Math.abs(z)<=700&&Math.abs(x-sc(i))<HWN)return H*Math.min(1,(Math.abs(z)-666)/110)}
   return 0}
