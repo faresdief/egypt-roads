@@ -404,3 +404,9 @@ Two fuel stations on the Suez corniche at z -20 and z 290 (orange road marker, s
 
 ## v202: Suez lamps and palms
 Street lamps and palms on the Canal-side kerb of the corniche (every 30 m, skipping the fuel signs, crane legs and memorial), and six palms in front of the mosque. Merged into the Suez city mesh, no extra draw calls, no collision.
+
+## v203: moving Suez Canal ship
+The cargo ship is now its own mesh (hwycanalship203, +1 draw call) that sails along the Canal at 5 m/s between z -200 and z 330 and turns around at the ends. Off the road, no collision. Stylised: turns around instead of leaving the map.
+
+## Roadmap (from Fares, Dec 1): ride the ship
+Idea, not built: board the ship at a big port and ride it to Cairo for about 50 EGP. Propose after v203 (moving ship).
