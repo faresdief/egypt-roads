@@ -425,3 +425,6 @@ A wooden pier into the Nile at the west bank (x -714..-692, z -190..-170, merged
 
 ## v208: Alexandria port dock and second ship
 A wooden pier into the sea at x -190..-170, z -3070..-3048 (one merged mesh), a "ميناء الإسكندرية / Alexandria Port" sign, a blue marker on the corniche at (-180,-3030), and a second ship (one mesh, +1 draw call) sailing slowly along x -330..100 at z -3150. No collision, no boarding yet.
+
+## v209: ride from Alexandria to Cairo (real)
+Stopped at the Alexandria port marker with 50+ coins: 50 EGP is charged, the 5 s sailing overlay shows, then the taxi arrives at the Cairo bank at (-668,-180) facing east, with a "arrived, paid 50 EGP" popup. Below 50 coins: refused, nothing charged. Suez stays a no-charge preview until it gets a route (v210).
