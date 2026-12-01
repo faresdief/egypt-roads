@@ -467,3 +467,6 @@ Two more stations in the existing list (marker, sign, pole; refuel at speed unde
 
 ## v221 Port Said lamps and palms
 Instanced lamps (poles plus glow heads, 20 on the main street edges at x 1488.6 and 1521.4, 9 on the corniche sea side at z -2694) and 13 palms (trunk plus flat crown) on the sea side of the corniche. Four instanced meshes (hwyps221*), none inside a drivable rect. No collision.
+
+## v222 Port Said dock
+Pier into the sea off the corniche at x 1590 (z -2692 to -2726), sign "ميناء بورسعيد / Port Said Port", blue boarding marker on the corniche at (1590,-2680) from mkStations. Driving onto it at speed under 5 with 50 EGP sails to Cairo with the same ticket screen and fare. The Port Said dock is skipped while a taxi job is active, so a passenger is never carried to another city. Only the Port Said to Cairo direction is added; the other ports still go where they went before.
