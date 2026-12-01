@@ -428,3 +428,6 @@ A wooden pier into the sea at x -190..-170, z -3070..-3048 (one merged mesh), a 
 
 ## v209: ride from Alexandria to Cairo (real)
 Stopped at the Alexandria port marker with 50+ coins: 50 EGP is charged, the 5 s sailing overlay shows, then the taxi arrives at the Cairo bank at (-668,-180) facing east, with a "arrived, paid 50 EGP" popup. Below 50 coins: refused, nothing charged. Suez stays a no-charge preview until it gets a route (v210).
+
+## v210: every port is a real ride
+Suez and the Cairo dock now sell the 50 EGP ride too. Suez goes to Cairo (-668,-180). Cairo goes to Alexandria (-120,-3028, on the corniche, 60 m from the marker). The overlay names the destination. Under 50 coins: refused, nothing charged. Each arrival is 16 m or more from its own marker so there is no instant re-board.
