@@ -538,3 +538,6 @@ New block at the end of the highway code: road mesh hwylx233road at x=60, z 795.
 
 ## v234 Luxor signs and gates (shipped)
 On the south highway: a gantry at z 905 with a green sign (الأقصر / Luxor), and a welcome gate at z 2190 (posts outside the drivable x range, sign "Welcome to Luxor"). Two new meshes plus one merged post mesh, all hwylx234*; no walls across the road. Drive bot 12/12, 0 wedges; suite 34/34 (255 to 274 draw calls). About +3 draw calls near the signs only. Next: traffic on the Luxor road (hwL is built from the first two highways only), then the Luxor city streets.
+
+## v235 Traffic on the Luxor road (shipped)
+The v233/v234 south highway block moved before the highway car list, so the existing instanced car mesh (hwycars147) now also holds 24 cars per lane on the Luxor road (12 lanes, same speeds, braking and player collision as Suez and Alexandria). The near-highway collision check and the minimap car dots now also run for z>740 / z>395. No new draw call (one mesh, 576 to 864 instances). Drive bot with traffic on: 0 wedges, same slow pace as the Suez run with traffic (the bot is capped at 16 m/s). Suite 34/34 (253 to 274 draw calls).

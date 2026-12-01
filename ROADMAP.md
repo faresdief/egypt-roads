@@ -44,6 +44,7 @@ Reading of Fares's note (Dec 1, 1:20 PM): "make it work on all ships, plan up to
 ## Phase 4: Polish (v233 to v243)
 - [done] v233 South highway stub toward Luxor (road, mouth, minimap). Old v233 Lamp glow moved to Phase 4 later.
 - [done] v234 Luxor gantry sign and welcome gate
+- [done] v235 Traffic on the Luxor road
 - v234 Ship wake on the water
 - v235 Ship horn sound near the Canal
 - v236 City names on the minimap
