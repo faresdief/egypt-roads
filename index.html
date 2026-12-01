@@ -1414,6 +1414,18 @@ for(const lx of[-5,5])B(.5,2.2,.5,PX+lx*2,1.1,TZ+7,[.9,.8,.1]);
 for(let i=0;i<4;i++)B(1.2,.7,.3,PX-9+i*6,6.0,TZ+6.3,[.1,.7,.2]);
 const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));g.setAttribute('normal',new T.BufferAttribute(new Float32Array(N),3));g.setAttribute('color',new T.BufferAttribute(new Float32Array(C),3));
 const m=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.8,metalness:.1,emissive:col(0x14120c),emissiveIntensity:.5}));m.name='hwyps218toll';sc3.add(m)}
+// v221: Port Said street lamps (main street edges, corniche sea side) and palms along the corniche; instanced, capped, outside every drivable rect
+{const o=new T.Object3D(),LP=[],PM=[];
+for(let z=-2320;z>-2690;z-=40)for(const x of[1488.6,1521.4])LP.push([x,z]);
+for(let x=1260;x<=1740;x+=60)LP.push([x,-2694]);
+for(let x=1246;x<=1746;x+=36){if(Math.abs(x-1285)<14||x>1740)continue;PM.push([x,-2695.5,(x*7%5)*.12])}
+const lm=new T.MeshStandardMaterial({color:col(0x6c7075),metalness:.5,roughness:.6}),hm=new T.MeshBasicMaterial({color:col(0xffe2b4)});
+const lp=new T.InstancedMesh(new T.CylinderGeometry(.14,.2,8,6),lm,LP.length),lh=new T.InstancedMesh(new T.BoxGeometry(2,.25,.7),hm,LP.length);
+LP.forEach((p,n)=>{o.rotation.set(0,0,0);o.position.set(p[0],4.3,p[1]);o.updateMatrix();lp.setMatrixAt(n,o.matrix);o.position.set(p[0],8.2,p[1]);o.updateMatrix();lh.setMatrixAt(n,o.matrix)});
+lp.name='hwyps221pole';lh.name='hwyps221lamp';lp.frustumCulled=false;lh.frustumCulled=false;sc3.add(lp,lh);
+const pt=new T.InstancedMesh(new T.CylinderGeometry(.3,.5,7,6),new T.MeshStandardMaterial({color:col(0x7a5c3a),roughness:.9}),PM.length),pc=new T.InstancedMesh(new T.SphereGeometry(3.2,7,5),new T.MeshStandardMaterial({color:col(0x2f7d3a),roughness:.9}),PM.length);
+PM.forEach((p,n)=>{o.rotation.set(0,0,p[2]);o.scale.set(1,1,1);o.position.set(p[0],3.6,p[1]);o.updateMatrix();pt.setMatrixAt(n,o.matrix);o.rotation.set(0,0,0);o.scale.set(1,.45,1);o.position.set(p[0]+p[2]*3,7.4,p[1]);o.updateMatrix();pc.setMatrixAt(n,o.matrix)});
+pt.name='hwyps221trunk';pc.name='hwyps221crown';pt.frustumCulled=false;pc.frustumCulled=false;sc3.add(pt,pc)}
 // v146: west strip over the Nile (bridge deck level with the road), closes the loop
 {const WX=-735,Z=RZ,o4=new T.Object3D();this.ringW=WX;
 const wm=new T.Mesh(new T.PlaneGeometry(RW,Z*2,1,70),rm);wm.rotation.x=-Math.PI/2;wm.position.set(WX,.3,0);wm.name='ringwest146';sc3.add(wm);
