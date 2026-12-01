@@ -1,52 +1,66 @@
-# Egypt Roads roadmap, v173 to v200
+# Egypt Roads roadmap, v204 to v250
 
-One item per version. Each version ships alone, is tested with touch-style steering at 390px, keeps draw calls flat (suite limit under 330), and is checked live before it is reported. Order can change if Fares reports a bug. Bug reports always jump the queue.
+Rules for every version: free tools only, one visible change per version, a 390px screenshot, draw calls under 330, no walls on entrances or exits, the car is never auto-steered, no-stuck first, honest limits, and never touch the real-map mode (cancelled) or .github/workflows.
+Status is updated in dev-log.md. The plan can change when Fares asks.
 
-## Phase 1: no-stuck driving everywhere (v173 to v178)
-- v173: Pyramids road and bridge. Remove remaining edge walls and parapet snags, jerky-bot pass both directions.
-- v174: Slip lane outer edges. Replace the wall with a soft drivable shoulder or a rounded edge so nothing catches.
-- v175: Ring Road N and S sides. Full lap in both directions with the jerky bot, fix any scrape.
-- v176: City intersections and roundabouts. Bot run through every junction type.
-- v177: Taxi flow. Pickup and dropoff spots, bot runs, no wedging at kerbs.
-- v178: Free-roam sweep. 200 random-start bot runs over the whole map, fix the top stuck spots.
+Reading of Fares's note (Dec 1, 1:20 PM): "make it work on all ships, plan up to v250". Taken as: the paid ship ride to Cairo (about 50 EGP, refuse boarding below that) works from every big port and every ship in the game, not only Suez. Not yet confirmed with him.
 
-## Phase 2: polish (v179 to v183). Real-map mode is cancelled: no more items there. Done: road names (v173 live), minimap marker (v174), Pyramids bays (v175), items 182 and 183 closed. Code stays unless Fares asks to remove it.
-- v179: Road names and signs on the main roads, matched to the real map.
-- v180: Minimap clean-up. Clearer ring, ramps and current position marker.
-- v181: Pyramids area. Gate, parking and approach road shaped like the real site.
-- v182: Nile corniche and main bridges aligned to real positions.
-- v183: Road surface details. Lane lines and kerbs, using existing materials only.
+## Phase 1: Ship ride to Cairo (v204 to v212)
+- [done] v204 Suez port dock: a pier with a sign "ميناء السويس" and a boarding marker next to the moving ship
+- v205 Boarding prompt: stop on the marker, the fare (50 EGP) is shown, boarding refused with less
+- v206 Sailing screen: short crossing scene, then arrival
+- v207 Cairo dock on the Nile side of the main city, with a sign and a drop-off marker
+- v208 Alexandria port dock and a second ship in the Mediterranean
+- v209 Ride from Alexandria to Cairo (same fare rule)
+- v210 More ships: every ship in the game has a dock and a route (the "all ships" part)
+- v211 Ticket HUD: fare, route name and trip time on the sailing screen
+- v212 Ride regression: coins, taxi job state, fuel and position are right after each trip
 
-## Phase 3: ring ramps and bridges (v184 to v187)
-- v184: Ring ramps. Smoother climb profile, no bump at the top and bottom.
-- v185: Ring edge. Safe drivable lip on the raised deck, no invisible walls.
-- v186: Bridge approaches. Same ramp treatment on the other bridges.
-- v187: Fork junctions. Final touch-test of all 9 forks, on and off by gas only.
+## Phase 2: Third city, Port Said (v213 to v224)
+- v213 Port Said highway from Cairo with the gate sign
+- v214 Street grid and corniche
+- v215 Port Said lighthouse landmark
+- v216 Suez Canal Authority building landmark
+- v217 Harbour with ships and cranes
+- v218 Toll plaza on the Port Said highway
+- v219 Taxi jobs in Port Said with tour stops
+- v220 Fuel stations
+- v221 Lamps and palms
+- v222 Port Said dock for the ship ride
+- v223 Canal ship traffic: a second ship sailing the other way
+- v224 Port Said regression, minimap and road check
 
-## Phase 4: gameplay and missions (v188 to v192)
-- v188: Taxi fares and a trip summary.
-- v189: Mission list. Three simple deliveries between known places.
-- v190: Mission rewards and a saved progress counter.
-- v191: Time-of-day cycle, light version, no extra draw calls.
-- v192: Simple traffic behaviour fixes. Cars yield and never block a junction.
+## Phase 3: Performance (v225 to v232)
+- v225 Measure draw calls per city and per stage, write the numbers in dev-log.md
+- v226 Hide far city meshes when the player is far away (visible only as a smaller distant look)
+- v227 Merge small meshes where it is safe
+- v228 Cheaper night lights
+- v229 Lower memory use on first load
+- v230 Faster first load (lazy city build)
+- v231 Re-measure on a 390px phone-size run and compare
+- v232 Cleanup of unused code, no visible change in the look
 
-## Phase 5: low-end phone performance (v193 to v196)
-- v193: Profile at 390px with CPU throttling. Record a baseline.
-- v194: Cap and instance distant props, lower draw calls.
-- v195: Faster load. Smaller first download and better service worker caching.
-- v196: Steady frame rate. Cheaper shadows and effects on slow devices.
+## Phase 4: Polish (v233 to v243)
+- v233 Lamp glow at night in Suez and Alexandria
+- v234 Ship wake on the water
+- v235 Ship horn sound near the Canal
+- v236 City names on the minimap
+- v237 Taxi job variety for the new cities (airport-like trips from ports)
+- v238 Weather touch: light haze near the Canal
+- v239 Port and dock lights at night
+- v240 Small traffic in Suez
+- v241 Small traffic in Alexandria
+- v242 Parked cars and boats near docks
+- v243 Better road signs between the three cities
 
-## Phase 6: new features (v197 to v200)
-- v197: New car colours or models, reusing existing geometry.
-- v198: Photo-style screenshot button.
-- v199: Settings screen. Sound, steering sensitivity, quality level.
-- v200: Full regression. Suite, touch bot on every area, live check, release notes.
+## Phase 5: Stability and wrap-up (v244 to v250)
+- v244 Full drive test across all cities with the hold-gas bot
+- v245 Fix whatever v244 finds
+- v246 Touch-style bot test in every city
+- v247 Draw-call and memory report
+- v248 Final look check at 390px in every city
+- v249 Notes and dev-log cleanup
+- v250 Release summary for Fares: what was added since v196, honest limits
 
-## Honest limits
-- Not yet tested on a real phone. Bot tests use touch-like jerky steering, not a person.
-- Dates are not promised. Each item ships when it passes its tests.
-
-## After v200 (requested later, current order stays: finish v177 to v200 first)
-- v201: Radio plays songs from YouTube links or a public YouTube playlist link the user pastes. Uses the official YouTube IFrame Player API only, no downloading. Caveats: the player must stay visible and at least 200x200 px with nothing drawn over it (YouTube rules), so it shows as a small player panel and not a hidden audio stream. Mobile browsers need a tap to start playback. Playback usually stops when the phone screen locks or the browser goes to the background. Some videos block embedding and will be skipped. Private or unlisted-restricted playlists will not load.
-- v202: The Suez road leads to a separate city named Suez, with its own streets and landmarks.
-- v203: The Alexandria road leads to the city of Alexandria, with sea, corniche and landmarks.
+## Not planned
+Real-map mode (cancelled), anything paid, changes to the look of existing designs beyond a requested feature.
