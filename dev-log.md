@@ -544,3 +544,6 @@ The v233/v234 south highway block moved before the highway car list, so the exis
 
 ## v236 Luxor street grid (shipped)
 The Luxor road now ends in a small city (z 2199..2698): a 30 m main street at x 45..75, three 18 m cross streets (z 2400, 2540, 2680, x -60..180), two side streets (x -60 and 162) and six blocks of sandy-coloured buildings in one merged mesh (hwylx236city, +1 draw call, vertex colours, no walls on entrances). Drivable rects pushed to ringD2; psIn extended so the ring arc clamp ignores the city and the highway. Street bot (probe356): 18/18 waypoints through every street and back down the highway, 0 recoveries, 0 wedges. Not yet: minimap streets, taxi jobs, fuel stations, landmark.
+
+## v237 Luxor taxi jobs (shipped)
+newJob now knows Luxor (inLX box x -65..185, z 2190..2705): 11 pickup/drop points on the main street, the three cross streets and the two side streets (luxPts, same ew/sd convention as psPts). Only fare, rush and gentle jobs there (no tour until the landmark exists). Job bot (probe357, routes via the main street and cross lanes): 8/8 jobs finished, 0 wedges, kinds fare 6, rush 1, gentle 1; every point lies inside a street rect. Logic only, no new draw call. Next: Luxor fuel station, then a Karnak-style landmark with a tour job.
