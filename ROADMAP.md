@@ -34,9 +34,9 @@ Reading of Fares's note (Dec 1, 1:20 PM): "make it work on all ships, plan up to
 ## Phase 3: Performance (v225 to v232)
 - [done] v225 Measure draw calls per city and per stage, write the numbers in dev-log.md (max 280 calls in Cairo, 245 to 260 in the other cities)
 - [done] v226 Hide far city meshes when far: tested, NOT shipped (saves only 5 to 9 draw calls of 245 to 280, below the 10-call target and not worth pop-in risk)
-- v227 Merge small meshes where it is safe
-- v228 Cheaper night lights
-- v229 Lower memory use on first load
+- v227 Merge small meshes where it is safe (measured, not shipped, see dev-log)
+- v228 Cheaper night lights (checked, no dynamic lights exist, not shipped)
+- v229 Lower memory use on first load (measured: 43 MB heap, 73 small textures, not shipped)
 - v230 Faster first load (lazy city build)
 - v231 Re-measure on a 390px phone-size run and compare
 - v232 Cleanup of unused code, no visible change in the look
