@@ -552,6 +552,15 @@ class Roam{
     for(const sx of[-1,1])for(const sz of[-1,1])add(new T.CylinderGeometry(1.4,1.6,16,8),BX+sx*22,11,BZ+sz*13,[.92,.9,.8]);
     const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));g.setAttribute('normal',new T.BufferAttribute(new Float32Array(N),3));g.setAttribute('color',new T.BufferAttribute(new Float32Array(C),3));
     const m=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.8,metalness:0,emissive:col(0x14120c),emissiveIntensity:.5}));m.name='hwyps216sca';sc3.add(m)}
+   // v217: Port Said harbour: quay, two ships, containers and two gantry cranes on the sea strip west of the main street end (not drivable)
+   {const P=[],N=[],C=[],B=(w,h,d,x,y,z,c)=>{const g=new T.BoxGeometry(w,h,d).toNonIndexed();g.translate(x,y,z);const pa=g.attributes.position,na=g.attributes.normal;for(let q=0;q<pa.count;q++){P.push(pa.getX(q),pa.getY(q),pa.getZ(q));N.push(na.getX(q),na.getY(q),na.getZ(q));C.push(c[0],c[1],c[2])}};
+    const QZ=-2722,CON=[[.78,.18,.12],[.15,.4,.7],[.9,.6,.15],[.2,.55,.3],[.85,.85,.82]],rq=mul32(217);
+    B(150,1.6,36,1395,.8,QZ,[.55,.53,.5]);B(150,.5,1.2,1395,1.8,QZ+17.4,[.9,.8,.2]);
+    for(let i=0;i<9;i++){const x=1335+i*14.5;for(let k=0;k<2;k++)B(11,3.2,4.6,x,3.4+k*3.3,QZ-6+k*0,CON[Math.floor(rq()*5)])}
+    for(const cx of[1350,1425]){for(const sx of[-1,1])for(const sz of[-1,1])B(.9,15,.9,cx+sx*5,8.5,QZ+13+sz*4.5,[.9,.5,.1]);B(13,1.2,1.2,cx,16.2,QZ+17.5,[.9,.5,.1]);B(1.4,1.4,30,cx,16.8,QZ+8,[.9,.5,.1]);B(2,2.4,2.4,cx,15.2,QZ+19,[.3,.3,.35])}
+    for(const s of[[1380,-2766,60],[1465,-2778,48]]){const L=s[2],x=s[0],z=s[1];B(L,7,15,x,3.5,z,[.12,.15,.2]);B(L*.9,1,14,x,7.4,z,[.45,.4,.35]);B(L*.2,8,13,x-L*.32,11.5,z,[.92,.92,.9]);B(L*.12,4,12,x-L*.32,17,z,[.85,.2,.15]);for(let i=0;i<4;i++)B(L*.12,2.8,10,x+L*.02+i*L*.14,9.2,z,CON[(i+Math.floor(s[0]))%5])}
+    const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));g.setAttribute('normal',new T.BufferAttribute(new Float32Array(N),3));g.setAttribute('color',new T.BufferAttribute(new Float32Array(C),3));
+    const m=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.8,metalness:.1,emissive:col(0x14120c),emissiveIntensity:.5}));m.name='hwyps217harbour';sc3.add(m)}
    // v146: west strip over the Nile (bridge deck level with the road), closes the loop
    {const WX=-735,Z=RZ,o4=new T.Object3D();this.ringW=WX;
     const wm=new T.Mesh(new T.PlaneGeometry(RW,Z*2,1,70),rm);wm.rotation.x=-Math.PI/2;wm.position.set(WX,.3,0);wm.name='ringwest146';sc3.add(wm);
