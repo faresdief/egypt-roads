@@ -501,3 +501,8 @@ Probe: probe347 (headless Chrome, 390x844, SwiftShader, game at v224, other cars
 | Port Said harbour | 254 | 501,140 |
 
 Findings: the highest count is Cairo center (280), still 50 under the 330 limit. Every place is between 247 and 280. The scene has 2,302 meshes of which about 1,560 are visible flags on at all times; the calls differ by place only because of frustum culling, so the far-mesh hiding planned for v226 has a small possible gain (about 10 to 25 calls at most in Cairo) and a risk of pop-in. Triangles are 384k to 507k and highest in Alexandria and the ring corner. These are numbers from a software renderer, so frame time was not measured (it would not match a phone).
+
+## v226 Hide far city meshes (tested, not shipped)
+Experiment (probe348): at 6 spots (Cairo center, Cairo north, ring east, ring west, Nile bridge, Suez highway mid) every visible Suez, Alexandria, Canal, Mediterranean and Port Said mesh whose centre was more than 1,200 m away was switched off (24 to 26 meshes), then draw calls were read again.
+Result: Cairo center 280 to 275, Cairo north 273 to 267, ring east 272 to 265, ring west 265 to 260, Nile bridge 268 to 263, Suez highway 253 to 244. That is 5 to 9 calls (2 to 3 percent). Most far meshes are already skipped by frustum culling; the ones always drawn are the instanced lamp/palm meshes (frustumCulled off).
+Decision: not shipped. The gain is under the 10-call target, all places are already 50 calls under the 330 limit, and distance hiding adds a pop-in risk at the city entrances. No code change, no visible change. If the count ever gets close to 330, hiding the always-drawn instanced meshes (v221 lamps and palms, ring cars) when far is the first thing to try.

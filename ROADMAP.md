@@ -33,7 +33,7 @@ Reading of Fares's note (Dec 1, 1:20 PM): "make it work on all ships, plan up to
 
 ## Phase 3: Performance (v225 to v232)
 - [done] v225 Measure draw calls per city and per stage, write the numbers in dev-log.md (max 280 calls in Cairo, 245 to 260 in the other cities)
-- v226 Hide far city meshes when the player is far away (visible only as a smaller distant look)
+- [done] v226 Hide far city meshes when far: tested, NOT shipped (saves only 5 to 9 draw calls of 245 to 280, below the 10-call target and not worth pop-in risk)
 - v227 Merge small meshes where it is safe
 - v228 Cheaper night lights
 - v229 Lower memory use on first load
