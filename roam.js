@@ -561,6 +561,15 @@ class Roam{
     for(const s of[[1380,-2766,60],[1465,-2778,48]]){const L=s[2],x=s[0],z=s[1];B(L,7,15,x,3.5,z,[.12,.15,.2]);B(L*.9,1,14,x,7.4,z,[.45,.4,.35]);B(L*.2,8,13,x-L*.32,11.5,z,[.92,.92,.9]);B(L*.12,4,12,x-L*.32,17,z,[.85,.2,.15]);for(let i=0;i<4;i++)B(L*.12,2.8,10,x+L*.02+i*L*.14,9.2,z,CON[(i+Math.floor(s[0]))%5])}
     const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));g.setAttribute('normal',new T.BufferAttribute(new Float32Array(N),3));g.setAttribute('color',new T.BufferAttribute(new Float32Array(C),3));
     const m=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.8,metalness:.1,emissive:col(0x14120c),emissiveIntensity:.5}));m.name='hwyps217harbour';sc3.add(m)}
+   // v218: toll plaza on the Port Said highway at z -1200: overhead canopy, pillars and booths all outside the road rect (visual only, lanes stay free)
+   {const P=[],N=[],C=[],B=(w,h,d,x,y,z,c)=>{const g=new T.BoxGeometry(w,h,d).toNonIndexed();g.translate(x,y,z);const pa=g.attributes.position,na=g.attributes.normal;for(let q=0;q<pa.count;q++){P.push(pa.getX(q),pa.getY(q),pa.getZ(q));N.push(na.getX(q),na.getY(q),na.getZ(q));C.push(c[0],c[1],c[2])}};
+    const TZ=-1200,PX=1505,W=[.85,.85,.82],R=[.75,.15,.12],G=[.2,.5,.3];
+    B(44,1.2,12,PX,7.2,TZ,W);B(44,.5,12.4,PX,6.45,TZ,R);B(44,.8,.4,PX,8.1,TZ+6,G);B(44,.8,.4,PX,8.1,TZ-6,G);
+    for(const sx of[-1,1]){B(2.2,7,2.2,PX+sx*20.5,3.5,TZ,W);B(4,3,6,PX+sx*25,1.5,TZ,[.7,.68,.62]);B(4.2,.5,6.4,PX+sx*25,3.2,TZ,R);B(.3,1.4,5,PX+sx*22.9,2,TZ,[.4,.6,.75])}
+    for(const lx of[-5,5])B(.5,2.2,.5,PX+lx*2,1.1,TZ+7,[.9,.8,.1]);
+    for(let i=0;i<4;i++)B(1.2,.7,.3,PX-9+i*6,6.0,TZ+6.3,[.1,.7,.2]);
+    const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));g.setAttribute('normal',new T.BufferAttribute(new Float32Array(N),3));g.setAttribute('color',new T.BufferAttribute(new Float32Array(C),3));
+    const m=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.8,metalness:.1,emissive:col(0x14120c),emissiveIntensity:.5}));m.name='hwyps218toll';sc3.add(m)}
    // v146: west strip over the Nile (bridge deck level with the road), closes the loop
    {const WX=-735,Z=RZ,o4=new T.Object3D();this.ringW=WX;
     const wm=new T.Mesh(new T.PlaneGeometry(RW,Z*2,1,70),rm);wm.rotation.x=-Math.PI/2;wm.position.set(WX,.3,0);wm.name='ringwest146';sc3.add(wm);

@@ -455,3 +455,6 @@ Cream building with a tall central tower, four columns and a green dome with a g
 
 ## v217 Port Said harbour
 Quay (x 1320 to 1470, z -2722) with stacked containers, two gantry cranes and two moored ships on the sea strip. One merged mesh (hwyps217harbour). Not drivable: outside every street rect, so the corniche and street rects are unchanged. Ships are static.
+
+## v218 Toll plaza
+Toll plaza on the Port Said highway at z -1200: overhead canopy (y 6.4 to 7.8) across the road, two pillars and two booths outside the road rect (x 1490..1520 stays free). One merged mesh (hwyps218toll). Visual only, no collision, no lane change.
