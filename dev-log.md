@@ -401,3 +401,6 @@ Taxi jobs inside Suez (p.x>2600) use 9 street pickup/drop points on the corniche
 
 ## v201: Suez fuel stations
 Two fuel stations on the Suez corniche at z -20 and z 290 (orange road marker, sign and pole on the quay side, same refuel rule as Alexandria: stop within 10 m below 5 speed). Stylised, no canopy or pumps.
+
+## v202: Suez lamps and palms
+Street lamps and palms on the Canal-side kerb of the corniche (every 30 m, skipping the fuel signs, crane legs and memorial), and six palms in front of the mosque. Merged into the Suez city mesh, no extra draw calls, no collision.
