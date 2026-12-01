@@ -392,3 +392,6 @@ Stylised cargo ship (hull, containers, bridge) on the Canal at z 300 and an obel
 
 ## v198: Al-Arbaeen Mosque (Suez)
 Stylised mosque (hall, stepped green dome, four minarets) on the block south of the highway at x 2910 z 165. Block kept free of random buildings. In the merged Suez mesh, no extra draw calls, no collision. Not a replica.
+
+## v199: Suez toll plaza
+Kaarta plaza on the Suez highway at x 2450 (mirror of v186 on the x axis): islands, booths, canopy, signs both ways. 5 EGP once per crossing, free pass if coins<5. No walls across lanes. Stylised, the real Cairo-Suez toll amount is not verified.
