@@ -543,6 +543,15 @@ class Roam{
     const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));g.setAttribute('normal',new T.BufferAttribute(new Float32Array(N),3));g.setAttribute('color',new T.BufferAttribute(new Float32Array(C),3));
     const m=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.8,metalness:0,emissive:col(0x14120c),emissiveIntensity:.5}));m.name='hwyps215tower';sc3.add(m);
     const lt=new T.Mesh(new T.CylinderGeometry(1.5,1.5,2.6,10),new T.MeshBasicMaterial({color:0xfff2b0,fog:false}));lt.position.set(LX,TOP+2.2,LZ);lt.name='hwyps215lamp';sc3.add(lt);this.psLight={x:LX,z:LZ,y:TOP+2.2}}
+   // v216: Suez Canal Authority building in Port Said (west end of the corniche, outside every street rect)
+   {const BX=1285,BZ=-2630,P=[],N=[],C=[],add=(g,x,y,z,c)=>{g=g.toNonIndexed();g.translate(x,y,z);const pa=g.attributes.position,na=g.attributes.normal;for(let q=0;q<pa.count;q++){P.push(pa.getX(q),pa.getY(q),pa.getZ(q));N.push(na.getX(q),na.getY(q),na.getZ(q));C.push(c[0],c[1],c[2])}},BXG=(w,h,d,x,y,z,c)=>add(new T.BoxGeometry(w,h,d),x,y,z,c);
+    const CR=[.9,.86,.74],DK=[.2,.24,.3],GN=[.12,.5,.32],GD=[.85,.7,.25];
+    BXG(52,3,34,BX,1.5,BZ,[.6,.58,.52]);BXG(48,14,30,BX,10,BZ,CR);for(let y=6;y<16;y+=4)BXG(48.2,1.4,30.2,BX,y,BZ,DK);BXG(50,1.2,32,BX,17.6,BZ,[.7,.66,.55]);
+    BXG(18,26,18,BX,30,BZ,CR);for(let y=22;y<42;y+=4.5)BXG(18.2,1.5,18.2,BX,y,BZ,DK);BXG(20,1.2,20,BX,43.6,BZ,[.7,.66,.55]);
+    add(new T.CylinderGeometry(7.5,8,3,16),BX,45.7,BZ,CR);add(new T.SphereGeometry(8,16,8,0,Math.PI*2,0,Math.PI/2),BX,47,BZ,GN);add(new T.CylinderGeometry(.3,.3,7,6),BX,58.5,BZ,GD);
+    for(const sx of[-1,1])for(const sz of[-1,1])add(new T.CylinderGeometry(1.4,1.6,16,8),BX+sx*22,11,BZ+sz*13,[.92,.9,.8]);
+    const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));g.setAttribute('normal',new T.BufferAttribute(new Float32Array(N),3));g.setAttribute('color',new T.BufferAttribute(new Float32Array(C),3));
+    const m=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.8,metalness:0,emissive:col(0x14120c),emissiveIntensity:.5}));m.name='hwyps216sca';sc3.add(m)}
    // v146: west strip over the Nile (bridge deck level with the road), closes the loop
    {const WX=-735,Z=RZ,o4=new T.Object3D();this.ringW=WX;
     const wm=new T.Mesh(new T.PlaneGeometry(RW,Z*2,1,70),rm);wm.rotation.x=-Math.PI/2;wm.position.set(WX,.3,0);wm.name='ringwest146';sc3.add(wm);

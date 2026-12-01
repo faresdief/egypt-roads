@@ -449,3 +449,6 @@ North of the v213 gate: main street continues to a corniche (z -2680), two cross
 
 ## v215 Port Said lighthouse
 Striped red and white lighthouse (about 46 m) on a small round pier at the east end of the corniche (x 1762, z -2706), one merged mesh (hwyps215tower) plus a lit lantern (hwyps215lamp). Outside every street rect, so no drivable space changed.
+
+## v216 Suez Canal Authority building
+Cream building with a tall central tower, four columns and a green dome with a gold spire, at the west end of the corniche (x 1285, z -2630). One merged mesh (hwyps216sca). Outside every street rect, so no drivable space changed.
