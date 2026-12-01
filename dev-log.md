@@ -416,3 +416,6 @@ A wooden pier into the Canal at z 110..130, a "ميناء السويس / Suez Po
 
 ## v205: Suez boarding prompt
 Stopping at the blue marker at the Suez port shows a popup: the 50 EGP ship ride to Cairo is "coming soon" with 50+ coins, or "need 50 EGP" below that. Nothing is charged yet, there is no trip yet (sailing screen is v206).
+
+## v206: Suez sailing screen
+Stopped at the Suez port marker with 50+ coins, a 5 s full-screen sailing overlay shows and the car is held still. Nothing is charged (no Cairo dock yet; the trip arrives in v207). Below 50 coins the need-50 popup stays.
