@@ -398,3 +398,6 @@ Kaarta plaza on the Suez highway at x 2450 (mirror of v186 on the x axis): islan
 
 ## v200: Suez taxi jobs
 Taxi jobs inside Suez (p.x>2600) use 9 street pickup/drop points on the corniche, the cross street, E-W streets and the highway (mirror of v191). Tour jobs stop at the Port Tawfik memorial (stand-off on the corniche) and Al-Arbaeen Mosque (stand-off on the south street). Stylised: stops are on the road, not at the building door.
+
+## v201: Suez fuel stations
+Two fuel stations on the Suez corniche at z -20 and z 290 (orange road marker, sign and pole on the quay side, same refuel rule as Alexandria: stop within 10 m below 5 speed). Stylised, no canopy or pumps.
