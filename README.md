@@ -10,6 +10,17 @@
 - **بيشتغل على الموبايلات الضعيفة**: مقياس جودة تلقائي (دقة العرض والظلال) بيظبط نفسه حسب جهازك وعدد الإطارات الفعلي.
 - **PWA**: ضيفه على الشاشة الرئيسية واشتغل أوفلاين.
 
+## How it was built and tested (English)
+
+Egypt Roads is a no-build, single-page 3D game: Three.js, plain JavaScript, real OpenStreetMap road data, and a service worker for offline play. It was built with AI-assisted development and checked with automated tests rather than by eye:
+
+- A headless browser test suite runs against the built page.
+- A test bot drives every street of the map and fails if the car gets stuck.
+- An automatic quality scaler adapts resolution and shadows to the measured frame rate, so it runs on weak phones.
+- Map data is converted from OpenStreetMap into a compact JSON file; `build.py` regenerates `index.html` from the source files.
+
+Latest addition: Port Said, with its street grid, corniche, lighthouse and the Suez Canal Authority building.
+
 ## التحكم
 
 | | |
