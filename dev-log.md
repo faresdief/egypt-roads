@@ -452,3 +452,6 @@ Striped red and white lighthouse (about 46 m) on a small round pier at the east 
 
 ## v216 Suez Canal Authority building
 Cream building with a tall central tower, four columns and a green dome with a gold spire, at the west end of the corniche (x 1285, z -2630). One merged mesh (hwyps216sca). Outside every street rect, so no drivable space changed.
+
+## v217 Port Said harbour
+Quay (x 1320 to 1470, z -2722) with stacked containers, two gantry cranes and two moored ships on the sea strip. One merged mesh (hwyps217harbour). Not drivable: outside every street rect, so the corniche and street rects are unchanged. Ships are static.
