@@ -12,7 +12,7 @@ Reading of Fares's note (Dec 1, 1:20 PM): "make it work on all ships, plan up to
 - [done] v207 Cairo dock on the Nile side of the main city, with a sign and a drop-off marker
 - [done] v208 Alexandria port dock and a second ship in the Mediterranean
 - [done] v209 Ride from Alexandria to Cairo (same fare rule)
-- v210 More ships: every ship in the game has a dock and a route (the "all ships" part)
+- [done] v210 More ships: every ship in the game has a dock and a route (the "all ships" part)
 - v211 Ticket HUD: fare, route name and trip time on the sailing screen
 - v212 Ride regression: coins, taxi job state, fuel and position are right after each trip
 
