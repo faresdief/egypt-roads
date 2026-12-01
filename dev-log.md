@@ -506,3 +506,12 @@ Findings: the highest count is Cairo center (280), still 50 under the 330 limit.
 Experiment (probe348): at 6 spots (Cairo center, Cairo north, ring east, ring west, Nile bridge, Suez highway mid) every visible Suez, Alexandria, Canal, Mediterranean and Port Said mesh whose centre was more than 1,200 m away was switched off (24 to 26 meshes), then draw calls were read again.
 Result: Cairo center 280 to 275, Cairo north 273 to 267, ring east 272 to 265, ring west 265 to 260, Nile bridge 268 to 263, Suez highway 253 to 244. That is 5 to 9 calls (2 to 3 percent). Most far meshes are already skipped by frustum culling; the ones always drawn are the instanced lamp/palm meshes (frustumCulled off).
 Decision: not shipped. The gain is under the 10-call target, all places are already 50 calls under the 330 limit, and distance hiding adds a pop-in risk at the city entrances. No code change, no visible change. If the count ever gets close to 330, hiding the always-drawn instanced meshes (v221 lamps and palms, ring cars) when far is the first thing to try.
+
+## v227 Merge small meshes (measured, not shipped)
+probe349 at Cairo center: 280 draw calls. Visible meshes share few materials (top material groups: 168, 49, 48, 48, 28 x4 meshes), all unnamed city meshes. Merging by material would cut calls only if the merged meshes stay in view together; merged city blocks lose frustum culling and raise triangle cost per call. Max measured count is 280, well under the 330 limit. Risk (changing city look, collision-linked meshes, taxi/free-roam stability) is higher than the gain. Not shipped. Revisit only if counts near 330.
+
+## v228 Cheaper night lights (checked, nothing to cheapen)
+roam.js has no PointLight or SpotLight. Night lighting is emissive materials and instanced lamp meshes, which cost draw calls, not per-pixel light passes. Nothing to reduce without changing the look. Not shipped.
+
+## v229 Lower memory on first load (measured, not shipped)
+probe350 at Cairo center: JS heap 43 MB, 389 GPU geometries, 73 textures, nearly all 256x128 or smaller (largest 512x384). Memory is already small. No change worth the risk. Not shipped.
