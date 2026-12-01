@@ -535,3 +535,6 @@ A third highway is not data-only. Hardcoded places that know about two highways 
 
 ## v233 South highway stub toward Luxor (shipped)
 New block at the end of the highway code: road mesh hwylx233road at x=60, z 795..2200 (50 m wide, same lane texture and ramp from the ring deck as Suez), a third entry in this.hwy (minimap only, no cars), ringD2 rect so the car may drive it, hY ramp for z>795.5, ring south rails skipped and the south outer wall opened at x 25..95 (mirror of the Alexandria mouth). No traffic, signs, slip lanes or city yet (v234+). Probe353 drive: arm to the far end (z 2190) and back to the arm, 12/12 waypoints, 0 recoveries, 0 wedges. Suite 34/34 (draw calls 255 to 272; one run showed 367 at stage 1, noise, rerun clean). +1 draw call on the road.
+
+## v234 Luxor signs and gates (shipped)
+On the south highway: a gantry at z 905 with a green sign (الأقصر / Luxor), and a welcome gate at z 2190 (posts outside the drivable x range, sign "Welcome to Luxor"). Two new meshes plus one merged post mesh, all hwylx234*; no walls across the road. Drive bot 12/12, 0 wedges; suite 34/34 (255 to 274 draw calls). About +3 draw calls near the signs only. Next: traffic on the Luxor road (hwL is built from the first two highways only), then the Luxor city streets.

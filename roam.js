@@ -517,6 +517,16 @@ class Roam{
     {const SZ0=795,SZ1=2200,SL=SZ1-SZ0,SX=60;const g=new T.PlaneGeometry(50,SL,1,Math.round(SL/20));g.rotateX(-Math.PI/2);g.translate(SX,.3,(SZ0+SZ1)/2);const pa=g.attributes.position,ua=g.attributes.uv;
      for(let q=0;q<pa.count;q++){ua.setXY(q,(pa.getX(q)-SX)/50+.5,1-(pa.getZ(q)-SZ0)/SL);pa.setY(q,.3+RH*Math.max(0,1-(pa.getZ(q)-SZ0)/100))}
      const sr=new T.Mesh(g,asph(hwTex,1,SL/20));sr.name='hwylx233road';sc3.add(sr);
+     {const tx=(big,small,arrow)=>{const c=document.createElement('canvas');c.width=512;c.height=128;const x=c.getContext('2d');x.fillStyle=arrow?'#0f5a3a':'#14487a';x.fillRect(0,0,512,128);x.strokeStyle='#f4f8f4';x.lineWidth=8;x.strokeRect(6,6,500,116);x.fillStyle='#f4f8f4';x.textAlign='center';x.textBaseline='middle';x.font='700 '+(arrow?58:42)+'px Tahoma,Arial,sans-serif';x.fillText(big,256,46);x.font='700 34px Tahoma,Arial,sans-serif';x.fillText(small,256,96);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=4;return t};
+      const pm2=(t,w,h,px,py,pz,ry,nm)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshStandardMaterial({map:t,emissiveMap:t,emissive:0xffffff,emissiveIntensity:.5,roughness:.7}));m.position.set(px,py,pz);m.rotation.y=ry;m.name=nm;sc3.add(m)};
+      const bg2=[],b2=(w,h,d,x,y,z)=>{const g=new T.BoxGeometry(w,h,d).toNonIndexed();g.translate(x,y,z);bg2.push(g)};
+      const GZ=905,EZ=SZ1-10;for(const sx of[-26.5,26.5])b2(.7,7.4,.7,SX+sx,3.7,GZ);b2(53.4,.8,.8,SX,7.6,GZ);
+      for(const sx of[-27,27])b2(1.6,9,1.6,SX+sx,4.5,EZ);b2(56,1.6,1.6,SX,9.6,EZ);
+      const P=[],N=[];for(const g of bg2){const pa=g.attributes.position,na=g.attributes.normal;for(let q=0;q<pa.count;q++){P.push(pa.getX(q),pa.getY(q),pa.getZ(q));N.push(na.getX(q),na.getY(q),na.getZ(q))}}
+      const pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));pg.setAttribute('normal',new T.BufferAttribute(new Float32Array(N),3));
+      const pmesh=new T.Mesh(pg,new T.MeshStandardMaterial({color:col(0x6a6d70),roughness:.7,metalness:.3}));pmesh.name='hwylx234post';sc3.add(pmesh);
+      pm2(tx('الأقصر','Luxor',true),16,4,SX,5.4,GZ-.5,Math.PI,'hwylx234sign');
+      pm2(tx('مرحباً بكم في الأقصر','Welcome to Luxor',false),30,6,SX,13,EZ-.2,Math.PI,'hwylx234gate')}
      this.hwy.push({ax:'z',lc:SX,lo:SZ0,hi:SZ1,out:1,r:2,w:4,lux:1});this.ringD2.push([SX-25.5,SX+25.5,SZ0-6,SZ1])}
     this.ringD2.push([-85.5,-34.5,-3000,-764],[764,3000,34.5,85.5])}
    }
