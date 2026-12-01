@@ -19,7 +19,7 @@ Reading of Fares's note (Dec 1, 1:20 PM): "make it work on all ships, plan up to
 
 ## Phase 2: Third city, Port Said (v213 to v224)
 - [done] v213 Port Said highway from Cairo with the gate sign (branch off the Suez highway at x=1505, gate at z=-2290)
-- v214 Street grid and corniche
+- [done] v214 Street grid and corniche (north of the gate, z -2300 to -2690, sea strip beyond)
 - v215 Port Said lighthouse landmark
 - v216 Suez Canal Authority building landmark
 - v217 Harbour with ships and cranes

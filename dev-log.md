@@ -443,3 +443,6 @@ probe337: for each port ride (Alexandria, Suez, Cairo), state stays ROAM, fuel u
 
 ## v213 Port Said highway and gate sign
 A 30 m wide road branches north off the Suez highway at x=1505 (z 36 to -2300), with rails, a green "بورسعيد / Port Said" direction sign on the highway at x=1300, and a gate sign "مرحباً بكم في بورسعيد" at the north end. Port Said city itself comes in v214. The road is a drivable rect in ringD2. Fix needed: the ring-corner arc clamp in sim snapped any car at z<-630 and x>630 back to the ring, so the clamp is skipped inside the Port Said road. The Suez highway north rails are cut open at the junction. Bot probe340: out and back, 0 wedges. Gate end is a dead end (reverse to leave); no walls at the entrance.
+
+## v214 Port Said street grid and corniche
+North of the v213 gate: main street continues to a corniche (z -2680), two cross streets (z -2450, -2580), two side streets (x 1340, 1670), building blocks between them (one merged mesh hwyps214city) and a sea strip (hwyps214sea). Streets are drivable rects in ringD2 (buildings and sea are outside them, so cars stay on streets). Arc-clamp exemption now uses this.psIn(x,z). Bot probe342: 13/13 waypoints through every street, 0 wedges. No street trapped; entrance from the gate is open.
