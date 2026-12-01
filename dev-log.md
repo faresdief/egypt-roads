@@ -395,3 +395,6 @@ Stylised mosque (hall, stepped green dome, four minarets) on the block south of 
 
 ## v199: Suez toll plaza
 Kaarta plaza on the Suez highway at x 2450 (mirror of v186 on the x axis): islands, booths, canopy, signs both ways. 5 EGP once per crossing, free pass if coins<5. No walls across lanes. Stylised, the real Cairo-Suez toll amount is not verified.
+
+## v200: Suez taxi jobs
+Taxi jobs inside Suez (p.x>2600) use 9 street pickup/drop points on the corniche, the cross street, E-W streets and the highway (mirror of v191). Tour jobs stop at the Port Tawfik memorial (stand-off on the corniche) and Al-Arbaeen Mosque (stand-off on the south street). Stylised: stops are on the road, not at the building door.
