@@ -434,3 +434,6 @@ Suez and the Cairo dock now sell the 50 EGP ride too. Suez goes to Cairo (-668,-
 
 ## v211: redeem codes
 Pause menu has a "كود هدية" button that opens a code box. OWNER gives 50,000 EGP, haha gives 5,000 EGP (case-insensitive, can be used again). A wrong code shows "كود غلط". Client-side only: the codes are readable in race.js.
+
+## v212 Ticket HUD
+Sailing overlay now shows a ticket line: route (from -> to), fare 50 EGP and trip time 5 s. No change to ride logic.
