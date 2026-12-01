@@ -419,3 +419,6 @@ Stopping at the blue marker at the Suez port shows a popup: the 50 EGP ship ride
 
 ## v206: Suez sailing screen
 Stopped at the Suez port marker with 50+ coins, a 5 s full-screen sailing overlay shows and the car is held still. Nothing is charged (no Cairo dock yet; the trip arrives in v207). Below 50 coins the need-50 popup stays.
+
+## v207: Cairo port dock
+A wooden pier into the Nile at the west bank (x -714..-692, z -190..-170, merged into the bridge mesh, +0 draw calls), a "ميناء القاهرة / Cairo Port" sign facing the city, and a blue marker at (-684,-180). No boarding yet.
