@@ -651,6 +651,21 @@ class Roam{
       if(pr()<.4){const w2=w*.55,h2=2.6;SB(w2,h2,d*.6,x-w*.1,h+.3+h2/2,z,WL[Math.floor(pr()*6)]);SB(w2+.4,.3,d*.6+.4,x-w*.1,h+.3+h2+.15,z,RF)}}
      const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));g.setAttribute('normal',new T.BufferAttribute(new Float32Array(N),3));g.setAttribute('color',new T.BufferAttribute(new Float32Array(C),3));
      const vm=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.9,metalness:0,emissive:col(0x16130c),emissiveIntensity:.55}));vm.name='hwyasw260village';sc3.add(vm)}
+    // v261: small train station beside the Aswan road (x -30..14, z 2810..2890): a platform with a canopy, a station building with a clock sign, a track and a parked two-car train; visual only, outside every drivable rect (road edge x 34.5), one merged mesh
+    {const P=[],N=[],C=[];
+     const SB=(w,h,d,x,y,z,c)=>{const g=new T.BoxGeometry(w,h,d).toNonIndexed();g.translate(x,y,z);const pa=g.attributes.position,na=g.attributes.normal;for(let q=0;q<pa.count;q++){P.push(pa.getX(q),pa.getY(q),pa.getZ(q));N.push(na.getX(q),na.getY(q),na.getZ(q));C.push(c[0],c[1],c[2])}};
+     const PL=[.6,.58,.54],WL=[.88,.8,.62],RF=[.55,.2,.16],MT=[.3,.3,.33],TB=[.12,.22,.4],TW=[.92,.92,.9],TG=[.1,.16,.24],GR=[.1,.45,.3],YL=[.95,.8,.2],BA=[.35,.28,.2];
+     SB(14,.2,82,-6,.2,2850,[.7,.62,.46]);
+     SB(8,.7,76,-5,.35,2850,PL);SB(.5,.15,76,-1.2,.75,2850,YL);
+     SB(.3,.2,84,-15.4,.4,2850,MT);SB(.3,.2,84,-12.6,.4,2850,MT);for(let z=2810;z<=2890;z+=2.5)SB(4,.18,.6,-14,.3,z,BA);
+     SB(10,6,9,8,3.2,2850,WL);SB(11,.5,10,8,6.5,2850,RF);SB(.2,2.4,1.6,2.9,1.6,2850,[.2,.12,.08]);for(const dz of[-3,3])SB(.2,1.2,1.2,2.9,2.8,2850+dz,TG);
+     SB(.3,1.5,3.4,2.8,7.6,2850,GR);SB(.2,1.1,2.8,2.65,7.6,2850,TW);
+     for(const z of[2822,2850,2878]){SB(.3,3.6,.3,-8.5,2.5,z,MT);SB(.3,3.6,.3,-1.5,2.5,z,MT)}
+     SB(8.6,.3,64,-5,4.5,2850,RF);
+     for(const z0 of[2829,2851]){SB(2.9,.7,19,-14,1,z0,MT);SB(3,2.8,18.6,-14,2.7,z0,TB);SB(3.1,.5,18.8,-14,4.2,z0,TW);for(let k=-3;k<=3;k++)SB(.1,1,1.4,-12.45,3.1,z0+k*2.4,TG);SB(.1,2.2,1.5,-12.45,2.2,z0-8.6,TG)}
+     SB(2.8,3,1,-14,2.5,2840.4,MT);
+     const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));g.setAttribute('normal',new T.BufferAttribute(new Float32Array(N),3));g.setAttribute('color',new T.BufferAttribute(new Float32Array(C),3));
+     const sm=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.8,metalness:.05,emissive:col(0x14120c),emissiveIntensity:.55}));sm.name='hwyasw261station';sc3.add(sm)}
     const LH=[],perH=this.low?10:this.coarse?16:24,rnh=mul32(147);HW.forEach((h,hi)=>{const L=h.hi-h.lo;for(let k=0;k<12;k++){const ob=k<6,l=(ob?1:-1)*(3.85+3.7*(k%6)),v=(ob?h.out:-h.out)*(24+(k%6)*1.6+(ob?0:1)),sp=L/perH;for(let q=0;q<perH;q++)LH.push({hi,l,a0:h.lo+q*sp+(rnh()-.5)*sp*.3,v,c:rnh()})}});
     const imH=new T.InstancedMesh(this.rcG,this.rcM,LH.length);LH.forEach((c,n)=>imH.setColorAt(n,new T.Color().setRGB(...this.rcP[Math.floor(c.c*this.rcP.length)]).convertSRGBToLinear()));imH.name='hwycars147';imH.frustumCulled=false;sc3.add(imH);this.hwI=imH;this.hwL=LH;
     this.ringD2.push([-85.5,-34.5,-3000,-764],[764,3000,34.5,85.5])}
