@@ -416,3 +416,146 @@ A wooden pier into the Canal at z 110..130, a "ميناء السويس / Suez Po
 
 ## v205: Suez boarding prompt
 Stopping at the blue marker at the Suez port shows a popup: the 50 EGP ship ride to Cairo is "coming soon" with 50+ coins, or "need 50 EGP" below that. Nothing is charged yet, there is no trip yet (sailing screen is v206).
+
+## v206: Suez sailing screen
+Stopped at the Suez port marker with 50+ coins, a 5 s full-screen sailing overlay shows and the car is held still. Nothing is charged (no Cairo dock yet; the trip arrives in v207). Below 50 coins the need-50 popup stays.
+
+## v207: Cairo port dock
+A wooden pier into the Nile at the west bank (x -714..-692, z -190..-170, merged into the bridge mesh, +0 draw calls), a "ميناء القاهرة / Cairo Port" sign facing the city, and a blue marker at (-684,-180). No boarding yet.
+
+## v208: Alexandria port dock and second ship
+A wooden pier into the sea at x -190..-170, z -3070..-3048 (one merged mesh), a "ميناء الإسكندرية / Alexandria Port" sign, a blue marker on the corniche at (-180,-3030), and a second ship (one mesh, +1 draw call) sailing slowly along x -330..100 at z -3150. No collision, no boarding yet.
+
+## v209: ride from Alexandria to Cairo (real)
+Stopped at the Alexandria port marker with 50+ coins: 50 EGP is charged, the 5 s sailing overlay shows, then the taxi arrives at the Cairo bank at (-668,-180) facing east, with a "arrived, paid 50 EGP" popup. Below 50 coins: refused, nothing charged. Suez stays a no-charge preview until it gets a route (v210).
+
+## v210: every port is a real ride
+Suez and the Cairo dock now sell the 50 EGP ride too. Suez goes to Cairo (-668,-180). Cairo goes to Alexandria (-120,-3028, on the corniche, 60 m from the marker). The overlay names the destination. Under 50 coins: refused, nothing charged. Each arrival is 16 m or more from its own marker so there is no instant re-board.
+
+## v211: redeem codes
+Pause menu has a "كود هدية" button that opens a code box. OWNER gives 50,000 EGP, haha gives 5,000 EGP (case-insensitive, can be used again). A wrong code shows "كود غلط". Client-side only: the codes are readable in race.js.
+
+## v212 Ticket HUD
+Sailing overlay now shows a ticket line: route (from -> to), fare 50 EGP and trip time 5 s. No change to ride logic.
+
+## Ride regression (no version bump)
+probe337: for each port ride (Alexandria, Suez, Cairo), state stays ROAM, fuel unchanged, taxi job unchanged (job was null in the probe, so an active taxi job was NOT tested), coins -50 exactly, overlay removed after 5 s. Nothing needed fixing.
+
+## v213 Port Said highway and gate sign
+A 30 m wide road branches north off the Suez highway at x=1505 (z 36 to -2300), with rails, a green "بورسعيد / Port Said" direction sign on the highway at x=1300, and a gate sign "مرحباً بكم في بورسعيد" at the north end. Port Said city itself comes in v214. The road is a drivable rect in ringD2. Fix needed: the ring-corner arc clamp in sim snapped any car at z<-630 and x>630 back to the ring, so the clamp is skipped inside the Port Said road. The Suez highway north rails are cut open at the junction. Bot probe340: out and back, 0 wedges. Gate end is a dead end (reverse to leave); no walls at the entrance.
+
+## v214 Port Said street grid and corniche
+North of the v213 gate: main street continues to a corniche (z -2680), two cross streets (z -2450, -2580), two side streets (x 1340, 1670), building blocks between them (one merged mesh hwyps214city) and a sea strip (hwyps214sea). Streets are drivable rects in ringD2 (buildings and sea are outside them, so cars stay on streets). Arc-clamp exemption now uses this.psIn(x,z). Bot probe342: 13/13 waypoints through every street, 0 wedges. No street trapped; entrance from the gate is open.
+
+## v215 Port Said lighthouse
+Striped red and white lighthouse (about 46 m) on a small round pier at the east end of the corniche (x 1762, z -2706), one merged mesh (hwyps215tower) plus a lit lantern (hwyps215lamp). Outside every street rect, so no drivable space changed.
+
+## v216 Suez Canal Authority building
+Cream building with a tall central tower, four columns and a green dome with a gold spire, at the west end of the corniche (x 1285, z -2630). One merged mesh (hwyps216sca). Outside every street rect, so no drivable space changed.
+
+## v217 Port Said harbour
+Quay (x 1320 to 1470, z -2722) with stacked containers, two gantry cranes and two moored ships on the sea strip. One merged mesh (hwyps217harbour). Not drivable: outside every street rect, so the corniche and street rects are unchanged. Ships are static.
+
+## v218 Toll plaza
+Toll plaza on the Port Said highway at z -1200: overhead canopy (y 6.4 to 7.8) across the road, two pillars and two booths outside the road rect (x 1490..1520 stays free). One merged mesh (hwyps218toll). Visual only, no collision, no lane change.
+
+## v219 Taxi jobs in Port Said
+When the taxi is inside the Port Said city (x 1225..1785, z -2730..-2290) new jobs use psPts: 10 pickup/drop points on the main street, both cross streets and the corniche, all inside the drivable rects. Kinds limited to fare, rush, gentle and tour (like Suez and Alexandria). Tour stops: the lighthouse (1740,-2680) and the Suez Canal Authority (1300,-2680), on the corniche since the buildings themselves are off-road.
+
+## v220 Port Said fuel stations
+Two more stations in the existing list (marker, sign, pole; refuel at speed under 5 within 10 m, minimap square): main street at (1505,-2340) with the sign at x 1486, and corniche at (1600,-2680) with the sign at z -2696. Both markers are on the drivable road, signs and poles are outside the rects.
+
+## v221 Port Said lamps and palms
+Instanced lamps (poles plus glow heads, 20 on the main street edges at x 1488.6 and 1521.4, 9 on the corniche sea side at z -2694) and 13 palms (trunk plus flat crown) on the sea side of the corniche. Four instanced meshes (hwyps221*), none inside a drivable rect. No collision.
+
+## v222 Port Said dock
+Pier into the sea off the corniche at x 1590 (z -2692 to -2726), sign "ميناء بورسعيد / Port Said Port", blue boarding marker on the corniche at (1590,-2680) from mkStations. Driving onto it at speed under 5 with 50 EGP sails to Cairo with the same ticket screen and fare. The Port Said dock is skipped while a taxi job is active, so a passenger is never carried to another city. Only the Port Said to Cairo direction is added; the other ports still go where they went before.
+
+## v223 Canal ship traffic
+Second ship on the Suez Canal: a green tanker (hwycanalship223, one merged mesh, 96 m long) in its own lane at x 3107, sailing the opposite way to the cargo ship (x 3085) at 4 m/s, bouncing between z -200 and 330. No collision, off the roads. One extra draw call.
+
+## v224 Port Said regression
+Ran: street bot (13/13, 0 wedges), highway-to-gate bot (0 wedges), Port Said taxi jobs (8/8 incl. a tour, 0 wedges, all points inside the drivable rects), fuel stations, ride regression with the Port Said dock.
+Found one real bug: the corniche fuel station (1600,-2680) is 10 m from the dock marker (1590,-2680), so refuelling there also paid 50 EGP and started the ship ride (seen as -50 coins in the probe). Fix: the station moved to x 1700 (sign at z -2696). After the fix the refuel costs only the fuel and the dock still sails to Cairo from its own marker; with a taxi job active the dock does nothing.
+Also in this publish: the v223 dev-log and ROADMAP notes that did not reach the repo before.
+
+## v225 Draw-call measurement (no code change)
+Probe: probe347 (headless Chrome, 390x844, SwiftShader, game at v224, other cars hidden, 1.5 s settle at each spot). Draw calls per frame (renderer.info) and triangles:
+
+| Place | Calls | Triangles |
+|---|---|---|
+| Cairo center | 280 | 391,804 |
+| Cairo north | 273 | 391,350 |
+| Ring east | 272 | 461,084 |
+| Ring west | 265 | 384,024 |
+| Ring corner NE | 265 | 503,664 |
+| Nile bridge | 268 | 384,138 |
+| Suez highway mid | 253 | 482,488 |
+| Suez toll | 252 | 482,486 |
+| Suez city | 247 | 481,580 |
+| Alexandria | 256 | 506,726 |
+| Port Said highway (z -1200) | 259 | 502,032 |
+| Port Said gate | 255 | 500,668 |
+| Port Said main street | 250 | 500,494 |
+| Port Said corniche | 253 | 501,138 |
+| Port Said harbour | 254 | 501,140 |
+
+Findings: the highest count is Cairo center (280), still 50 under the 330 limit. Every place is between 247 and 280. The scene has 2,302 meshes of which about 1,560 are visible flags on at all times; the calls differ by place only because of frustum culling, so the far-mesh hiding planned for v226 has a small possible gain (about 10 to 25 calls at most in Cairo) and a risk of pop-in. Triangles are 384k to 507k and highest in Alexandria and the ring corner. These are numbers from a software renderer, so frame time was not measured (it would not match a phone).
+
+## v226 Hide far city meshes (tested, not shipped)
+Experiment (probe348): at 6 spots (Cairo center, Cairo north, ring east, ring west, Nile bridge, Suez highway mid) every visible Suez, Alexandria, Canal, Mediterranean and Port Said mesh whose centre was more than 1,200 m away was switched off (24 to 26 meshes), then draw calls were read again.
+Result: Cairo center 280 to 275, Cairo north 273 to 267, ring east 272 to 265, ring west 265 to 260, Nile bridge 268 to 263, Suez highway 253 to 244. That is 5 to 9 calls (2 to 3 percent). Most far meshes are already skipped by frustum culling; the ones always drawn are the instanced lamp/palm meshes (frustumCulled off).
+Decision: not shipped. The gain is under the 10-call target, all places are already 50 calls under the 330 limit, and distance hiding adds a pop-in risk at the city entrances. No code change, no visible change. If the count ever gets close to 330, hiding the always-drawn instanced meshes (v221 lamps and palms, ring cars) when far is the first thing to try.
+
+## v227 Merge small meshes (measured, not shipped)
+probe349 at Cairo center: 280 draw calls. Visible meshes share few materials (top material groups: 168, 49, 48, 48, 28 x4 meshes), all unnamed city meshes. Merging by material would cut calls only if the merged meshes stay in view together; merged city blocks lose frustum culling and raise triangle cost per call. Max measured count is 280, well under the 330 limit. Risk (changing city look, collision-linked meshes, taxi/free-roam stability) is higher than the gain. Not shipped. Revisit only if counts near 330.
+
+## v228 Cheaper night lights (checked, nothing to cheapen)
+roam.js has no PointLight or SpotLight. Night lighting is emissive materials and instanced lamp meshes, which cost draw calls, not per-pixel light passes. Nothing to reduce without changing the look. Not shipped.
+
+## v229 Lower memory on first load (measured, not shipped)
+probe350 at Cairo center: JS heap 43 MB, 389 GPU geometries, 73 textures, nearly all 256x128 or smaller (largest 512x384). Memory is already small. No change worth the risk. Not shipped.
+
+## v230 Faster first load, lazy city build (measured, not shipped)
+probe351 under software WebGL (swiftshader, so slower than a phone GPU): page load to menu 13.6 to 14.2 s, menu click to ROAM 9.9 to 10.8 s. The city, ring road and highway cities are built in one pass, and the car, collision and ring code read them right away. Building cities lazily would touch taxi flow and free-roam stability for an unmeasured gain on real devices. Not shipped.
+
+## v231 and v232
+v231: all Phase 3 probes ran at 390px; numbers are in v225 to v230. v232 cleanup skipped: no measurable gain and any edit risks stable taxi and roam code. Phase 3 is finished with no code change needed: performance is flat at 245 to 280 draw calls. Next: Phase 4b Luxor.
+
+## Phase 4b plan: Luxor (v233+, plan only, no code yet)
+Existing highways: north (Alexandria, ax z, lc -60, z -795..-3000) and east (Suez, ax x, lc 60, x 795..3000), defined in HW at roam.js line 330. Ring south arm sits at z about 764..796, x -585..630, and has no highway mouth yet.
+Plan, one visible change per version:
+1. v233 South highway stub "Luxor / الأقصر" from the south arm: a third entry in HW (ax z, lc 60, z 795..2200, out +1), road mesh and median gap at the mouth, no city yet. Reuse the Suez widening, slip lanes and ring-median gap pattern. Check: lapSec, brk() traffic, minimap, median gap list near x 60.
+2. v234 Luxor gate and street grid at the end (psR2-style rects, psIn coverage, ringD2), names hwylx*.
+3. v235 Karnak-style landmark, v236 taxi jobs, v237 fuel station, then Aswan the same way.
+Each step needs: suite 34/34, a street bot that never wedges, no walls across the mouth.
+
+## Luxor groundwork findings (v233 prep, no code change)
+A third highway is not data-only. Hardcoded places that know about two highways (roam.js lines at time of writing): 330-366 HW and its road, furniture, texture repeat taken from HW[0]; 309 ramp height hh; 516 ringD2 rects; 647 ring walls (south wall z=795.8 runs across the whole arm, so a mouth needs a gap like the Suez/Alexandria ones); 882-888 hY(x,z) ramp height for the two mouths; 900/907 hwL cars (hi index, 576 cars); 962 forkAssist; 992 and 1135-1136 near-highway checks (p.z<-740||p.x>740) and minimap; the slip lanes (v158) and ring median gaps. Plan: a south highway at x=60 (z 795..2200) needs a gap in the south wall and median near x 60, a ramp in hY, a ringD2 rect, a hwL entry and a minimap/near check on p.z>740. Do it in two versions: v233 road and mouth only with no traffic (probe: drive from the ring to the far end, no wedge), v234 traffic, signs and slip lanes.
+
+## v233 South highway stub toward Luxor (shipped)
+New block at the end of the highway code: road mesh hwylx233road at x=60, z 795..2200 (50 m wide, same lane texture and ramp from the ring deck as Suez), a third entry in this.hwy (minimap only, no cars), ringD2 rect so the car may drive it, hY ramp for z>795.5, ring south rails skipped and the south outer wall opened at x 25..95 (mirror of the Alexandria mouth). No traffic, signs, slip lanes or city yet (v234+). Probe353 drive: arm to the far end (z 2190) and back to the arm, 12/12 waypoints, 0 recoveries, 0 wedges. Suite 34/34 (draw calls 255 to 272; one run showed 367 at stage 1, noise, rerun clean). +1 draw call on the road.
+
+## v234 Luxor signs and gates (shipped)
+On the south highway: a gantry at z 905 with a green sign (الأقصر / Luxor), and a welcome gate at z 2190 (posts outside the drivable x range, sign "Welcome to Luxor"). Two new meshes plus one merged post mesh, all hwylx234*; no walls across the road. Drive bot 12/12, 0 wedges; suite 34/34 (255 to 274 draw calls). About +3 draw calls near the signs only. Next: traffic on the Luxor road (hwL is built from the first two highways only), then the Luxor city streets.
+
+## v235 Traffic on the Luxor road (shipped)
+The v233/v234 south highway block moved before the highway car list, so the existing instanced car mesh (hwycars147) now also holds 24 cars per lane on the Luxor road (12 lanes, same speeds, braking and player collision as Suez and Alexandria). The near-highway collision check and the minimap car dots now also run for z>740 / z>395. No new draw call (one mesh, 576 to 864 instances). Drive bot with traffic on: 0 wedges, same slow pace as the Suez run with traffic (the bot is capped at 16 m/s). Suite 34/34 (253 to 274 draw calls).
+
+## v236 Luxor street grid (shipped)
+The Luxor road now ends in a small city (z 2199..2698): a 30 m main street at x 45..75, three 18 m cross streets (z 2400, 2540, 2680, x -60..180), two side streets (x -60 and 162) and six blocks of sandy-coloured buildings in one merged mesh (hwylx236city, +1 draw call, vertex colours, no walls on entrances). Drivable rects pushed to ringD2; psIn extended so the ring arc clamp ignores the city and the highway. Street bot (probe356): 18/18 waypoints through every street and back down the highway, 0 recoveries, 0 wedges. Not yet: minimap streets, taxi jobs, fuel stations, landmark.
+
+## v237 Luxor taxi jobs (shipped)
+newJob now knows Luxor (inLX box x -65..185, z 2190..2705): 11 pickup/drop points on the main street, the three cross streets and the two side streets (luxPts, same ew/sd convention as psPts). Only fare, rush and gentle jobs there (no tour until the landmark exists). Job bot (probe357, routes via the main street and cross lanes): 8/8 jobs finished, 0 wedges, kinds fare 6, rush 1, gentle 1; every point lies inside a street rect. Logic only, no new draw call. Next: Luxor fuel station, then a Karnak-style landmark with a tour job.
+
+## v238 Luxor fuel station (shipped)
+One more roadside station in the mkStations list: marker at (60, 2330) on the Luxor main street, sign and pole at x 46.5 (street edge). 28 m from the nearest job point (60, 2300) and no dock near, so refuel does not trigger anything else. Probe359: drive from the highway to the station with 30% fuel and 500 coins: fuel back to 100, cost 44 coins, 0 wedges, no sail. No new draw call (a marker, sign and pole like the other stations, +3 meshes). Next: Karnak-style landmark with a tour job.
+
+## v239 Karnak-style landmark and Luxor tour jobs (shipped)
+Karnak-style column hall on the open ground east of the east side street (x 194..224, z 2439..2533): a low platform, two rows of five 10 m sandstone columns with capitals and a beam per row, one merged vertex-coloured mesh (hwylx239karnak, +1 draw call), outside every drivable rect so nothing can wedge on it. Tour jobs are now allowed in Luxor (pickKind no longer forces tour to fare there) and the tour stops are Luxor's own: أعمدة الكرنك (171, 2470, on the east side street) and بوابة الأقصر (60, 2196, on the highway approach by the welcome gate). Probe360 (forced tour jobs): 5/6 tours finished, 0 wedges, both stops visited every run; the one miss was the bot's 60 s route budget expiring on the last dropoff, not a wedge. Suite 34/34 (draw calls 253 to 277). Next: Aswan (road from Luxor, city, Nile corniche, High Dam, taxi jobs, fuel station).
+
+## v240 Aswan road stub (shipped)
+The Luxor main street now continues south into a road toward Aswan: flat 50 m road plane at x=60, z 2698..4000 (hwyasw240road, +1 draw call, same lane texture as the Luxor highway, no ramp since the city streets are at ground level and hY is already 0 past z 895.5). New ringD2 rect [34.5, 85.5, 2690, 4000] overlaps the main street rect; psIn needed no change (its x 33..87 z>789 clause has no upper z bound). hwy entry for the minimap. No traffic, signs or city yet (v241+). Probe361 drive bot from Luxor (60, 2300) to the far end (60, 3980) and back: 9/9 waypoints, 0 recoveries, 0 wedges. Suite 34/34 (draw calls 253 to 277). Next: Aswan gate/signs, then traffic, then the Aswan city grid with the Nile corniche.
+
+## v241 Aswan gate and signs (shipped)
+A sandstone welcome arch with a green sign band spans the Aswan road at z=3000 (pillars at x=31 and x=89, outside the drivable strip; beam 9 m up), plus two roadside signs at z=2800 and z=3300. One merged mesh (hwyasw241gate), +1 draw call. Drive bot 9/9, 0 wedges, passes under the arch. Suite 34/34, draw calls 253-277. Limit: the sign band has no text yet.

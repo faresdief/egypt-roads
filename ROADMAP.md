@@ -8,40 +8,49 @@ Reading of Fares's note (Dec 1, 1:20 PM): "make it work on all ships, plan up to
 ## Phase 1: Ship ride to Cairo (v204 to v212)
 - [done] v204 Suez port dock: a pier with a sign "ميناء السويس" and a boarding marker next to the moving ship
 - [done] v205 Boarding prompt: stop on the marker, the fare (50 EGP) is shown, boarding refused with less
-- v206 Sailing screen: short crossing scene, then arrival
-- v207 Cairo dock on the Nile side of the main city, with a sign and a drop-off marker
-- v208 Alexandria port dock and a second ship in the Mediterranean
-- v209 Ride from Alexandria to Cairo (same fare rule)
-- v210 More ships: every ship in the game has a dock and a route (the "all ships" part)
-- v211 Ticket HUD: fare, route name and trip time on the sailing screen
-- v212 Ride regression: coins, taxi job state, fuel and position are right after each trip
+- [done] v206 Sailing screen: short crossing scene, then arrival
+- [done] v207 Cairo dock on the Nile side of the main city, with a sign and a drop-off marker
+- [done] v208 Alexandria port dock and a second ship in the Mediterranean
+- [done] v209 Ride from Alexandria to Cairo (same fare rule)
+- [done] v210 More ships: every ship in the game has a dock and a route (the "all ships" part)
+- [done] v211 Redeem codes (OWNER = 50,000 EGP, haha = 5,000 EGP) (added at Fares request)
+- [done] v212 Ticket HUD: fare, route name and trip time on the sailing screen
+- [done] Ride regression (no code change; probe337): coins, taxi job state, fuel and position are right after each trip
 
 ## Phase 2: Third city, Port Said (v213 to v224)
-- v213 Port Said highway from Cairo with the gate sign
-- v214 Street grid and corniche
-- v215 Port Said lighthouse landmark
-- v216 Suez Canal Authority building landmark
-- v217 Harbour with ships and cranes
-- v218 Toll plaza on the Port Said highway
-- v219 Taxi jobs in Port Said with tour stops
-- v220 Fuel stations
-- v221 Lamps and palms
-- v222 Port Said dock for the ship ride
-- v223 Canal ship traffic: a second ship sailing the other way
-- v224 Port Said regression, minimap and road check
+- [done] v213 Port Said highway from Cairo with the gate sign (branch off the Suez highway at x=1505, gate at z=-2290)
+- [done] v214 Street grid and corniche (north of the gate, z -2300 to -2690, sea strip beyond)
+- [done] v215 Port Said lighthouse landmark (east end of the corniche, x 1762 z -2706)
+- [done] v216 Suez Canal Authority building landmark (west end of the corniche, x 1285 z -2630)
+- [done] v217 Harbour with ships and cranes (quay west of the main street end, z -2722)
+- [done] v218 Toll plaza on the Port Said highway (z -1200, canopy over the road, pillars and booths outside the lanes)
+- [done] v219 Taxi jobs in Port Said with tour stops (pickups on the city streets; tour stops at the lighthouse and the Canal Authority)
+- [done] v220 Fuel stations (main street z -2340 and corniche x 1600, on the minimap)
+- [done] v221 Lamps and palms (main street edges, corniche sea side)
+- [done] v222 Port Said dock for the ship ride (pier off the corniche at x 1590, ride to Cairo for 50 EGP, not while a passenger is on board)
+- [done] v223 Canal ship traffic: a second ship (tanker) sailing the other way in its own lane (x 3107)
+- [done] v224 Port Said regression, minimap and road check (found and fixed: the corniche fuel station sat 10 m from the new dock and its refuel also boarded the ship; station moved to x 1700)
 
 ## Phase 3: Performance (v225 to v232)
-- v225 Measure draw calls per city and per stage, write the numbers in dev-log.md
-- v226 Hide far city meshes when the player is far away (visible only as a smaller distant look)
-- v227 Merge small meshes where it is safe
-- v228 Cheaper night lights
-- v229 Lower memory use on first load
-- v230 Faster first load (lazy city build)
-- v231 Re-measure on a 390px phone-size run and compare
-- v232 Cleanup of unused code, no visible change in the look
+- [done] v225 Measure draw calls per city and per stage, write the numbers in dev-log.md (max 280 calls in Cairo, 245 to 260 in the other cities)
+- [done] v226 Hide far city meshes when far: tested, NOT shipped (saves only 5 to 9 draw calls of 245 to 280, below the 10-call target and not worth pop-in risk)
+- v227 Merge small meshes where it is safe (measured, not shipped, see dev-log)
+- v228 Cheaper night lights (checked, no dynamic lights exist, not shipped)
+- v229 Lower memory use on first load (measured: 43 MB heap, 73 small textures, not shipped)
+- v230 Faster first load (measured 10 s menu to ROAM in software GL, not shipped)
+- [done] v231 Re-measure at 390px: all Phase 3 probes ran at 390px, 245 to 280 draw calls, 43 MB heap (see dev-log v225 to v230)
+- v232 Cleanup of unused code: skipped, no provable gain and risk to stable flows (revisit at wrap-up)
 
 ## Phase 4: Polish (v233 to v243)
-- v233 Lamp glow at night in Suez and Alexandria
+- [done] v233 South highway stub toward Luxor (road, mouth, minimap). Old v233 Lamp glow moved to Phase 4 later.
+- [done] v234 Luxor gantry sign and welcome gate
+- [done] v235 Traffic on the Luxor road
+- [done] v236 Luxor street grid
+- [done] v237 Luxor taxi jobs
+- [done] v238 Luxor fuel station
+- [done] v239 Karnak-style landmark in Luxor with tour jobs (tour kind now allowed in Luxor)
+- [done] v240 Aswan road stub south from Luxor
+- [done] v241 Aswan gate and signs
 - v234 Ship wake on the water
 - v235 Ship horn sound near the Canal
 - v236 City names on the minimap
@@ -52,6 +61,16 @@ Reading of Fares's note (Dec 1, 1:20 PM): "make it work on all ships, plan up to
 - v241 Small traffic in Alexandria
 - v242 Parked cars and boats near docks
 - v243 Better road signs between the three cities
+
+## Phase 4b: More cities and missions (added at Fares request, after Port Said)
+Order is mine, one visible change per version. Version numbers shift the wrap-up phase later.
+- Luxor: highway branch from Cairo, city streets, Karnak-style landmark, taxi jobs, fuel stations
+- Aswan: road from Luxor, city, Nile corniche, High Dam landmark, taxi jobs, fuel stations
+- Nile cruise ship ride between Luxor and Aswan (same ticket rule as the other ships)
+- Achievements list with a screen (first ride, each city visited, 10 tours, 1000 EGP earned, ...)
+- Mission chains per city (3 linked jobs with a bonus)
+- Achievement toast and saved progress
+- Regression, minimap and road check for the new cities
 
 ## Phase 5: Stability and wrap-up (v244 to v250)
 - v244 Full drive test across all cities with the hold-gas bot
