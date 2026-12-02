@@ -690,3 +690,8 @@ When damage reaches 60% a short popup says the car is in bad shape. It shows onc
 
 ## v279 - top speed record popup
 The game now remembers your top speed (saved with the other roam stats). Below 60 km/h it records silently. After that, beating the record by 10 km/h or more shows a popup "أعلى سرعة: N كم/س" and saves the new record. No new objects. Limit: the record is saved at the next normal save (end of a ride), so a record set and then closed mid-drive may be lost. Checked by script and a 390px screenshot at 130 km/h.
+
+## v280 - all daily missions bonus
+- When the last of the day's missions is completed, a one-time bonus of 300 coins is paid and the popup "كل المهام خلصت! +300 ج" appears about 1.8 s after the last mission popup. The flag is stored in the day record (day.all), so it pays once per day.
+- Probe (probe405): 3 missions of the day completed; coins went 60 to 910 (550 mission rewards + 300 bonus); the bonus did not repeat on extra progress. Screenshot at 390px checked.
+- Limit: the day record is created per device date, so a new date gives a new list and a new bonus. Nothing else changed.
