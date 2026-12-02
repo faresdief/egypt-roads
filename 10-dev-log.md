@@ -1,0 +1,555 @@
+# Egypt Roads — dev log
+
+Notes kept so a restart loses nothing. Update this file with every shipped version.
+
+## Build and publish
+
+- `index.html` is generated. `python3 build.py` splices `styles.css` and the 10 module
+  scripts (order is in `build.py`) into it; `python3 build.py --check` verifies it is in
+  sync. Never edit `index.html` by hand.
+- Bump `CACHE` in `sw.js` on every release. Current: `er-v57`.
+- Publish: upload `index.html` + any changed module + `sw.js` through the GitHub web
+  uploader on a new branch, open the PR, merge, wait ~60 s for Pages, then verify the
+  live `sw.js` cache name and that the live `index.html` matches the local build byte
+  for byte.
+- Never touch `.github/workflows`.
+
+## Map constants (`roam.js`)
+
+- `NB=11` street grid, `PITCH=120`, `sc(i)=(i-NB/2)*PITCH`, street half width `HWN=8`,
+  boulevard row `BLV=6` with half width `HWB=15`.
+- City bounds and the perimeter wall are `this.bounds`. Buildings and other solid
+  footprints go into `this.bl[i*100+j]` through `rects(i,j)`; collision walks the 3x3
+  blocks around the player.
+- Desert: sand road west from street `j=1` (`sc(1)`) to the pyramids; Nile water strip
+  just outside the west wall at x -694..-774; pyramids gate on the far bank at x -812.
+- `Geo` is the merged-geometry helper (boxes + quads, vertex colours, one mesh = one
+  draw call). Use it for anything repeated.
+
+## Version log
+
+- v45–v49: street name signs, Pyramids road, Giza pyramids + minimap marker, shop fronts.
+- v50: standalone Giza desert, sand road, pyramids gate.
+- v51: traffic 16 → 20 with a 40% bias to the boulevard row (draw calls 208 → 298).
+- v52: traffic concentrated near the player — 16 cars (10 coarse / 6 low), spawn 80–250 m
+  from the player, recycle past 330 m, sub-mesh detail LOD at 50 m. Draw calls back to
+  ~208.
+- v53: Nile bridge (tied arches over the river on the desert road) and two footbridges
+  over the boulevard, all merged into 2 meshes (+2 draw calls). Pyramids gate moved to
+  the far bank; median trees leave a gap where the footbridges land; footbridge towers
+  and stairs got collision rects.
+- v54: gentle curves. `WR(x,z)` in `roam.js` bends the world by up to ~4 m with two long
+  sine waves (period ~450 m and ~1000 m). Every static mesh is warped once at build time
+  (instanced meshes through their instance position), long planes and boxes are
+  tessellated so they bend smoothly, and the camera, moon light, cars, peds, job markers,
+  incidents and rain are warped in JS. Physics, collision and the minimap stay on the
+  straight grid: the road bends visually, the driving line stays straight. Dynamic cars
+  only warp while roam is running (`S.WRon`), so the garage preview is unaffected.
+  Cost: +11k triangles from tessellation, draw calls unchanged.
+
+## Performance rules
+
+- Draw calls are the metric that gets checked. Measure the delta of a feature by hiding
+  its meshes and re-rendering (`probe.mjs`: reads `renderer.info.render.calls` with the
+  meshes on and off).
+- A traffic car costs ~12 draw calls. Keep the car count and the LOD radius capped.
+- Test at 390x844 (mobile width).
+
+## Next
+
+- v55: minimap roads, cars, lights and markers drawn through `WR` (roads are 40 m polylines), so the minimap curves like the world.
+- v56: lit rails on footbridges and lit end posts on the Nile bridge (merged into the existing LIT mesh, +0 draw calls).
+- v57: outer districts get distinct tints (NE cool blue-grey, SW terracotta, S/SE soft green); core, mid, old and Zamalek tints untouched. Tint only, +0 draw calls.
+- v58: Nile bridge gets lit hanger lamps along both arches and a thin lit strip under each deck edge (merged into the existing LIT mesh, +0 draw calls).
+- v59: nine feluccas (hull, mast, two sails) float on the Nile, merged into one mesh (+1 draw call, static, culled by frustum). Decorative only, no collision.
+- v60: riverside lamps every 40 m along the Nile bank (pole + lit head, merged into the bridge meshes, +0 draw calls). Decorative, no collision.
+- v61: free-look camera. Drag on the 3D view (touch or mouse) orbits the chase camera around the car (yaw, plus a little pitch). It eases back behind the car 1.2 s after release. Only active in chase view and only on the canvas, so the wheel and buttons keep their own pointers. +0 draw calls.
+- v62: double-tap on the 3D view brings the free-look camera back behind the car right away (a short tap that did not drag; a single tap does nothing). +0 draw calls.
+- v63: each felucca gets a small lit lantern on its mast top (merged into the bridge LIT mesh, +0 draw calls).
+- v64: feluccas bob gently on the water (mesh y +-0.1 m, sine on game time). The mast lanterns live in the bridge LIT mesh and stay still, which is under 10 cm of drift. +0 draw calls.
+- v65: mouse wheel over the 3D view zooms the chase camera (0.65x to 2.2x of the normal distance, stays until changed). Chase view only. +0 draw calls.
+- v66: two-finger pinch on the 3D view zooms the chase camera (same 0.65x to 2.2x range as the wheel). A pinch never orbits; orbit resumes after all fingers lift. +0 draw calls.
+- v67: the chase-camera zoom (wheel or pinch) is remembered in localStorage key `er_camz` and restored on the next visit (validated to 0.65-2.2, falls back to 1). +0 draw calls.
+- v68: one-time hint popup ("drag the screen to look around the car") 25 s into the first roam session, then never again (localStorage `er_camhint`). Uses the existing popup. +0 draw calls.
+- v69: desktop key V resets the free-look camera: swings back behind the car fast and sets zoom to 1x (and saves it). KeyV was unused (C view, T unstick, R repair, J skip). +0 draw calls.
+- v70: six more feluccas on the Nile (15 total), same merged mesh and same lantern/bob, so +0 draw calls (a few hundred triangles).
+- v71: README gets a short camera-controls section (docs only, game files unchanged, live stays er-v70).
+- v72: a moon in the night sky (one soft sprite, fixed sky direction, follows the camera, fog off). +1 draw call.
+- v73: 700 faint stars in the night sky (one Points object, fixed seed, follows the camera horizontally, fog off, 2.6 px). +1 draw call.
+- v74: occasional shooting star (one sprite, streaks across the upper sky for ~1 s every 12-28 s). +1 draw call.
+- v75: blinking red aviation beacon on top of the Cairo Tower (one glow sprite, blinks about every 2 s). +1 draw call.
+- v76: soft clouds drifting in the night sky (26 soft puffs in one Points object, follows the camera, spins very slowly). +1 draw call.
+- v77: red blinking roof beacons on the tallest towers (buildings 66 m and up, one Points object, offset blink from the Cairo Tower beacon). +1 draw call.
+- v78: golden light-show beams over the three big Giza pyramids (one additive Points object, gentle pulse). +1 draw call.
+- v79: stars twinkle (the 700 stars are split into two Points objects that fade in opposite phase over about 3.7 s). +1 draw call.
+- v80: moonlit glints on the Nile (900 small points on the water, one additive Points object, gentle pulse). +1 draw call.
+- v81: Egyptian flag on a pole at the top of the Cairo Tower (one plane, waves gently). +1 draw call.
+- v82: small flags on the opera, mosque, taxi hub and airport tower (four quads merged into one mesh, static). +1 draw call.
+- v83: camel caravan of six camels beside the Giza pyramids (boxes merged into one static mesh, one collision rect). +1 draw call.
+- v84: rooftop neon signs (6 on the tallest towers, four words from one canvas atlas) on the tallest towers, one merged emissive mesh. +1 draw call.
+- v85: the camel caravan now walks slowly back and forth (about 0.9 m/s over 12 m, turns around at each end, small bob). +0 draw calls.
+- v86: rooftop neon signs flicker now and then (material opacity only, brief dips about every 9 s, gentle shimmer between). +0 draw calls.
+- v87: strings of warm festival lights hung across 16 streets in the old district (glow points in one Points object, soft shimmer, height 6.6-8.2 m so cars pass under). +1 draw call.
+- v88: drifting sand dust over the Giza plateau (140 soft tan points in one Points object, slow wind drift with a gentle rise and fall, wraps inside a 200x120 m box). +1 draw call.
+- v89: a flock of 36 pigeons circling over the old district (one Points object, slow orbits at 15-24 m with a wing-beat bob). +1 draw call.
+- v90: steam rising from street vents at about 30 intersections (4 soft puffs each in one Points object, rise 5.5 m and fade, CPU-updated). +1 draw call.
+- v91: pedestrians strolling along the sidewalks (about 90 simple figures in one InstancedMesh, each walks back and forth along one block side at 0.7-1.4 m/s, small bob). +1 draw call.
+- v92: fireflies along the Giza sand road (160 yellow-green points near the ground in one Points object, each wanders and twinkles on its own beat). +1 draw call.
+- v93: lit Ferris wheel on the west bank of the Nile (96 rim lights, 12 spokes and 12 coloured gondolas as glow points in one Points object, radius 34 m, turns once in about 52 s). +1 draw call.
+- v94: lit cruise boat sailing along the Nile (deck windows, hull lamps, mast and red stern light, about 60 glow points in one Points object, 5 m/s, wraps far away at the ends). +1 draw call.
+- v95: paper scraps tumbling along the streets (450 small flat quads in one InstancedMesh, each drifts 1.2-3 m/s along a street edge, hops and tumbles, scales in and out so it never pops). +1 draw call.
+- v96: moths fluttering around the street lamps (about 1500 small bright points in one Points object, three per lamp on every third lamp, only lamps within 150 m of the camera are updated). +1 draw call.
+- v97: stray cats trotting along the curbs (about 70 small orange boxes in one InstancedMesh, each walks a block side back and forth with eased pauses at the ends and a tiny bob). +1 draw call.
+- v98: occasional light rain shower around the car (280 thin streaks in one LineSegments object that follows the camera, a shower of about 45 s every 5 min that fades in and out, otherwise hidden). +1 draw call only while it rains.
+- v99: bouncing orange balls near the street edges (one InstancedMesh, 90 balls, sphere 10x8, bounce along z). +1 draw call.
+- v100: drifting colored balloons above the street edges (one InstancedMesh, 72 balloons, per-instance colour, unlit). +1 draw call.
+- v101: cyclists riding along the sidewalks (one InstancedMesh, 54 boxy riders, per-instance colour, back and forth). +1 draw call.
+- v102: puddles on the road surface (one InstancedMesh, 240 flat blue-grey discs, static). +1 draw call.
+- v103: amber road studs (cat's eyes) every 12 m beside each street's centre line (one InstancedMesh, 828 studs). +1 draw call.
+- v104: wind-blown sand specks drifting across the road near the camera (one Points object, 140 specks). +1 draw call.
+- v105: painted lane arrows before each junction (one InstancedMesh of flat arrow shapes). +1 draw call.
+- v106: warm light pools on the road under every street lamp (one additive InstancedMesh). +1 draw call.
+- v107: pedestrians walking across the zebra crossings (one InstancedMesh, ~430 walkers, per-instance colour). +1 draw call.
+- v108: colored confetti drifting down around the street near the camera (one Points object, 160 pieces). +1 draw call.
+- v109: delivery scooters riding along the road shoulders (one InstancedMesh, 90 boxy scooters, bright per-instance colours). +1 draw call.
+- v110: vendor carts rolling slowly along the curbs (one InstancedMesh, 54 boxy carts, bright per-instance colours). +1 draw call.
+- v111: passengers hopping at the curb to hail the taxi (one InstancedMesh, 108 tall bright figures, bobbing). +1 draw call.
+- v112: orange pulsing traffic cones at junction corners (one InstancedMesh, 4 per junction). +1 draw call.
+- v113: coloured barrels rolling along the road shoulders (one InstancedMesh, 63 barrels). +1 draw call.
+- v114: wobbling inflatable tube dancers near junction corners (one InstancedMesh, per-instance colour). +1 draw call.
+- v115: street-corner market umbrellas (pole + canopy, one InstancedMesh, per-instance colour, static). +1 draw call.
+- v116: colourful street kiosks at junction corners (one static InstancedMesh, per-instance colour/height). +1 draw call.
+- v117: kerbside market stalls along block sides (one static InstancedMesh, per-instance colour/height). +1 draw call.
+- v118: street-corner sign boards on poles (one static InstancedMesh, per-instance colour). +1 draw call.
+- v119: spinning cross-arm pinwheel poles at street corners (one InstancedMesh, per-instance colour, CPU spin). +1 draw call.
+- v120: gameplay: collectible gold coins along the avenues (+5 each, respawn after 30 s, one InstancedMesh, only coins within 150 m shown). +1 draw call.
+- v121: coin combo: collecting coins within 4 s of each other builds a streak, x2 from 5 coins, x3 from 9 coins. No new draw calls.
+- v122: daily mission "collect N gold coins" (N=20/30/40, reward 140) added to the daily mission pool; coin pickups count toward it. No new draw calls.
+- v123: gold coins shown as small yellow dots on the minimap (only uncollected, within 240 m). No new draw calls.
+- v124: blue coin-magnet orbs (every 13th coin spot, bigger, respawn 60 s): pick one up and coins within 45 m are collected automatically for 15 s. No new draw calls.
+- v125: lifetime coin counter (d.coinsN) with two new achievements: 100 coins (+150) and 500 coins (+400). No new draw calls.
+- v126: near-miss bonus: passing within ~2-3.5 m of traffic at speed (>7) pays +4 جنيه (3 s cooldown). No new draw calls.
+- v127: daily login gift: first session each day pays 20 جنيه x streak day (max 7 days = 140), popup after 5 s. No draw calls.
+- v128: drift bonus: a sustained slide (side speed >2.5 at speed >8) of 1.2 s or more pays about 8 جنيه per second, max 60, popup when the slide ends. No draw calls.
+- v129: checkpoint rings: a glowing pink ring (one Mesh) appears ~190 m ahead on the nearest avenue; drive through for +30 جنيه and the next one spawns. +1 draw call.
+- v130: ring streak (rings within 40 s of each other add +10 each, max +50) and a pink ring marker on the minimap. No new draw calls.
+- v100 candidates: more distinct districts, or a second Nile crossing (needs a road to it).
+- v131: achievements for rings (20/100) and 130 km/h top speed.
+- v132: daily mission 'pass N rings' added to the mission pool.
+- v133: near-miss achievements (25 / 100 near passes).
+- v134: daily missions 'N near passes' and 'N drifts' in the mission pool.
+- v135: drift achievements (20 drifts, one 5 s drift).
+- v136: clean-driving streak bonus: every 45 s of driving without a collision pays +25, rising to +75.
+- v137: achievement for 3 minutes of clean driving (4 streak steps).
+- v138: magnet 5 s warning popup and a 10-magnets achievement.
+- v139: login streak achievements (3 days, 7 days).
+- v140: coin chain achievements (12 and 25 coins within 4 s gaps).
+- v141: rain bonus: coins pay double while it rains.
+- v142: fix: hailers and dancers are now small person figures (legs, torso, arms, head, one merged geometry); removed rolling barrels, drifting litter squares and flat spinners that looked like stray boxes and cylinders.
+
+## Ring Road / highways plan (v143+)
+Findings: grid is 11 blocks, pitch 120, half-size 660; streets 16 wide, boulevard (z=sc(6)=60) 30 wide. Player is boxed by this.bounds (x0 about -682, x1 about 667, z about +-682). West of x0 is the Nile and a desert road (this.desR, collide() clamps the player to the rect list D). Traffic agents (this.ag) are full car meshes on grid lines, 16 at most, so dense traffic needs instanced cars, not agents.
+Plan: build the Ring Road outside the east edge as a straight N-S carriageway at x=780 (z from -700 to 700), 3 lanes each way (3.7 m lanes, 4 m median, shoulders, guard rails, gantry signs 'الدائري'), joined to the city by 3 connector roads on the east ends of avenues. Extend bounds with a D-rect list like the west desert road. North and south arms follow as later steps. Traffic: instanced cars (about 60), one InstancedMesh per body type, moving at 20-28 m/s, lane keeping, no stops.
+v143 road + signs + connectors + minimap; v144 dense flowing instanced traffic; v145 north/south arms and ramps; v146 highways to other cities.
+
+## v143 Ring Road step 1
+East Ring Road at x=780 (z -700..700): 3 lanes each way, yellow-lined median with rails, edge rails, 24 median light poles, 3 gantries with 'الدائري' signs, 3 connectors (avenues j=2, boulevard 6, 9). Player clamped to ring+connectors (collide), median rail collision, walls with gaps, minimap lines. +8 draw calls. No traffic yet (v144).
+
+## v144 Ring Road traffic
+156 instanced cars (one draw call, 26 per lane, 6 lanes, 20-27 m/s, right-hand traffic, positions are a pure function of time so they never stop), only updated when the player is within 480 m of the ring; player collision; minimap dots. Cars fade out (scale 0) at the ends of the strip and reappear at the other end.
+
+## v145 Ring Road north/south arms
+North (z=-780) and south (z=+780) arms 30 m wide (3 lanes each way, median, rails) joined to the east strip (extended to z +-795); 3 N/S connectors each (avenues 2, 5, 8); 'مخرج نزلة' exit signs on posts before each connector (east, north, south); arm traffic 264 cars (one instanced mesh, time-function positions); collision, minimap lines and dots. West end stops at x=-675 (v146: elevated viaduct over the Nile to close the loop). ~+4 draw calls.
+
+## v146 Ring Road closed (west bridge strip)
+West strip at x=-735 over the Nile: same 3+3 lanes, median, rails, poles, bridge slab and 72 piers in the water, traffic (156 cars, instanced). Arms now run x -720..765 and open into it, so the loop is closed (O). Deck is level with the road (flat physics). No exits on the west. collide(): ring clamp also covers x<B.x0 near the strip, desert-road crossing at z=-540 kept. About +8 draw calls.
+
+## v147 Highways
+Two 2.2 km highways: Alexandria desert road north from the north arm at x=-60 (z -795..-3000) and Suez road east from the east strip at z=60 (x 795..3000). 3+3 lanes, median, rails, poles; gantry signs (Alexandria 220 km / Suez 134 km / Cairo return), speed-limit signs every 500 m (decor), welcome gates with end walls, 288 instanced cars (one mesh, time-function positions, 25-31 m/s), collisions, minimap. Four draw calls (road, furniture, signs, cars). Distances on signs are the real-world ones; the roads are short.
+
+## v148 Laps + entrance fix
+Ring lap counter (sector tracking E,N,W,S,E), achievements lap1/lap5/lap20, daily mission 'lap', rewards +150 first lap then +60. Fix: ring medians were collision walls blocking the Pyramids desert road (west strip, z=-540) and the Alexandria/Suez highway mouths; medians now have gaps (visual and collision). Measured ring surface y=0.3 vs ground -0.03 (ground level). No draw-call change.
+
+## v149 Highway speed-run
+Time trial on the Suez (east) and Alexandria (north) highways: enter the highway mouth at speed to start, reach the far end (2.1 km) within 75 s. Reward 150 + 4 per spare second; progress popups every 20 s; cancels if you leave the road or turn back. Achievements hw1 (finish) and hw60 (under 60 s), daily mission 'hw', best time saved. Logic only, no new geometry, draw calls unchanged.
+
+## v150 Ring Road crossings
+The medians were continuous collision walls on all four sides, so you could not reach the opposite carriageway. Added 20 m U-turn/crossing gaps every ~200 m (east 7+Suez, north/south arms 6 each, west strip 6+Pyramids), in the visual median, median rails and collision. Probe: crossing the median at each gap is clear (only edge nudges), non-gap controls are blocked. Draw calls unchanged.
+
+## v151 Wide highways
+Alexandria and Suez highways widened from 3+3 to 6+6 lanes (50 m, was 30 m): new lane texture, rails, gantries, signs (18 m wide), end gates, minimap width, ring outer walls/median gaps opened to the new mouth (86 m wide), collision clamp. Traffic doubled to 576 cars (still one instanced mesh, 24 per lane, speeds 24 to 32 m/s). Probe: lateral scans at 3 distances open exactly across the 51 m road, long drives down the centre and both mouths are clear, draw calls unchanged.
+
+## v152 Rounded corners (real O)
+The ring corners are now quarter circles (R 150 m centre line, 30 m road) instead of 90 degree squares. Straights trimmed to z +-630 (east, west) and x -585..630 (north, south arms); four arcs join them. Arc road, median, rails, poles/lamps, 120 instanced cars (own mesh), minimap strokes, radial collision (inner/outer edge, median), car collision, lap sectors by angle. Probe: every lane on every arc clear, median/edges blocked, crossing gaps/highways unchanged, lap counter still counts a full loop. About +5 draw calls near corners only (road, median, rails, poles, lamps, cars). Next: raise the loop on the city edge with ramps, angled on-ramps, highway slip road.
+
+## v153 - Raised Ring Road
+- Ring loop lifted 6 m on piers/pillars; climbing ramps on connectors and on the Alexandria/Suez highway starts (skirt walls on ramps).
+- New height support: roam.hY(x,z) drives player/agent car y and camera. Car does not pitch on ramps; skid fx stay at ground level.
+- +2 draw calls. Next: angled merge ramps + small right-turn slip onto highways.
+
+## v154 - Angled merge on-ramps (east side)
+- The three east connectors (z -420, 60, 420) now bend about 33 degrees over the last ~72 m and meet the raised ring at an angle instead of 90 degrees (roam.conZ). Road mesh, collision (stepped 4 m rects), height (hY) and ramp skirts all follow the bend.
+- Probe160: every sample inside the bent road is clear, every sample outside is blocked. Draw calls unchanged.
+- Remaining: north/south connectors still meet the ring at 90 degrees; small right-turn slip onto Alexandria/Suez highways.
+
+## v155 - Angled merge on-ramps (north/south)
+- The N/S connectors (x -420, -60, 300, both arms) now bend about 33 degrees over their last ~73 m (roam.conN) and meet the raised ring arms at an angle. Mesh, stepped collision rects, hY and skirts follow the bend.
+- Probe161: inside the bent road 0 blocked, outside blocked. Draw calls unchanged.
+- Remaining: small right-turn slip onto Alexandria/Suez highways.
+
+## v156 - Parallel slip lanes (east ring connectors)
+- East connectors (z -420, 60, 420) now fork at x=700 into two 10 m lanes (one each way, so both entrance and exit exist) that curve (R=60) and run alongside the raised ring on its inner side for ~80 m, then taper into the ring edge. Climb is spread over the trunk and the curve (about 5.5 percent). Built from sample points: this.rampS (height), this.rampD (collision rects), this.rampSK (skirt walls, skipped on the ring-facing edge).
+- Probe162: all 354 lane samples clear, trunk clear, outside blocked. +1 draw call.
+- Remaining: same treatment for N/S connectors and the Alexandria/Suez entries; traffic braking.
+
+## v157 - Parallel slip lanes (north/south ring connectors)
+- The six N/S connectors (x -420, -60, 300 on both arms) use the same fork-and-curve parallel slip lane layout as v156 (replaced the v155 bend). Shared lists rampS/rampD/rampSK. Probe163: 1062 lane samples all clear, trunks clear, outside blocked. Laps probe still counts a lap.
+- Remaining: Alexandria/Suez highway entries; traffic braking.
+
+## v158 - Parallel slip lanes onto Alexandria and Suez highways
+- Each highway now has two slip lanes (one each side of its mouth, so entrance and exit): they start beside the ring's outer edge (deck height), run ~70 m parallel to the ring, then curve (R=80) outward and merge into the 6+6 highway at a shallow angle, tapering to nothing inside the highway. Their height follows the highway start ramp so they meet it. The ring's outer wall was opened along the lane section (z -115..235 on the east, x -235..115 on the north).
+- Probe163: 1290 lane samples clear. Laps probe still counts a lap. Note: straight through-travel from a city connector into the ring is blocked at the fork (x=700 / |z|=700) by design since v156; use the lanes.
+- Remaining: traffic braking.
+
+## v159 - Traffic braking on ring, arms, highways
+- Ring (east, west, N/S arms), highway and corner-arc cars were pure functions of time. Added roam.brk(): each lane car has a static leader (same-speed lanes keep order); a car slows smoothly (starts at 16 m, stops at ~3 m gap) for the car ahead or, on ring/arm/highway lanes, for the player standing within 2.4 m of its lane. Implemented by shifting the car's phase, so no new objects, no draw calls.
+- Probe164: player parked in a ring lane: the cars stop about 7 m (centre to centre) in front, followers queue at >=7.6 m, they resume when the player leaves. Laps probe still counts a lap.
+- Not changed: city agent cars already brake for the player and cars ahead (agStep); they still enter 'ghost' mode after a 3.5 s stall. Corner arcs brake car-to-car only. Queues stay bunched after releasing (no relaxation yet).
+
+## v160 - Minimap shows the slip lanes
+- Minimap (east ring area): connectors are drawn up to the fork (x=700) and the parallel slip lanes are drawn from the rampS samples within view. No extra draw calls (canvas only).
+- Remaining ideas: N/S arm minimap lanes, ghost-mode back-off for city cars, queue spacing recovery, Suez gantry pillar.
+
+## v161 - Traffic spacing recovery
+- roam.brk: after a queue releases, cars whose gap to the car ahead is under 80 percent of the lane's even spacing drift 10 percent slower until it recovers, so platoons spread out again (probe164: min gap 7.6 m back to 17.6 m in 60 s). Laps probe still counts a lap.
+
+## v162 - Arm minimap shows slip lanes
+- North/south arm minimap draws connectors up to the fork and the parallel slip lanes (and the Alexandria entry lanes) from rampS. Canvas only.
+- Left as is on purpose: city-car ghost mode (it resolves intersection deadlocks; changing it risks gridlock).
+
+## v163
+- Cars now pitch to follow ring ramps and the raised ring (world.js updCar, slope sampled 3 m ahead/behind, smoothed). City cars unaffected (no extra work off the ring).
+
+## v164 - Fork assist and road-end barriers
+- Fares could not get past barriers. Driving straight into any ring fork (3 east, 3 north, 3 south, including the boulevard) stopped dead at the gore tip. New roam.forkAssist(): the car is guided along the slip lane onto the ring, on the side it already leans to, else the steered side. Straight drives from all 10 test starts now end on the ring at speed.
+- City avenues with no ring connector ran into the ring wall; now a road-end barrier (1 instanced mesh, solid) stops the car at the city edge (x or z = +-663).
+- Test: /downloads/t/suite.mjs 34 checks, probe176 straight-drive from every connector.
+
+## v165
+- Boulevard median (z=60) is now drawn in separate pieces with open gaps at every cross street. Before, one long slab was drawn across the gaps, so it looked like a barrier across the road even though physics was open (66 of 66 crossing drives pass).
+- Fork assist only runs when the player is not steering (steer < 0.3), so it never fights the wheel.
+- Suite 34/34, draw calls 244-264.
+
+## v166
+- Removed the fork assist completely: the road never steers the car. The player steers.
+- Wall and zone-edge contact now rotates the car along the wall a little (wallAlign), so a car scraping a wall slides on instead of wedging at an angle.
+- Test: a bot that only steers (pure pursuit, angled and offset starts, both slip lanes, 3 east connectors) reaches the ring 180/180. Suite rerun for draw calls.
+- Known: driving straight into the divider tip of a fork still stops the car there (needs a steer to one lane).
+
+## v167
+- Fork lips fixed: where each connector trunk meets its first slip-lane rect, the lane edge was 0.6 m inside the trunk wall, so a car scraping the wall caught on a step. Filled for the 3 east and 6 N/S connectors.
+- Wall slide: wallAlign keeps one tangent side while in contact (no flip-flop), rotation allowed up to speed 25.
+- Tests: angled wall scrapes (hold gas, no steer) N/S 0 of 96 stuck, east 2 of 48 stuck (was 33 of 48). Steering-only bot reaches the ring 180/180. Suite 34/34, draw calls 244-312.
+- Known: driving dead straight into the divider tip still bumps and crawls past (about 5 s), with no steering help.
+
+## v168
+- Safety net (stuckNet): if the gas is held and the car moves less than 3.5 m in 1.6 s inside a ring fork zone, it hops 9 m along the nearer slip lane at speed 8 and shows a short popup. Outside forks it only helps when the car has not moved 1.2 m, is almost stopped and just touched a wall: it pushes it 3 m off the wall and along it.
+- Touch-like test: gas held, taps of 0.1-0.35 s at random plus pursuit steering, 180 starts (3 east connectors, offsets -6..6, angles -0.3..0.3, both lanes): 0 stay stuck (8 before the net). Angled scrapes: east 0/48, N/S 1/96 (a building).
+- Tried an open gore ramp between the lanes (hY + mesh + collision). The ring embankment visuals did not match, so I removed it. Divider tip is unchanged.
+
+## v169 (fork junction rebuilt without divider)
+- Fares: the white divider/gore at the ring fork still blocked him. The gore between the two slip lanes is now a real road surface (one mesh, same height as the lanes), with matching ground height and collision. No divider, no tip, no step: the connector opens into one wide road that splits into the two slip lanes.
+- Fork-zone teleport hop in stuckNet removed (the road never moves the car). Only the generic wall-push remains.
+- Touch-like bot 0/180 stuck. Angled scrapes: N/S 1/96 (a building), east 1/48 (traffic on ring).
+
+## v170 (open ring median at the ramps, smooth fork walls)
+- Fares: the ring median still closed the ramp entrances/exits. The median is now cut open across the full width of every connector (east z=-420, 60, 420; N/S x=-420, -60, 300) and the Alexandria/Suez highway junctions, visual and collision.
+- The slip-lane outer edge was a staircase of squares that caught the car at shallow angles. It is now a smooth circular wall (R 55 around the lane centre), so the car slides along it. Ring-to-city stuck cases in a straight-gas probe dropped 102/162 to 48/162, and nearly all of the rest end outside the fork.
+- Touch-like bot 0/180, angled scrapes N/S 1/96 (building), east 0/48.
+
+## v171 (Pyramids road under the west ring)
+- Fares: the road toward the Pyramids rises into the Ring Road and he crashes into it.
+- Cause 1: the ring's west deck height (6 m) applied to the whole deck footprint, including the Pyramids road that passes underneath at z=-540. The car was lifted to deck height under the ring. The road corridor (+-9.6 m) now stays at ground level.
+- Cause 2: the west median gap was only 20 m wide, and its ends caught a car that drifted to the road edge. The gap is now 80 m wide (z -580..-500), visual and collision.
+- Drive test with a touch-like bot along the road: median contacts 139 to 0. Remaining contacts are the normal road-edge walls of the 16 m corridor.
+
+## v172 (west ring passable at the Pyramids road crossing)
+- Fares: on the ring itself near the Pyramids road he could not pass and crashed.
+- Cause: the Pyramids road corridor (z -549..-531) is clamped to +-8 m of the road for any car at the west ring's x range, and v171 dropped the ring's height to 0 inside the corridor. A car ON the ring deck therefore hit an invisible wall across the ring at z=-548/-532 and was dropped to ground height.
+- Fix: the game now tracks whether the car is on the ring deck (entered the deck footprint outside the road corridor). A car on the deck keeps deck height (6 m) across the crossing and skips the road-corridor clamp and the bridge wall rects. A car coming along the road stays on the ground and under the ring.
+- Touch-like bot driving the ring through z=-540, both directions, 30 runs: before 30/30 stopped near z=-533; after 26/30 pass, the others are random-jerk runs. Traces show hY 6 across the crossing.
+
+## v173 (roadmap item 179) - road names in Real Cairo mode
+- Real Cairo mode now shows the name of the road you are on (from the OpenStreetMap data already in realmap-data.json, 217 named roads) in a small pill above the speed box. DOM only, no new draw calls. Shows nothing when off road or the road has no name.
+- Roam (the city) already had green street-name boards, Pyramids road board and Ring gantry signs, so nothing was added there.
+- Roadmap items 173 to 178 (driving checks) found no hard wedges and shipped no code. See ROADMAP.md.
+
+## v174 (roadmap item 180) - minimap position marker
+- The orange position triangle on the minimap now has a thin white outline so it stands out from the white traffic dots on the Ring Road. Canvas only, nothing else on the minimap changed (ring, ramps and streets were already clear in a 390px check).
+
+## v175 (roadmap item 181) - Pyramids car park bays
+- The Pyramids car park (circle at x -1345 beside the Pyramids road) now has painted parking bay lines on both sides of the road: one flat transparent plane (canvas texture), no collision, road corridor left clear. Gate with the "الأهرامات" board, palms, lamps, Sphinx and pyramids were already there and are unchanged. Real site layout was not traced from a map, this is a small visual touch only.
+
+## v176 (roadmap item 183) - real-map edge lines
+- Real-map mode: wide roads now have thin white edge lines next to the existing centre line. Same merged mesh, no extra draw calls, no collision change. Kerbs were skipped (bridges already have parapets; plain kerbs would change the look).
+
+## v177 (roadmap items 194 and 195) - lighter first install
+- Item 194: scene audit at the free-roam spawn (795 meshes, about 400k triangles before culling, 333 draw calls). Triangles are spread over many small instanced props with no single large contributor, so any cut would change the look. No change.
+- Item 195: the service worker no longer precaches og-image.jpg (social preview only) and realmap-data.json (228 KB, only used by the cancelled real-map mode). First install downloads about 340 KB less. Both are still cached on first use if ever requested, and the game shell, three.js and index.html are cached as before.
+- ROADMAP.md updated: real-map mode cancelled, remaining items are main game only.
+
+## v178 (roadmap items 197 and 198)
+- Item 197: car colours already exist (paint swatches in the workshop, saved per car), so no change.
+- Item 198: free-roam has a new "صورة" button in the right-hand tools column. It captures the current game frame (no HUD) as a PNG: the phone share sheet when available, otherwise a file download. Capture happens right after the frame is rendered, so there is no extra render and no draw-call change.
+
+## v179 (roadmap items 199 and 200) - ramp tip pocket fix and regression
+- Found by the city bot (hold gas, then reverse and steer like a player): the tapered end of the slip lanes made a row of small 6 m high height blocks about 3 m apart with gaps under 1 m, a pocket where a car at street level (e.g. around x 429, z -759) got jammed and could not reverse out. The tiny tip blocks (lane half width under 1.9 m) are no longer added to the deck height list, so there is no pocket. The visible ramp mesh is unchanged.
+- Before and after, same seeds 5 to 10 (420 drives): 4 real wedges (car moved under 3 m after 3 reverse and steer tries) before, 1 after (near x 360, z 599, not yet investigated, probably another spot).
+- Item 199: the main menu already has the options (manual gearbox, ABS, TCS, steering assist, low quality, tilt steering, invert tilt), mute works in game, and quality.js auto-scales render quality. Steering sensitivity was not added because it would change the driving feel. No code change for that item.
+- Item 200 regression on this build (390px, touch-style bots): suite 34/34, draw calls 245 to 265; fork bot 0 stuck of 180; ring laps 8 of 8 (both directions, 4 start points); taxi jobs 12 of 12.
+- Roadmap v173 to v200 summary: v173 road name pill (real-map, cancelled), v174 minimap marker outline, v175 Pyramids car park bays, v176 real-map edge lines (cancelled mode), v177 lighter first install, v178 screenshot button, v179 ramp tip pocket fix. The other items were checked and were already fine or already built.
+
+## v180 - building alley wedge fix
+- The city bot (hold gas, reverse and steer) found cars jammed across 4 m wide gaps between two neighbouring buildings (e.g. around x 360, z 599 and x -96, z 137): a car is 4.3 m long, so across a 4 m alley it cannot turn or reverse out.
+- Lots in each city block now keep at least 3.2 m from the lot edge (was 1.5 to 3.5 m, random), so gaps between neighbouring buildings are at least 6.4 m. Same random sequence, same building heights and colours, only slightly narrower footprints on some lots.
+- Measured on the building rectangles: gaps under 6 m between neighbouring lots 391 before, 4 after (smallest 4.25 m, not yet traced). Suite 34/34, draw calls 245 to 313 (first-stage spike counted as noise as before). Bot seeds diverge after any change, so the 420-drive wedge count is a signal only: before the change seeds 9 and 11 each had an alley wedge, after it those two are gone, but seed 7 showed two other spots (one at the side of a ramp tip near x -319, z -758, one beside a block corner near x -502, z 138) that are still open.
+
+## v181 (roadmap v201) - YouTube radio
+- New "يوتيوب" button under the radio button in free-roam. It opens a small panel (top left under the minimap): paste a YouTube video link or a public playlist link, then play, next (playlists) or close. Closing stops playback. The last link is remembered on the device.
+- Uses only the official YouTube IFrame Player API. The API script is loaded the first time the panel is used, never at startup, so load time is unchanged. The service worker still only caches this site and cdnjs, never YouTube.
+- Accepted links: watch?v=, youtu.be/, shorts/embed/live, playlist?list=, watch?v=...&list=..., on youtube.com, m.youtube.com, music.youtube.com and youtu.be. Anything else is refused with a message. The built-in radio is turned off while YouTube plays.
+- Limits (YouTube rules and browsers): the player stays visible at 216x216 with nothing drawn over it while playing; phones usually need a tap on the player to start; playback normally stops when the screen locks or the app is in the background; videos that block embedding are skipped in a playlist (up to 5 in a row) or reported; private playlists do not load; needs internet.
+- Tested here: link parsing (10 cases), panel layout at 390px, the "can't load YouTube" path (network blocked in the test browser), close. Real playback was NOT tested: the test browser cannot reach YouTube. Untested on a real phone.
+
+## v182 (roadmap v202): Suez city
+- New merged mesh `suezcity182` at the east end of the Suez highway (x 2620..2975): two rows of mid-rise buildings each side, set back 66 m or more from the road centre, a Suez Canal strip and two port cranes behind the end gate (x 3030..3140). One draw call, about 2k triangles.
+- Honest limits: buildings and cranes have no collision (they sit off the road, but a car driven off the highway can pass through them). The highway end gate still blocks the road. Only visible at the far end of the highway, so spawn view is unchanged.
+
+## v183 (roadmap v203): Alexandria city
+- New merged mesh `alexcity183` at the north end of the Alexandria highway (z -2620..-2975): two rows of lighter mid-rise buildings each side, a sea strip and corniche wall behind the end gate, and a small fort with a lighthouse tower in the middle of it (a simple stand-in for Qaitbay, not a model of it). One draw call.
+- Honest limits: no collision on buildings or fort; the end gate still blocks the road; night lighting is dim.
+
+## v184 check (no change shipped): city collision
+- Tried adding collision for the Suez and Alexandria buildings. A teleport test showed the car is held on the highway (z about 34 for the Suez side, 25 m from the centre line) even inside a building footprint, so the buildings and the fort cannot be reached by driving. Collision would add nothing, so it was reverted. Live build stays v183. Limit corrected: the "no collision" note in v182/v183 is harmless, the buildings are unreachable.
+
+## v184 (Fares): gas stations
+- Existing stations (3, at city intersections): (-420,300), (300,-420), (-60,-540). Orange light beam plus an orange sign. Stop within 10 m at under 5 km/h and the tank fills (0.6 EGP per percent, needs 8% or more missing). They had no minimap marker.
+- New: two Ring Road stations, east ring outer lanes at (788,-170) and west ring outer lanes at (-743,200), same beam and sign (post at the deck edge, sign above the road). No walls: the car just stops in its lane. Refuel logic shared with the old stations.
+- New: minimap shows an orange square with a white dot for all 5 stations (clamped to the edge of the minimap when far, like the Pyramids marker).
+- Tested: teleport + fuelStep at all 5 stations fills the tank (30% to 100%, coins 200 to 158) and the car is not moved. Limit: driving-in by hand on the ring not bot-tested; no collision objects were added.
+
+## v185: fuel burn halved
+- fuelStep divisor 5500 to 11000. One full tank was about 5.5 km of driving (18.2% per km), now about 11 km (9.1% per km, measured 9.09%/km holding gas). At about 210 km/h flat out that is roughly 95 s before and 190 s after. Upgrades still scale it (fcap). Refuel price unchanged (0.6 EGP per percent).
+
+## v186: Alexandria toll plaza (كارتة)
+- Toll plaza on the Alexandria highway at z -2450 (just before the Alexandria city block): canopy over the road, 10 booth islands between the lanes (low curbs plus small booths and posts), white stripes before and after, "كارتة / Toll Gate 5 EGP" sign facing both directions. Two draw calls (mesh `tollplaza186` and the signs).
+- Fee: crossing the plaza line in any lane takes 5 EGP, once per crossing. With under 5 coins you pass free ("عدّيت ببلاش"). No speed forcing, no steering help, no collision objects.
+- Test (traffic removed so the bot is not blocked by cars): hold-gas bot in all 12 lanes, both directions, coins 100 and 0: 48 of 48 passed, 0 damage, no stall; fee 5 exactly once with 100 coins, 0 with 0 coins. With normal traffic the bot starting from rest can rear-end slower cars, which is the existing highway behaviour.
+- Limit: booths are visual only (a car can clip through a booth); the toll also triggers if you cross the line in reverse.
+
+## v187: fix floating cities and toll plaza
+- Bug found while preparing the drivable Alexandria: the ring block lifts every scene object created after it by 6 m (the raised ring) unless its name starts with "hwy". My v182 Suez city, v183 Alexandria city and v186 toll plaza meshes were not named that way, so they floated 6 m above the ground (plaza booths and canopy 6 m above the road). Renamed to hwy* (hwysuezcity182, hwyalexcity183, hwytollplaza186, hwytollsign186). Checked y offsets now 0 (sign 8.2 = its own height).
+- Lesson: any new object near the highways must have a name starting with "hwy".
+
+## v188: drivable Alexandria
+- The highway now leads into a city. The highway continues past z -3000 (the low gate bar across the road is removed for the Alexandria highway only; the "Welcome to Alexandria" gantry stays above the road). Streets: an east-west street at z -2800 (T-junctions on both sides of the highway, outer rails removed there), two north-south streets at x -250 and x 130, and a corniche along the sea at z -3028. Roads are added to the drivable rect list (ringD2) with asphalt, white edge lines (cut at junctions) and yellow centre dashes. Six blocks of mid-rise buildings fill the blocks between the streets (the v183 rows are replaced). Sea strip, quay wall and the small fort stay at the end. The streets show on the minimap.
+- Tests (highway traffic removed): touch-style waypoint bot (steering by heading error, speed capped 9 to 16 m/s) drove toll plaza, corniche east and west, up x -250, along the z -2800 street through the highway, down x 130: 12 of 12 waypoints, 0 recoveries, 0 wedges. Hold-gas-only runs from 8 starts (highway, corniche, each street, junction): all end against an edge without stalling more than 0.7 s and all recover with reverse and steer.
+- Limits: building footprints have no collision and cars cannot leave the roads anyway; there is no traffic or pedestrians on the city streets yet; triangles went up by about 27k (to roughly 485k at the test spots), draw calls up by 0 to 1.
+
+## v189 Qaitbay Citadel
+- Stylised fort at (200,-3150) on the Alexandria sea: walls with merlons, 4 corner towers, keep, lighthouse. Stone pier, causeway and apron (drivable) reach it from the corniche. Sign on the corniche.
+- Wedge-free waypoint bot 6/6 (corniche, causeway, apron, back). Fort walls have no collision; cars stop at the apron edge.
+
+## v190 Bibliotheca Alexandrina
+- West block of Alexandria (x -330, z -2915): granite drum, tilted disc roof with glass, front glass panel, plaza. Replaces one generic building block. Sign on the corniche.
+- Streets untouched. The building has no collision (cars stay on streets via the road union).
+
+## v191 Alexandria taxi jobs
+- When the taxi is in Alexandria, fare/rush/gentle/tour jobs use 8 fixed street points (corniche, N-S streets, ES street, Qaitbay apron), all on the drivable rects (40 random jobs checked: pickup and drop-off always on the road union). Tour stops are Qaitbay and the Bibliotheca. Outside Alexandria nothing changed.
+- Teleport sim: a tour ran pickup, ride, both stops and finish. A plain fare teleport test did not board within 9 s in headless (slow frames), not re-verified with a real drive.
+
+## v192 Alexandria fuel stations
+- Two stations in Alexandria: ES street (-170,-2800) and corniche (60,-3028), same orange marker, sign and refuel as the others, and shown on the minimap. Fare flow in Alexandria re-checked (a headless run boarded after about 14 s, the game just runs slow there).
+
+## v193 Corniche street lamps
+- Traffic in Alexandria was skipped: city and highway traffic are tied to the grid and highway descriptors, a new system would add draw calls and collision risk. Instead: 21 street lamps along the sea-side kerb of the corniche, merged into the city mesh (no extra draw calls). Not drivable area, no collision.
+
+## v194 Fishing boats
+- 8 static fishing boats (hull, cabin, mast) on the Alexandria sea, merged into the city mesh (no extra draw calls). They are off the road area, no collision, not animated.
+
+## v195 Corniche palms
+- 22 stylised palm trees (trunk, crossed fronds, crown) on the sea-side kerb between the lamps, merged into the city mesh (no extra draw calls). Off the road, no collision.
+
+## Alexandria hold-gas regression (no version)
+- 10 hold-gas starts (causeway, apron corners, corniche both ends, N-S streets, ES street, highway junction): max stuck 0.2 to 0.9 s, reverse moved the car up to 11 m. Two runs returned "not recovered" in the first pass only because reversing and then driving forward went back to the same wall; a repeat of those two starts recovered. No geometry change needed.
+
+## v196 Drivable Suez
+- Replaced the ribbon of Suez buildings with a street grid like Alexandria: highway continuation to x 3030, a corniche along the Canal (x 3012..3036, z -300..420), a cross street at x 2800 (split around the highway), two E-W streets at z -120 and z 240, six building blocks, asphalt with edge lines and dashes. Suez highway gate bar removed, outer rails skipped at the junction. Roads shown on the minimap (suezRoads).
+- Tests: waypoint bot 14/14, 0 wedges. Hold-gas from 10 starts all moved on (one "not recovered" reading was the bot driving back into the same wall; repeat recovered, reverse moved 7 to 9 m).
+
+## v197: Suez Canal ship and Port Tawfik memorial
+Stylised cargo ship (hull, containers, bridge) on the Canal at z 300 and an obelisk memorial on the west quay at z 330, in the merged Suez city mesh (no extra draw calls). No collision (off the drivable area). Not an exact copy of the real memorial.
+
+## v198: Al-Arbaeen Mosque (Suez)
+Stylised mosque (hall, stepped green dome, four minarets) on the block south of the highway at x 2910 z 165. Block kept free of random buildings. In the merged Suez mesh, no extra draw calls, no collision. Not a replica.
+
+## v199: Suez toll plaza
+Kaarta plaza on the Suez highway at x 2450 (mirror of v186 on the x axis): islands, booths, canopy, signs both ways. 5 EGP once per crossing, free pass if coins<5. No walls across lanes. Stylised, the real Cairo-Suez toll amount is not verified.
+
+## v200: Suez taxi jobs
+Taxi jobs inside Suez (p.x>2600) use 9 street pickup/drop points on the corniche, the cross street, E-W streets and the highway (mirror of v191). Tour jobs stop at the Port Tawfik memorial (stand-off on the corniche) and Al-Arbaeen Mosque (stand-off on the south street). Stylised: stops are on the road, not at the building door.
+
+## v201: Suez fuel stations
+Two fuel stations on the Suez corniche at z -20 and z 290 (orange road marker, sign and pole on the quay side, same refuel rule as Alexandria: stop within 10 m below 5 speed). Stylised, no canopy or pumps.
+
+## v202: Suez lamps and palms
+Street lamps and palms on the Canal-side kerb of the corniche (every 30 m, skipping the fuel signs, crane legs and memorial), and six palms in front of the mosque. Merged into the Suez city mesh, no extra draw calls, no collision.
+
+## v203: moving Suez Canal ship
+The cargo ship is now its own mesh (hwycanalship203, +1 draw call) that sails along the Canal at 5 m/s between z -200 and z 330 and turns around at the ends. Off the road, no collision. Stylised: turns around instead of leaving the map.
+
+## Roadmap (from Fares, Dec 1): ride the ship
+Idea, not built: board the ship at a big port and ride it to Cairo for about 50 EGP. Propose after v203 (moving ship).
+
+## v204: Suez port dock
+A wooden pier into the Canal at z 110..130, a "ميناء السويس / Suez Port" sign facing the corniche, and a blue boarding marker on the corniche at (3024,120). No boarding logic yet (v205). +1 draw call for the sign and the marker.
+
+## v205: Suez boarding prompt
+Stopping at the blue marker at the Suez port shows a popup: the 50 EGP ship ride to Cairo is "coming soon" with 50+ coins, or "need 50 EGP" below that. Nothing is charged yet, there is no trip yet (sailing screen is v206).
+
+## v206: Suez sailing screen
+Stopped at the Suez port marker with 50+ coins, a 5 s full-screen sailing overlay shows and the car is held still. Nothing is charged (no Cairo dock yet; the trip arrives in v207). Below 50 coins the need-50 popup stays.
+
+## v207: Cairo port dock
+A wooden pier into the Nile at the west bank (x -714..-692, z -190..-170, merged into the bridge mesh, +0 draw calls), a "ميناء القاهرة / Cairo Port" sign facing the city, and a blue marker at (-684,-180). No boarding yet.
+
+## v208: Alexandria port dock and second ship
+A wooden pier into the sea at x -190..-170, z -3070..-3048 (one merged mesh), a "ميناء الإسكندرية / Alexandria Port" sign, a blue marker on the corniche at (-180,-3030), and a second ship (one mesh, +1 draw call) sailing slowly along x -330..100 at z -3150. No collision, no boarding yet.
+
+## v209: ride from Alexandria to Cairo (real)
+Stopped at the Alexandria port marker with 50+ coins: 50 EGP is charged, the 5 s sailing overlay shows, then the taxi arrives at the Cairo bank at (-668,-180) facing east, with a "arrived, paid 50 EGP" popup. Below 50 coins: refused, nothing charged. Suez stays a no-charge preview until it gets a route (v210).
+
+## v210: every port is a real ride
+Suez and the Cairo dock now sell the 50 EGP ride too. Suez goes to Cairo (-668,-180). Cairo goes to Alexandria (-120,-3028, on the corniche, 60 m from the marker). The overlay names the destination. Under 50 coins: refused, nothing charged. Each arrival is 16 m or more from its own marker so there is no instant re-board.
+
+## v211: redeem codes
+Pause menu has a "كود هدية" button that opens a code box. OWNER gives 50,000 EGP, haha gives 5,000 EGP (case-insensitive, can be used again). A wrong code shows "كود غلط". Client-side only: the codes are readable in race.js.
+
+## v212 Ticket HUD
+Sailing overlay now shows a ticket line: route (from -> to), fare 50 EGP and trip time 5 s. No change to ride logic.
+
+## Ride regression (no version bump)
+probe337: for each port ride (Alexandria, Suez, Cairo), state stays ROAM, fuel unchanged, taxi job unchanged (job was null in the probe, so an active taxi job was NOT tested), coins -50 exactly, overlay removed after 5 s. Nothing needed fixing.
+
+## v213 Port Said highway and gate sign
+A 30 m wide road branches north off the Suez highway at x=1505 (z 36 to -2300), with rails, a green "بورسعيد / Port Said" direction sign on the highway at x=1300, and a gate sign "مرحباً بكم في بورسعيد" at the north end. Port Said city itself comes in v214. The road is a drivable rect in ringD2. Fix needed: the ring-corner arc clamp in sim snapped any car at z<-630 and x>630 back to the ring, so the clamp is skipped inside the Port Said road. The Suez highway north rails are cut open at the junction. Bot probe340: out and back, 0 wedges. Gate end is a dead end (reverse to leave); no walls at the entrance.
+
+## v214 Port Said street grid and corniche
+North of the v213 gate: main street continues to a corniche (z -2680), two cross streets (z -2450, -2580), two side streets (x 1340, 1670), building blocks between them (one merged mesh hwyps214city) and a sea strip (hwyps214sea). Streets are drivable rects in ringD2 (buildings and sea are outside them, so cars stay on streets). Arc-clamp exemption now uses this.psIn(x,z). Bot probe342: 13/13 waypoints through every street, 0 wedges. No street trapped; entrance from the gate is open.
+
+## v215 Port Said lighthouse
+Striped red and white lighthouse (about 46 m) on a small round pier at the east end of the corniche (x 1762, z -2706), one merged mesh (hwyps215tower) plus a lit lantern (hwyps215lamp). Outside every street rect, so no drivable space changed.
+
+## v216 Suez Canal Authority building
+Cream building with a tall central tower, four columns and a green dome with a gold spire, at the west end of the corniche (x 1285, z -2630). One merged mesh (hwyps216sca). Outside every street rect, so no drivable space changed.
+
+## v217 Port Said harbour
+Quay (x 1320 to 1470, z -2722) with stacked containers, two gantry cranes and two moored ships on the sea strip. One merged mesh (hwyps217harbour). Not drivable: outside every street rect, so the corniche and street rects are unchanged. Ships are static.
+
+## v218 Toll plaza
+Toll plaza on the Port Said highway at z -1200: overhead canopy (y 6.4 to 7.8) across the road, two pillars and two booths outside the road rect (x 1490..1520 stays free). One merged mesh (hwyps218toll). Visual only, no collision, no lane change.
+
+## v219 Taxi jobs in Port Said
+When the taxi is inside the Port Said city (x 1225..1785, z -2730..-2290) new jobs use psPts: 10 pickup/drop points on the main street, both cross streets and the corniche, all inside the drivable rects. Kinds limited to fare, rush, gentle and tour (like Suez and Alexandria). Tour stops: the lighthouse (1740,-2680) and the Suez Canal Authority (1300,-2680), on the corniche since the buildings themselves are off-road.
+
+## v220 Port Said fuel stations
+Two more stations in the existing list (marker, sign, pole; refuel at speed under 5 within 10 m, minimap square): main street at (1505,-2340) with the sign at x 1486, and corniche at (1600,-2680) with the sign at z -2696. Both markers are on the drivable road, signs and poles are outside the rects.
+
+## v221 Port Said lamps and palms
+Instanced lamps (poles plus glow heads, 20 on the main street edges at x 1488.6 and 1521.4, 9 on the corniche sea side at z -2694) and 13 palms (trunk plus flat crown) on the sea side of the corniche. Four instanced meshes (hwyps221*), none inside a drivable rect. No collision.
+
+## v222 Port Said dock
+Pier into the sea off the corniche at x 1590 (z -2692 to -2726), sign "ميناء بورسعيد / Port Said Port", blue boarding marker on the corniche at (1590,-2680) from mkStations. Driving onto it at speed under 5 with 50 EGP sails to Cairo with the same ticket screen and fare. The Port Said dock is skipped while a taxi job is active, so a passenger is never carried to another city. Only the Port Said to Cairo direction is added; the other ports still go where they went before.
+
+## v223 Canal ship traffic
+Second ship on the Suez Canal: a green tanker (hwycanalship223, one merged mesh, 96 m long) in its own lane at x 3107, sailing the opposite way to the cargo ship (x 3085) at 4 m/s, bouncing between z -200 and 330. No collision, off the roads. One extra draw call.
+
+## v224 Port Said regression
+Ran: street bot (13/13, 0 wedges), highway-to-gate bot (0 wedges), Port Said taxi jobs (8/8 incl. a tour, 0 wedges, all points inside the drivable rects), fuel stations, ride regression with the Port Said dock.
+Found one real bug: the corniche fuel station (1600,-2680) is 10 m from the dock marker (1590,-2680), so refuelling there also paid 50 EGP and started the ship ride (seen as -50 coins in the probe). Fix: the station moved to x 1700 (sign at z -2696). After the fix the refuel costs only the fuel and the dock still sails to Cairo from its own marker; with a taxi job active the dock does nothing.
+Also in this publish: the v223 dev-log and ROADMAP notes that did not reach the repo before.
+
+## v225 Draw-call measurement (no code change)
+Probe: probe347 (headless Chrome, 390x844, SwiftShader, game at v224, other cars hidden, 1.5 s settle at each spot). Draw calls per frame (renderer.info) and triangles:
+
+| Place | Calls | Triangles |
+|---|---|---|
+| Cairo center | 280 | 391,804 |
+| Cairo north | 273 | 391,350 |
+| Ring east | 272 | 461,084 |
+| Ring west | 265 | 384,024 |
+| Ring corner NE | 265 | 503,664 |
+| Nile bridge | 268 | 384,138 |
+| Suez highway mid | 253 | 482,488 |
+| Suez toll | 252 | 482,486 |
+| Suez city | 247 | 481,580 |
+| Alexandria | 256 | 506,726 |
+| Port Said highway (z -1200) | 259 | 502,032 |
+| Port Said gate | 255 | 500,668 |
+| Port Said main street | 250 | 500,494 |
+| Port Said corniche | 253 | 501,138 |
+| Port Said harbour | 254 | 501,140 |
+
+Findings: the highest count is Cairo center (280), still 50 under the 330 limit. Every place is between 247 and 280. The scene has 2,302 meshes of which about 1,560 are visible flags on at all times; the calls differ by place only because of frustum culling, so the far-mesh hiding planned for v226 has a small possible gain (about 10 to 25 calls at most in Cairo) and a risk of pop-in. Triangles are 384k to 507k and highest in Alexandria and the ring corner. These are numbers from a software renderer, so frame time was not measured (it would not match a phone).
+
+## v226 Hide far city meshes (tested, not shipped)
+Experiment (probe348): at 6 spots (Cairo center, Cairo north, ring east, ring west, Nile bridge, Suez highway mid) every visible Suez, Alexandria, Canal, Mediterranean and Port Said mesh whose centre was more than 1,200 m away was switched off (24 to 26 meshes), then draw calls were read again.
+Result: Cairo center 280 to 275, Cairo north 273 to 267, ring east 272 to 265, ring west 265 to 260, Nile bridge 268 to 263, Suez highway 253 to 244. That is 5 to 9 calls (2 to 3 percent). Most far meshes are already skipped by frustum culling; the ones always drawn are the instanced lamp/palm meshes (frustumCulled off).
+Decision: not shipped. The gain is under the 10-call target, all places are already 50 calls under the 330 limit, and distance hiding adds a pop-in risk at the city entrances. No code change, no visible change. If the count ever gets close to 330, hiding the always-drawn instanced meshes (v221 lamps and palms, ring cars) when far is the first thing to try.
+
+## v227 Merge small meshes (measured, not shipped)
+probe349 at Cairo center: 280 draw calls. Visible meshes share few materials (top material groups: 168, 49, 48, 48, 28 x4 meshes), all unnamed city meshes. Merging by material would cut calls only if the merged meshes stay in view together; merged city blocks lose frustum culling and raise triangle cost per call. Max measured count is 280, well under the 330 limit. Risk (changing city look, collision-linked meshes, taxi/free-roam stability) is higher than the gain. Not shipped. Revisit only if counts near 330.
+
+## v228 Cheaper night lights (checked, nothing to cheapen)
+roam.js has no PointLight or SpotLight. Night lighting is emissive materials and instanced lamp meshes, which cost draw calls, not per-pixel light passes. Nothing to reduce without changing the look. Not shipped.
+
+## v229 Lower memory on first load (measured, not shipped)
+probe350 at Cairo center: JS heap 43 MB, 389 GPU geometries, 73 textures, nearly all 256x128 or smaller (largest 512x384). Memory is already small. No change worth the risk. Not shipped.
+
+## v230 Faster first load, lazy city build (measured, not shipped)
+probe351 under software WebGL (swiftshader, so slower than a phone GPU): page load to menu 13.6 to 14.2 s, menu click to ROAM 9.9 to 10.8 s. The city, ring road and highway cities are built in one pass, and the car, collision and ring code read them right away. Building cities lazily would touch taxi flow and free-roam stability for an unmeasured gain on real devices. Not shipped.
+
+## v231 and v232
+v231: all Phase 3 probes ran at 390px; numbers are in v225 to v230. v232 cleanup skipped: no measurable gain and any edit risks stable taxi and roam code. Phase 3 is finished with no code change needed: performance is flat at 245 to 280 draw calls. Next: Phase 4b Luxor.
+
+## Phase 4b plan: Luxor (v233+, plan only, no code yet)
+Existing highways: north (Alexandria, ax z, lc -60, z -795..-3000) and east (Suez, ax x, lc 60, x 795..3000), defined in HW at roam.js line 330. Ring south arm sits at z about 764..796, x -585..630, and has no highway mouth yet.
+Plan, one visible change per version:
+1. v233 South highway stub "Luxor / الأقصر" from the south arm: a third entry in HW (ax z, lc 60, z 795..2200, out +1), road mesh and median gap at the mouth, no city yet. Reuse the Suez widening, slip lanes and ring-median gap pattern. Check: lapSec, brk() traffic, minimap, median gap list near x 60.
+2. v234 Luxor gate and street grid at the end (psR2-style rects, psIn coverage, ringD2), names hwylx*.
+3. v235 Karnak-style landmark, v236 taxi jobs, v237 fuel station, then Aswan the same way.
+Each step needs: suite 34/34, a street bot that never wedges, no walls across the mouth.
+
+## Luxor groundwork findings (v233 prep, no code change)
+A third highway is not data-only. Hardcoded places that know about two highways (roam.js lines at time of writing): 330-366 HW and its road, furniture, texture repeat taken from HW[0]; 309 ramp height hh; 516 ringD2 rects; 647 ring walls (south wall z=795.8 runs across the whole arm, so a mouth needs a gap like the Suez/Alexandria ones); 882-888 hY(x,z) ramp height for the two mouths; 900/907 hwL cars (hi index, 576 cars); 962 forkAssist; 992 and 1135-1136 near-highway checks (p.z<-740||p.x>740) and minimap; the slip lanes (v158) and ring median gaps. Plan: a south highway at x=60 (z 795..2200) needs a gap in the south wall and median near x 60, a ramp in hY, a ringD2 rect, a hwL entry and a minimap/near check on p.z>740. Do it in two versions: v233 road and mouth only with no traffic (probe: drive from the ring to the far end, no wedge), v234 traffic, signs and slip lanes.
+
+## v233 South highway stub toward Luxor (shipped)
+New block at the end of the highway code: road mesh hwylx233road at x=60, z 795..2200 (50 m wide, same lane texture and ramp from the ring deck as Suez), a third entry in this.hwy (minimap only, no cars), ringD2 rect so the car may drive it, hY ramp for z>795.5, ring south rails skipped and the south outer wall opened at x 25..95 (mirror of the Alexandria mouth). No traffic, signs, slip lanes or city yet (v234+). Probe353 drive: arm to the far end (z 2190) and back to the arm, 12/12 waypoints, 0 recoveries, 0 wedges. Suite 34/34 (draw calls 255 to 272; one run showed 367 at stage 1, noise, rerun clean). +1 draw call on the road.
+
+## v234 Luxor signs and gates (shipped)
+On the south highway: a gantry at z 905 with a green sign (الأقصر / Luxor), and a welcome gate at z 2190 (posts outside the drivable x range, sign "Welcome to Luxor"). Two new meshes plus one merged post mesh, all hwylx234*; no walls across the road. Drive bot 12/12, 0 wedges; suite 34/34 (255 to 274 draw calls). About +3 draw calls near the signs only. Next: traffic on the Luxor road (hwL is built from the first two highways only), then the Luxor city streets.
+
+## v235 Traffic on the Luxor road (shipped)
+The v233/v234 south highway block moved before the highway car list, so the existing instanced car mesh (hwycars147) now also holds 24 cars per lane on the Luxor road (12 lanes, same speeds, braking and player collision as Suez and Alexandria). The near-highway collision check and the minimap car dots now also run for z>740 / z>395. No new draw call (one mesh, 576 to 864 instances). Drive bot with traffic on: 0 wedges, same slow pace as the Suez run with traffic (the bot is capped at 16 m/s). Suite 34/34 (253 to 274 draw calls).
+
+## v236 Luxor street grid (shipped)
+The Luxor road now ends in a small city (z 2199..2698): a 30 m main street at x 45..75, three 18 m cross streets (z 2400, 2540, 2680, x -60..180), two side streets (x -60 and 162) and six blocks of sandy-coloured buildings in one merged mesh (hwylx236city, +1 draw call, vertex colours, no walls on entrances). Drivable rects pushed to ringD2; psIn extended so the ring arc clamp ignores the city and the highway. Street bot (probe356): 18/18 waypoints through every street and back down the highway, 0 recoveries, 0 wedges. Not yet: minimap streets, taxi jobs, fuel stations, landmark.
+
+## v237 Luxor taxi jobs (shipped)
+newJob now knows Luxor (inLX box x -65..185, z 2190..2705): 11 pickup/drop points on the main street, the three cross streets and the two side streets (luxPts, same ew/sd convention as psPts). Only fare, rush and gentle jobs there (no tour until the landmark exists). Job bot (probe357, routes via the main street and cross lanes): 8/8 jobs finished, 0 wedges, kinds fare 6, rush 1, gentle 1; every point lies inside a street rect. Logic only, no new draw call. Next: Luxor fuel station, then a Karnak-style landmark with a tour job.
+
+## v238 Luxor fuel station (shipped)
+One more roadside station in the mkStations list: marker at (60, 2330) on the Luxor main street, sign and pole at x 46.5 (street edge). 28 m from the nearest job point (60, 2300) and no dock near, so refuel does not trigger anything else. Probe359: drive from the highway to the station with 30% fuel and 500 coins: fuel back to 100, cost 44 coins, 0 wedges, no sail. No new draw call (a marker, sign and pole like the other stations, +3 meshes). Next: Karnak-style landmark with a tour job.
+
+## v239 Karnak-style landmark and Luxor tour jobs (shipped)
+Karnak-style column hall on the open ground east of the east side street (x 194..224, z 2439..2533): a low platform, two rows of five 10 m sandstone columns with capitals and a beam per row, one merged vertex-coloured mesh (hwylx239karnak, +1 draw call), outside every drivable rect so nothing can wedge on it. Tour jobs are now allowed in Luxor (pickKind no longer forces tour to fare there) and the tour stops are Luxor's own: أعمدة الكرنك (171, 2470, on the east side street) and بوابة الأقصر (60, 2196, on the highway approach by the welcome gate). Probe360 (forced tour jobs): 5/6 tours finished, 0 wedges, both stops visited every run; the one miss was the bot's 60 s route budget expiring on the last dropoff, not a wedge. Suite 34/34 (draw calls 253 to 277). Next: Aswan (road from Luxor, city, Nile corniche, High Dam, taxi jobs, fuel station).
