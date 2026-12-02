@@ -721,3 +721,8 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 - Refuelling now charges per region: Cairo 0.6 per percent (unchanged), Alexandria/Suez/Port Said 0.55, Luxor/Aswan 0.45.
 - The full-refill popup says "(سعر الصعيد)" when the cheaper rate applies.
 - New helper fuelRate(x,z); probe411 verifies the 6 rate points and real charges: Cairo 50% fill = 30 ج, Aswan = 23 ج.
+
+## v287 - partial refuel
+- At a station, if you cannot afford a full refill but can pay for at least 5 percent, the station now sells what you can pay for (popup "تفويل جزئي: -N جنيه (+P%)"). Before, it only said you needed more coins, which could strand a broke player with an empty tank.
+- Below 5 percent worth of coins the old "محتاج X جنيه" message stays. Full refill is unchanged.
+- probe413: 10 coins at Cairo, 50% tank -> 66%, 0 coins left; 2 coins -> old message, nothing sold; 500 coins -> full refill 30 ج.
