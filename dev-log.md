@@ -686,3 +686,7 @@ When fuel drops under 20% a popup says the fuel is nearly out. It shows once, an
 
 ## v278 - heavy damage popup
 When damage reaches 60% a short popup says the car is in bad shape. It shows once and re-arms after damage drops under 30%. The red damage number and the workshop button already existed. No new objects. Checked by 390px screenshot with damage set to 65%.
+
+
+## v279 - top speed record popup
+The game now remembers your top speed (saved with the other roam stats). Below 60 km/h it records silently. After that, beating the record by 10 km/h or more shows a popup "أعلى سرعة: N كم/س" and saves the new record. No new objects. Limit: the record is saved at the next normal save (end of a ride), so a record set and then closed mid-drive may be lost. Checked by script and a 390px screenshot at 130 km/h.
