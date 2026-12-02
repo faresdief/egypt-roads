@@ -716,3 +716,8 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 - The job card top line now shows the estimated base fare while a job is active, for example "مشوار ~65 ج", in both pickup and ride stages.
 - The estimate uses the same formula as the receipt base: (25 + distance x 0.085) x kind multiplier, with surge x1.5. Tips and bonuses are not included, hence "~".
 - Verified against probe: dist 468.7 m gave ~65 ج, matching the receipt formula.
+
+## v286 - fuel price by region
+- Refuelling now charges per region: Cairo 0.6 per percent (unchanged), Alexandria/Suez/Port Said 0.55, Luxor/Aswan 0.45.
+- The full-refill popup says "(سعر الصعيد)" when the cheaper rate applies.
+- New helper fuelRate(x,z); probe411 verifies the 6 rate points and real charges: Cairo 50% fill = 30 ج, Aswan = 23 ج.
