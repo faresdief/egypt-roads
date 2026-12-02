@@ -617,6 +617,17 @@ class Roam{
      for(let z=2110;z<=2170;z+=10)SB(.4,1.1,.4,98.3,1,z,ST2);
      const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));g.setAttribute('normal',new T.BufferAttribute(new Float32Array(N),3));g.setAttribute('color',new T.BufferAttribute(new Float32Array(C),3));
      const cm2=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.8,metalness:.05,emissive:col(0x16130c),emissiveIntensity:.55}));cm2.name='hwylx257corniche';sc3.add(cm2)}
+    // v258: Luxor sandstone market, two rows of 6 stalls with striped awnings and goods on a lane east of the road, just north of the town blocks (x 80..116, z 2196..2210); visual only, outside every drivable rect, one merged mesh
+    {const P=[],N=[],C=[],SB=(w,h,d,x,y,z,c)=>{const g=new T.BoxGeometry(w,h,d).toNonIndexed();g.translate(x,y,z);const pa=g.attributes.position,na=g.attributes.normal;for(let q=0;q<pa.count;q++){P.push(pa.getX(q),pa.getY(q),pa.getZ(q));N.push(na.getX(q),na.getY(q),na.getZ(q));C.push(c[0],c[1],c[2])}};
+     const SS=[.78,.64,.46],SD=[.56,.44,.3],WD=[.4,.28,.17],AW=[[.75,.2,.15],[.9,.8,.55],[.2,.45,.5],[.85,.55,.15]],GD=[[.8,.3,.1],[.85,.7,.2],[.4,.6,.25],[.6,.2,.3]];
+     SB(40,.1,16,98,.2,2203,[.62,.55,.42]);
+     for(let r=0;r<2;r++)for(let k=0;k<6;k++){const x=82+k*6.4,z=r?2208.2:2197.8,dz=r?-1:1,a=(k+r*2)%4;
+      SB(4,1.3,2.2,x,.85,z,SS);SB(4.2,.2,2.4,x,1.6,z,SD);
+      for(const sx of[-1.9,1.9])SB(.25,3.2,.25,x+sx,1.8,z+dz*1.3,WD);
+      SB(4.6,.18,2.8,x,3.5,z+dz*.9,AW[a]);SB(4.6,.18,.5,x,3.35,z+dz*2.35,AW[(a+1)%4]);
+      for(let q=0;q<3;q++)SB(.8,.5,.8,x-1.3+q*1.3,1.95,z,GD[(a+q)%4])}
+     const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));g.setAttribute('normal',new T.BufferAttribute(new Float32Array(N),3));g.setAttribute('color',new T.BufferAttribute(new Float32Array(C),3));
+     const cm3=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.8,metalness:.05,emissive:col(0x16130c),emissiveIntensity:.55}));cm3.name='hwylx258market';sc3.add(cm3)}
     const LH=[],perH=this.low?10:this.coarse?16:24,rnh=mul32(147);HW.forEach((h,hi)=>{const L=h.hi-h.lo;for(let k=0;k<12;k++){const ob=k<6,l=(ob?1:-1)*(3.85+3.7*(k%6)),v=(ob?h.out:-h.out)*(24+(k%6)*1.6+(ob?0:1)),sp=L/perH;for(let q=0;q<perH;q++)LH.push({hi,l,a0:h.lo+q*sp+(rnh()-.5)*sp*.3,v,c:rnh()})}});
     const imH=new T.InstancedMesh(this.rcG,this.rcM,LH.length);LH.forEach((c,n)=>imH.setColorAt(n,new T.Color().setRGB(...this.rcP[Math.floor(c.c*this.rcP.length)]).convertSRGBToLinear()));imH.name='hwycars147';imH.frustumCulled=false;sc3.add(imH);this.hwI=imH;this.hwL=LH;
     this.ringD2.push([-85.5,-34.5,-3000,-764],[764,3000,34.5,85.5])}
