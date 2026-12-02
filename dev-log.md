@@ -726,3 +726,11 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 - At a station, if you cannot afford a full refill but can pay for at least 5 percent, the station now sells what you can pay for (popup "تفويل جزئي: -N جنيه (+P%)"). Before, it only said you needed more coins, which could strand a broke player with an empty tank.
 - Below 5 percent worth of coins the old "محتاج X جنيه" message stays. Full refill is unchanged.
 - probe413: 10 coins at Cairo, 50% tank -> 66%, 0 coins left; 2 coins -> old message, nothing sold; 500 coins -> full refill 30 ج.
+
+## v288 - fuel used on the receipt
+- The ride receipt now has a "بنزين اتصرف N%" row: tank percent at pickup minus tank percent at drop-off. Hidden when zero or when you refuelled mid-ride (negative).
+- Display only, no balance change. Plan v288 to v350 added to ROADMAP.md in the same release.
+- probe414: used 7% -> row "7%"; refuelled to 100 -> no row.
+
+## Decisions for Fares
+- (none yet)
