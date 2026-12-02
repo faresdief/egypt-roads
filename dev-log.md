@@ -742,3 +742,8 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 ## v290 garage list in the shop
 - openShop shows every car as owned (check mark) or locked with its price, using existing PRICE data. race.js now exports S.PRICE (one token). Display only.
 - 390px screenshot: list fits, sheet still fits the screen. First try used a lock emoji that rendered as a box in headless Chrome, so it uses the word "مقفولة" instead.
+
+## v291 horn per car type
+- Engine pitch following speed already exists (audio.update), so the planned v291 item was skipped and the horn variants (planned v292) shipped as v291.
+- horn() picks two notes, length and wave by audio.prof. The default car (verna) keeps the old sound. Audio only, no files, no look change.
+- probe417 printed the horn spec per car id and the fallback. Not audible in headless Chrome, so the check is the spec values only.
