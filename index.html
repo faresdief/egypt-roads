@@ -501,7 +501,7 @@ this.pThr=thr;
 if(this.crk>0){this.crk-=1/60;if(Math.random()<.16)this.tone(70+Math.random()*90,.05,'square',.045)}}
 tone(f,d,type,v,w,to){const c=this.ctx;if(!c)return;try{const t=c.currentTime+(w||0),o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);
 if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(this.m);o.start(t);o.stop(t+d+.02)}catch(e){}}
-horn(){this.tone(415,.55,'square',.08);this.tone(523,.55,'square',.08)}
+horn(){const H={verna:[415,523,.55,'square'],taxi:[392,494,.7,'square'],micro:[311,392,.75,'square'],fiat:[587,740,.35,'square'],empow:[440,554,.5,'square'],amg:[349,440,.6,'sawtooth'],m4:[370,466,.55,'sawtooth'],p911:[494,622,.45,'sawtooth']},h=H[this.prof]||H.verna;this.hornV=h.join(',');this.tone(h[0],h[2],h[3],h[3]==='sawtooth'?.05:.08);this.tone(h[1],h[2],h[3],h[3]==='sawtooth'?.05:.08)}
 thud(){this.tone(110,.3,'sine',.4,0,35)}
 coin(){this.tone(988,.08,'square',.06);this.tone(1319,.2,'square',.06,.08)}
 flash(){this.tone(2200,.12,'triangle',.08)}
