@@ -738,3 +738,7 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 ## v289 shop upgrade summary
 - openShop now starts with a row "الترقيات: N/9" (sum of engine, tyres, clutch levels). Display only.
 - probe415: up e2 t1 k1 -> 4/9; none -> 0/9. probe371 wi 9 wedge 0. probe372 uc3 3, coins 1350.
+
+## v290 garage list in the shop
+- openShop shows every car as owned (check mark) or locked with its price, using existing PRICE data. race.js now exports S.PRICE (one token). Display only.
+- 390px screenshot: list fits, sheet still fits the screen. First try used a lock emoji that rendered as a box in headless Chrome, so it uses the word "مقفولة" instead.
