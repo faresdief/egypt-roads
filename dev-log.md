@@ -559,3 +559,6 @@ The Luxor main street now continues south into a road toward Aswan: flat 50 m ro
 
 ## v241 Aswan gate and signs (shipped)
 A sandstone welcome arch with a green sign band spans the Aswan road at z=3000 (pillars at x=31 and x=89, outside the drivable strip; beam 9 m up), plus two roadside signs at z=2800 and z=3300. One merged mesh (hwyasw241gate), +1 draw call. Drive bot 9/9, 0 wedges, passes under the arch. Suite 34/34, draw calls 253-277. Limit: the sign band has no text yet.
+
+## v242 Nile strip beside the Aswan road (shipped)
+Aswan traffic needed no work: the Aswan road is already a highway entry, so the existing highway traffic loop puts 288 cars on it (checked in a browser probe). Instead v242 adds a Nile strip east of the road (x 112..190, z 3050..3950): a water plane, a low bank, and five felucca-style sailboats in one merged mesh (hwyasw242water, hwyasw242boats, +2 draw calls). Visual only, outside every drivable rect. Drive bot 9/9, 0 wedges. Limit: the water is dark at night and the chase camera sees it only as a strip, so the boats are hard to see from the road.

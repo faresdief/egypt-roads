@@ -558,6 +558,15 @@ class Roam{
      for(const [sx,sz] of[[30,2800],[90,3300]]){SB(.5,4,.5,sx,2,sz,SD);SB(7,2.4,.5,sx,4.4,sz,GR);SB(5.6,1,.6,sx,4.4,sz,WH)}
      const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));g.setAttribute('normal',new T.BufferAttribute(new Float32Array(N),3));g.setAttribute('color',new T.BufferAttribute(new Float32Array(C),3));
      const gm=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.9,metalness:0,emissive:col(0x14120c),emissiveIntensity:.5}));gm.name='hwyasw241gate';sc3.add(gm)}
+    // v242: Nile strip east of the Aswan road (z 3050..3950, x 112..190) with a bank and a few felucca sailboats; visual only, outside every drivable rect. Two meshes.
+    {const NZ0=3050,NZ1=3950,g=new T.PlaneGeometry(78,NZ1-NZ0);g.rotateX(-Math.PI/2);g.translate(151,.15,(NZ0+NZ1)/2);
+     const wm=new T.Mesh(g,new T.MeshStandardMaterial({color:col(0x1f5f80),roughness:.25,metalness:.1,emissive:col(0x0a2438),emissiveIntensity:.6}));wm.name='hwyasw242water';sc3.add(wm);
+     const P=[],N=[],C=[],SB=(w,h,d,x,y,z,c,ry)=>{const g=new T.BoxGeometry(w,h,d).toNonIndexed();if(ry)g.rotateY(ry);g.translate(x,y,z);const pa=g.attributes.position,na=g.attributes.normal;for(let q=0;q<pa.count;q++){P.push(pa.getX(q),pa.getY(q),pa.getZ(q));N.push(na.getX(q),na.getY(q),na.getZ(q));C.push(c[0],c[1],c[2])}};
+     const BK=[.5,.42,.3],HU=[.45,.3,.18],SL=[.95,.93,.88];
+     SB(8,.9,NZ1-NZ0+8,108,.45,(NZ0+NZ1)/2,BK);
+     for(const [bx,bz,ry] of[[135,3200,.2],[160,3420,-.15],[145,3650,.1],[175,3820,0],[128,3900,-.2]]){SB(2.4,1,9,bx,.7,bz,HU,ry);SB(.3,9,.3,bx,5,bz,HU,ry);SB(.2,7,5,bx+.4,5.5,bz,SL,ry)}
+     const g2=new T.BufferGeometry();g2.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));g2.setAttribute('normal',new T.BufferAttribute(new Float32Array(N),3));g2.setAttribute('color',new T.BufferAttribute(new Float32Array(C),3));
+     const bm=new T.Mesh(g2,new T.MeshStandardMaterial({vertexColors:true,roughness:.9,metalness:0,emissive:col(0x14120c),emissiveIntensity:.5}));bm.name='hwyasw242boats';sc3.add(bm)}
     const LH=[],perH=this.low?10:this.coarse?16:24,rnh=mul32(147);HW.forEach((h,hi)=>{const L=h.hi-h.lo;for(let k=0;k<12;k++){const ob=k<6,l=(ob?1:-1)*(3.85+3.7*(k%6)),v=(ob?h.out:-h.out)*(24+(k%6)*1.6+(ob?0:1)),sp=L/perH;for(let q=0;q<perH;q++)LH.push({hi,l,a0:h.lo+q*sp+(rnh()-.5)*sp*.3,v,c:rnh()})}});
     const imH=new T.InstancedMesh(this.rcG,this.rcM,LH.length);LH.forEach((c,n)=>imH.setColorAt(n,new T.Color().setRGB(...this.rcP[Math.floor(c.c*this.rcP.length)]).convertSRGBToLinear()));imH.name='hwycars147';imH.frustumCulled=false;sc3.add(imH);this.hwI=imH;this.hwL=LH;
     this.ringD2.push([-85.5,-34.5,-3000,-764],[764,3000,34.5,85.5])}
