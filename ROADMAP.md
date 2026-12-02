@@ -96,6 +96,7 @@ Reading of Fares's note (Dec 1, 1:20 PM): "make it work on all ships, plan up to
 - [done] v284 missions sheet heading shows how many missions are done (2/3)
 - [done] v285 job card shows the estimated fare (~65 ج) during pickup and ride
 - [done] v286 fuel price varies by region: cheaper in Luxor/Aswan (سعر الصعيد), mid in Alex/Suez/Port Said
+- [done] v287 partial refuel: with too few coins the station sells as much fuel as you can pay for
 - v234 Ship wake on the water
 - v235 Ship horn sound near the Canal
 - v236 City names on the minimap
