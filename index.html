@@ -1402,6 +1402,10 @@ SB(66,3.2,4,60,10.4,GZ,SA);SB(62,2.2,4.4,60,10.4,GZ,GR);SB(40,.7,4.6,60,10.4,GZ,
 for(const [sx,sz] of[[30,4800],[90,5300]]){SB(.5,4,.5,sx,2,sz,SD);SB(7,2.4,.5,sx,4.4,sz,GR);SB(5.6,1,.6,sx,4.4,sz,WH)}
 const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));g.setAttribute('normal',new T.BufferAttribute(new Float32Array(N),3));g.setAttribute('color',new T.BufferAttribute(new Float32Array(C),3));
 const gm=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.9,metalness:0,emissive:col(0x14120c),emissiveIntensity:.5}));gm.name='hwyasw241gate';sc3.add(gm)}
+// v252: readable text on the Aswan gate band (both faces), one canvas texture, two planes
+{const c=document.createElement('canvas');c.width=1600;c.height=84;const x=c.getContext('2d');x.fillStyle='#14603f';x.fillRect(0,0,1600,84);x.fillStyle='#f4f8f4';x.textAlign='center';x.textBaseline='middle';x.font='700 56px Tahoma,Arial,sans-serif';x.fillText('مرحباً بكم في أسوان   |   Welcome to Aswan',800,44);
+const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=4;
+for(const[dz,ry]of[[-2.35,Math.PI],[2.35,0]]){const m=new T.Mesh(new T.PlaneGeometry(40,2.1),new T.MeshStandardMaterial({map:t,emissiveMap:t,emissive:0xffffff,emissiveIntensity:.5,roughness:.7}));m.position.set(60,10.4,5000+dz);m.rotation.y=ry;m.name='hwyasw252text';sc3.add(m)}}
 // v242: Nile strip east of the Aswan road (z 3050..3950, x 112..190) with a bank and a few felucca sailboats; visual only, outside every drivable rect. Two meshes.
 {const NZ0=3050,NZ1=3950,g=new T.PlaneGeometry(78,NZ1-NZ0);g.rotateX(-Math.PI/2);g.translate(151,.15,(NZ0+NZ1)/2);
 const wm=new T.Mesh(g,new T.MeshStandardMaterial({color:col(0x1f5f80),roughness:.25,metalness:.1,emissive:col(0x0a2438),emissiveIntensity:.6}));wm.name='hwyasw242water';wm.position.z=2000;sc3.add(wm);
