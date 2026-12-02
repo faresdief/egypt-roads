@@ -646,3 +646,7 @@ One more entry appended to the CH chapter list after chapter 7: "مشوار ال
 
 ## v268 - five-star streak bonus (theme 5 economy)
 Back-to-back 5-star trips now pay a bonus shown as a new receipt row "سلسلة N رحلات ٥ نجوم": +10% of the base fare for each 5-star trip in a row after the first, capped at +30%. The streak count (d.cs, saved with the other roam data) resets to 0 on any trip under 5 stars. Earlier saves have no d.cs and count as 0. The bonus is added to the total and the XP. Checked with a scripted finish(): streak 3, base 238, tip 41, bonus 48, total 327 shown on the receipt at 390px. No new objects or draw calls. Limit: only the receipt is checked here, not a full play session; deliveries (5 stars when on time) count too.
+
+
+## v269 - daily bonus (theme 5 economy)
+First time you enter free roam each calendar day you get 40 EGP and a popup "مكافأة اليوم: +40 جنيه". Coming back the next day in a row adds 20 per day, up to 6 extra days (max 160). Missing a day resets it to 40. State is d.dayK (today's date key) and d.dst (days in a row), saved with the other roam data, so old saves just get the first bonus. Checked with a script: first call 40, second call same day 0, next-day call 60 and dst 1; the popup text was read from the DOM and shot at 390px with the popup fade animation frozen (the headless browser is too slow to catch it live). Limit: it uses the device's local date, so changing the phone clock can claim it again. No new objects or draw calls.
