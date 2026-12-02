@@ -857,7 +857,7 @@ function mul32(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a)
 const RANKS=['سواق مبتدئ','سواق معتمد','سواق شاطر','أسطى الشارع','معلم التاكسي','سيد الأسفلت','أسطورة صلاح سالم'];
 const XPN=l=>Math.round(90*l*(1+l*.25));
 const VIPS=['الكابتن هشام','الست هانم','الدكتور شكري','النجمة رانيا','الأستاذ بهجت'];
-const PAINTS=[[0x9da1a6,'فضي'],[0xb22222,'أحمر'],[0x244a6a,'كحلي'],[0x1f6a3a,'أخضر'],[0xe0a020,'دهبي'],[0x23242a,'أسود']];
+const PAINTS=[[0x9da1a6,'فضي'],[0xb22222,'أحمر'],[0x244a6a,'كحلي'],[0x1f6a3a,'أخضر'],[0xe0a020,'دهبي'],[0x23242a,'أسود'],[0xf0f0ea,'أبيض'],[0x0f7c86,'فيروزي'],[0xd2601a,'برتقالي'],[0x6b1f3a,'عنابي']];
 const PCOL=[0xe8e8e8,0x3a6ea5,0xb04a3a,0x4a8a5a,0xc9a24a,0x7a5a9a];
 function mkPerson(T,arm){const parts=[];const add=(g,x,y,z,c,rz)=>{if(rz)g.rotateZ(rz);g.translate(x,y,z);g=g.toNonIndexed();parts.push([g,c])};
 add(new T.BoxGeometry(.2,.85,.24),-.14,.425,0,[.16,.17,.24]);add(new T.BoxGeometry(.2,.85,.24),.14,.425,0,[.16,.17,.24]);
