@@ -82,6 +82,7 @@ Reading of Fares's note (Dec 1, 1:20 PM): "make it work on all ships, plan up to
 - [done] v270 taxi menu card shows total distance and best trip fare
 - [done] v271 speed readout turns amber above 115 km/h and red above 150
 - [done] v272 damage readout turns amber from 25% and red from 60%
+- [done] v273 fuel readout turns amber below 40% (red below 20% as before)
 - v234 Ship wake on the water
 - v235 Ship horn sound near the Canal
 - v236 City names on the minimap
