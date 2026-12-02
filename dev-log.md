@@ -562,3 +562,6 @@ A sandstone welcome arch with a green sign band spans the Aswan road at z=3000 (
 
 ## v242 Nile strip beside the Aswan road (shipped)
 Aswan traffic needed no work: the Aswan road is already a highway entry, so the existing highway traffic loop puts 288 cars on it (checked in a browser probe). Instead v242 adds a Nile strip east of the road (x 112..190, z 3050..3950): a water plane, a low bank, and five felucca-style sailboats in one merged mesh (hwyasw242water, hwyasw242boats, +2 draw calls). Visual only, outside every drivable rect. Drive bot 9/9, 0 wedges. Limit: the water is dark at night and the chase camera sees it only as a strip, so the boats are hard to see from the road.
+
+## v243 Aswan town blocks (shipped)
+Sandstone-toned blocks with roof slabs and some roof boxes flank the Aswan road at z 3460..3890 (west x about -20..30, east x 91..102), one merged mesh (hwyasw243city, +1 draw call). Visual only, outside every drivable rect, and the Nile bank stays clear of the east row. Limits: they are plain boxes with no windows, and there are no side streets yet. Release incident note: none. First release made with the branch rule (final names on a release branch, fresh clone cmp, one merge).
