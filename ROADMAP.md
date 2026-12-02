@@ -68,6 +68,7 @@ Reading of Fares's note (Dec 1, 1:20 PM): "make it work on all ships, plan up to
 - [done] v256 Cruise boat model at both docks
 - [done] v257 Luxor corniche (also moved the Luxor quay boat out of the town blocks)
 - [done] v258 Luxor sandstone market stalls
+- [done] v259 Date palms along the Aswan road
 - v234 Ship wake on the water
 - v235 Ship horn sound near the Canal
 - v236 City names on the minimap
