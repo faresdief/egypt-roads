@@ -84,6 +84,7 @@ Reading of Fares's note (Dec 1, 1:20 PM): "make it work on all ships, plan up to
 - [done] v272 damage readout turns amber from 25% and red from 60%
 - [done] v273 fuel readout turns amber below 40% (red below 20% as before)
 - [done] v274 receipt shows the trip distance in km
+- [done] v275 receipt shows the trip time (m:ss)
 - v234 Ship wake on the water
 - v235 Ship horn sound near the Canal
 - v236 City names on the minimap
