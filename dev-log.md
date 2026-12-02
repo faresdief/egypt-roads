@@ -650,3 +650,7 @@ Back-to-back 5-star trips now pay a bonus shown as a new receipt row "سلسلة
 
 ## v269 - daily bonus (theme 5 economy)
 First time you enter free roam each calendar day you get 40 EGP and a popup "مكافأة اليوم: +40 جنيه". Coming back the next day in a row adds 20 per day, up to 6 extra days (max 160). Missing a day resets it to 40. State is d.dayK (today's date key) and d.dst (days in a row), saved with the other roam data, so old saves just get the first bonus. Checked with a script: first call 40, second call same day 0, next-day call 60 and dst 1; the popup text was read from the DOM and shot at 390px with the popup fade animation frozen (the headless browser is too slow to catch it live). Limit: it uses the device's local date, so changing the phone clock can claim it again. No new objects or draw calls.
+
+
+## v270 - lifetime stats on the taxi menu card (theme 5)
+The "مدينة التاكسي" card in the menu now also shows total distance driven on jobs ("مسافة: 27.5 كم") and the best trip fare ("أحسن مشوار: 327 جنيه") once you have done at least one ride. Both numbers already existed in the save (d.km, d.best); this only prints them in the existing info line. Checked at 390px with a scripted save (14 rides, 27.46 km, best 327): the line wraps to four lines in the card and nothing overflows. No new objects or draw calls. Limit: d.km only counts distance from finished jobs.
