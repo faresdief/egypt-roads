@@ -565,3 +565,6 @@ Aswan traffic needed no work: the Aswan road is already a highway entry, so the 
 
 ## v243 Aswan town blocks (shipped)
 Sandstone-toned blocks with roof slabs and some roof boxes flank the Aswan road at z 3460..3890 (west x about -20..30, east x 91..102), one merged mesh (hwyasw243city, +1 draw call). Visual only, outside every drivable rect, and the Nile bank stays clear of the east row. Limits: they are plain boxes with no windows, and there are no side streets yet. Release incident note: none. First release made with the branch rule (final names on a release branch, fresh clone cmp, one merge).
+
+## v244 High Dam landmark (shipped)
+A wide concrete embankment with a top deck, five lit-tip pylons and a row of spillway blocks closes the south end of the Nile strip (x 108..192, z 3950..3984). One merged mesh (hwyasw244dam, +1 draw call). Visual only, outside every drivable rect. It is a stylised landmark, not a scale model. Release incident note: none.
