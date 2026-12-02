@@ -628,6 +628,17 @@ class Roam{
       for(let q=0;q<3;q++)SB(.8,.5,.8,x-1.3+q*1.3,1.95,z,GD[(a+q)%4])}
      const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));g.setAttribute('normal',new T.BufferAttribute(new Float32Array(N),3));g.setAttribute('color',new T.BufferAttribute(new Float32Array(C),3));
      const cm3=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.8,metalness:.05,emissive:col(0x16130c),emissiveIntensity:.55}));cm3.name='hwylx258market';sc3.add(cm3)}
+    // v259: date palms along both shoulders of the Aswan road (x 31 and 89, z 2720..5440, skipping the gate, the two roadside signs and the fuel station), seeded, one merged mesh (trunk boxes + 6 drooping fronds each), visual only, outside every drivable rect
+    {const P=[],N=[],C=[],M4=new T.Matrix4(),M5=new T.Matrix4(),pr=mul32(259);
+     const PB=(w,h,d,x,y,z,c,pitch,yaw)=>{const g=new T.BoxGeometry(w,h,d).toNonIndexed();if(pitch)g.applyMatrix4(M4.makeRotationZ(pitch));if(yaw)g.applyMatrix4(M5.makeRotationY(yaw));g.translate(x,y,z);const pa=g.attributes.position,na=g.attributes.normal;for(let q=0;q<pa.count;q++){P.push(pa.getX(q),pa.getY(q),pa.getZ(q));N.push(na.getX(q),na.getY(q),na.getZ(q));C.push(c[0],c[1],c[2])}};
+     const TR=[.42,.3,.18],FR=[[.16,.42,.16],[.2,.5,.18],[.14,.36,.14]],step=this.low?54:34;
+     const skip=z=>(z>4780&&z<4830)||(z>4975&&z<5025)||(z>5200&&z<5310);
+     for(let z=2720;z<5440;z+=step)for(const sd of[-1,1]){const zz=z+(pr()-.5)*10,x=(sd<0?31:89)+(pr()-.5)*2,h=6+pr()*2.2,ya=pr()*6.28,fc=FR[Math.floor(pr()*3)];if(skip(zz)){continue}
+      PB(.7,h*.55,.7,x,h*.275,zz,TR);PB(.5,h*.5,.5,x,h*.55+h*.225,zz,TR);
+      for(let f=0;f<6;f++){const a=ya+f*1.047,L=3.4;PB(L,.1,.8,x+Math.cos(a)*L*.46,h+.05,zz+Math.sin(a)*L*.46,fc,-.45,-a)}
+      PB(.9,.9,.9,x,h-.1,zz,[.35,.22,.1])}
+     const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));g.setAttribute('normal',new T.BufferAttribute(new Float32Array(N),3));g.setAttribute('color',new T.BufferAttribute(new Float32Array(C),3));
+     const pm=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.85,metalness:0,side:T.DoubleSide,emissive:col(0x0e1608),emissiveIntensity:.5}));pm.name='hwyasw259palms';sc3.add(pm)}
     const LH=[],perH=this.low?10:this.coarse?16:24,rnh=mul32(147);HW.forEach((h,hi)=>{const L=h.hi-h.lo;for(let k=0;k<12;k++){const ob=k<6,l=(ob?1:-1)*(3.85+3.7*(k%6)),v=(ob?h.out:-h.out)*(24+(k%6)*1.6+(ob?0:1)),sp=L/perH;for(let q=0;q<perH;q++)LH.push({hi,l,a0:h.lo+q*sp+(rnh()-.5)*sp*.3,v,c:rnh()})}});
     const imH=new T.InstancedMesh(this.rcG,this.rcM,LH.length);LH.forEach((c,n)=>imH.setColorAt(n,new T.Color().setRGB(...this.rcP[Math.floor(c.c*this.rcP.length)]).convertSRGBToLinear()));imH.name='hwycars147';imH.frustumCulled=false;sc3.add(imH);this.hwI=imH;this.hwL=LH;
     this.ringD2.push([-85.5,-34.5,-3000,-764],[764,3000,34.5,85.5])}
