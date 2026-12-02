@@ -99,6 +99,7 @@ Reading of Fares's note (Dec 1, 1:20 PM): "make it work on all ships, plan up to
 - [done] v287 partial refuel: with too few coins the station sells as much fuel as you can pay for
 - [done] v288 receipt shows a "بنزين اتصرف N%" row for the fuel used during the ride
 - [done] v289 shop sheet shows an "الترقيات: N/9" summary row (engine + tyres + clutch levels)
+- [done] v290 shop sheet lists every car as owned or locked with its price (existing data only)
 - v234 Ship wake on the water
 - v235 Ship horn sound near the Canal
 - v236 City names on the minimap
