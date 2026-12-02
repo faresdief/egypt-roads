@@ -699,3 +699,7 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 ## v281 - idle mission line when all done
 - The idle job card line under "دوّر على راكب..." was blank once every daily mission was done. It now reads "مهام النهاردة خلصت ✓".
 - Built on top of v280 (needs v280 live first). Only the text in hud() changed.
+
+## v282 - receipt row for daily missions
+- The ride receipt has a last row "مهام النهاردة" with the count of finished daily missions out of the day's total (for example 2/3). It is counted after the ride's own mission progress, so a mission finished by this ride is included.
+- Only a row in the existing receipt list. The row is skipped when there is no daily list.
