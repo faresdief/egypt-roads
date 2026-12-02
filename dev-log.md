@@ -682,3 +682,7 @@ When a ride pays more than your previous best (and it is not your first ride), t
 
 ## v277 - low fuel popup
 When fuel drops under 20% a popup says the fuel is nearly out. It shows once, and re-arms after you refuel above 30%. The red fuel number and the empty-tank popup already existed. No new objects. Checked by 390px screenshot of the popup with fuel set to 19%.
+
+
+## v278 - heavy damage popup
+When damage reaches 60% a short popup says the car is in bad shape. It shows once and re-arms after damage drops under 30%. The red damage number and the workshop button already existed. No new objects. Checked by 390px screenshot with damage set to 65%.
