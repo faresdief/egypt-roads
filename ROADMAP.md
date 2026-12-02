@@ -76,6 +76,7 @@ Reading of Fares's note (Dec 1, 1:20 PM): "make it work on all ships, plan up to
 - [done] v264 Nile mist on the Aswan stretch (headlights already exist, so no headlight change)
 - [done] v265 four more car paint colours (white, turquoise, orange, maroon). Skid marks were tried and dropped: not visibly proven
 - [done] v266 new story chapter 7 "ليلة الإنقاذ" (2 rescue jobs, 500 EGP) after the legend chapter
+- [done] v267 story chapter 8 "مشوار المطار" (2 airport jobs, 700 EGP)
 - v234 Ship wake on the water
 - v235 Ship horn sound near the Canal
 - v236 City names on the minimap
