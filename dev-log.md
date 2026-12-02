@@ -674,3 +674,7 @@ The fuel percentage already turned red below 20%. It now turns amber below 40% s
 
 ## v275 - trip time on the receipt
 The receipt gets a "الوقت" row with how long the ride took (minutes:seconds), computed from the job time limit minus the time left, both already tracked. Skipped if the value is not sensible. Text only, no money change. Checked by 390px screenshot of a finished ride.
+
+
+## v276 - new best fare flag on the receipt
+When a ride pays more than your previous best (and it is not your first ride), the receipt gets an extra row "أحسن مشوار - رقم جديد!". Uses the best-fare value already saved and shown on the menu card. Text only, no money change. Checked by 390px screenshot.
