@@ -707,3 +707,7 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 ## v283 - mission progress popup
 - When a ride moves a counted daily mission (rides, clean rides, 5-star rides, deliveries) forward but does not finish it, a popup "مهمة النهاردة 2/4" appears 1.5 s after the receipt. Money missions (earn) and others stay silent to avoid popup spam.
 - Finished missions keep the existing reward popup.
+
+## v284 - missions sheet count
+- The "مهام النهاردة" heading in the missions sheet (the "مهام" button) now ends with the count of finished missions, for example "مهام النهاردة (2/3)".
+- Text of one heading only.
