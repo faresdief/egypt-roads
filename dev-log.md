@@ -593,3 +593,6 @@ Fares asked for 6 km. The Aswan road now runs z 2698..6000 (was 4000), so Cairo 
 
 ## v252 Aswan gate sign text (shipped)
 The green band on the Aswan welcome gate (z 5000) had no text. It now reads "مرحباً بكم في أسوان | Welcome to Aswan" on both faces: one canvas texture, two flat planes (hwyasw252text) just in front of the band, outside the drivable strip. +1 or 2 draw calls. Luxor's gate and sign already had text since v234. Tests: drive bot 9/9 0 wedges, suite 34/34 with draw calls 253-279. The same release adds the v252 to v300 roadmap proposals to ROADMAP.md (docs only). Limit: the text is one line, and at night it relies on the emissive boost to stay readable.
+
+## v253 Windows on the Aswan town blocks (shipped)
+Every Aswan block now has rows of windows on its road-facing wall: dark glass with about one in five lit warm yellow. One merged mesh of thin boxes (hwyasw253win, translated +2000 in z like the blocks), 0.16 m deep, outside every drivable rect. About +1 draw call. The v243 block mesh is unchanged (it only records the building sizes). Tests: drive bot 9/9 0 wedges, suite 34/34 on the rerun, draw calls 253-279 (the first run spiked on stages 1-2 to 350/385 under load, the usual noise; the clean rerun matched v252). Limit: only the road-facing wall has windows, side and back walls stay plain.
