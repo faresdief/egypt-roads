@@ -634,3 +634,7 @@ Checked headlights first: the player car already has a SpotLight (intensity 3.5,
 
 ## v265 - four more paint colours (theme 3)
 Tried tyre skid marks first (a ring buffer of quads under the wheels while sliding). The buffer filled at the right world coordinates, but I could not show them clearly on the dark night road at 390px, so that code was dropped and not shipped. Shipped instead: the garage paint list gets four colours (white, turquoise, orange, maroon), 10 swatches in total, same 250 EGP price. It is four entries in the existing PAINTS array, so no new objects and no draw calls. The shop panel wraps the swatches onto two rows and fits at 390px. Tests: chain probe 0 to 3, drive bot 9/9, 0 wedges; suite in the report.
+
+
+## v266 - story chapter 7, Rescue Night (theme 4)
+Tried tyre smoke in free roam first (sprites emit, but not readable at 390px on the night road, and up to 48 sprite draw calls while sliding), so it was dropped and not shipped. Shipped instead: one new entry at the end of the CH chapter list, "ليلة الإنقاذ": two rescue jobs (the existing rescue kind), 500 EGP, no car reward. It is appended after the legend chapter, so nobody's saved chapter number shifts; players who had finished all six chapters now get chapter 7 and the HUD shows it as "الفصل 7". No new objects or draw calls. Note: the all-chapters achievement checks ch>=CH.length, so it unlocks after chapter 7 for players who hadn't claimed it yet. Tests: chain probe, drive bot, suite in the report.
