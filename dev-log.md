@@ -670,3 +670,7 @@ The fuel percentage already turned red below 20%. It now turns amber below 40% s
 
 ## v274 - trip distance on the receipt
 (Brake lights were my first idea for this slot but they already exist in world.js, so I dropped that and made no change for it.) The receipt now has a "المسافة" row with the trip length in km, one decimal, taken from the job distance already used for the fare. Text only, no money change, no new objects. Checked by 390px screenshot of a finished ride.
+
+
+## v275 - trip time on the receipt
+The receipt gets a "الوقت" row with how long the ride took (minutes:seconds), computed from the job time limit minus the time left, both already tracked. Skipped if the value is not sensible. Text only, no money change. Checked by 390px screenshot of a finished ride.
