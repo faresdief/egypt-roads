@@ -678,3 +678,7 @@ The receipt gets a "الوقت" row with how long the ride took (minutes:seconds
 
 ## v276 - new best fare flag on the receipt
 When a ride pays more than your previous best (and it is not your first ride), the receipt gets an extra row "أحسن مشوار - رقم جديد!". Uses the best-fare value already saved and shown on the menu card. Text only, no money change. Checked by 390px screenshot.
+
+
+## v277 - low fuel popup
+When fuel drops under 20% a popup says the fuel is nearly out. It shows once, and re-arms after you refuel above 30%. The red fuel number and the empty-tank popup already existed. No new objects. Checked by 390px screenshot of the popup with fuel set to 19%.
