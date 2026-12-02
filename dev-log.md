@@ -695,3 +695,7 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 - When the last of the day's missions is completed, a one-time bonus of 300 coins is paid and the popup "كل المهام خلصت! +300 ج" appears about 1.8 s after the last mission popup. The flag is stored in the day record (day.all), so it pays once per day.
 - Probe (probe405): 3 missions of the day completed; coins went 60 to 910 (550 mission rewards + 300 bonus); the bonus did not repeat on extra progress. Screenshot at 390px checked.
 - Limit: the day record is created per device date, so a new date gives a new list and a new bonus. Nothing else changed.
+
+## v281 - idle mission line when all done
+- The idle job card line under "دوّر على راكب..." was blank once every daily mission was done. It now reads "مهام النهاردة خلصت ✓".
+- Built on top of v280 (needs v280 live first). Only the text in hud() changed.
