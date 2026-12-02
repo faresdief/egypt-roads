@@ -747,3 +747,7 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 - Engine pitch following speed already exists (audio.update), so the planned v291 item was skipped and the horn variants (planned v292) shipped as v291.
 - horn() picks two notes, length and wave by audio.prof. The default car (verna) keeps the old sound. Audio only, no files, no look change.
 - probe417 printed the horn spec per car id and the fallback. Not audible in headless Chrome, so the check is the spec values only.
+
+## v292 ship horn
+- fuelStep checks the distance to the three Nile ships and calls audio.shipHorn (two low sawtooth tones, 1.4 s) within 150 m, then waits 25 s. Audio only.
+- probe418 called fuelStep directly (headless game time barely advances): near gives horn 1, repeat inside cooldown still 1, far none, after cooldown 2. Not audible in headless, so state counters only.
