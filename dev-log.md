@@ -568,3 +568,6 @@ Sandstone-toned blocks with roof slabs and some roof boxes flank the Aswan road 
 
 ## v244 High Dam landmark (shipped)
 A wide concrete embankment with a top deck, five lit-tip pylons and a row of spillway blocks closes the south end of the Nile strip (x 108..192, z 3950..3984). One merged mesh (hwyasw244dam, +1 draw call). Visual only, outside every drivable rect. It is a stylised landmark, not a scale model. Release incident note: none.
+
+## v245 Aswan taxi jobs (shipped)
+Jobs picked while on the Aswan road (x 30..90, z 2705..4000) now use Aswan pickup and drop-off points (asPts: seven spots on the road, z 2800..3930) instead of the random city points that do not exist out there. Tour jobs use two Aswan stops: the gate (60, 3040) and the High Dam (60, 3940). No new geometry, no draw call change. Tested with a bot on the Aswan road: 6/6 tours and 6/6 normal fares completed, 0 wedges. Limit: the stops are on the road axis, not side streets (there are none yet). The probe's built-in Luxor-region check does not apply here, so I ignored its "bad" list. Release incident note: none.
