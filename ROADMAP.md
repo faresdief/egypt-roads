@@ -89,6 +89,7 @@ Reading of Fares's note (Dec 1, 1:20 PM): "make it work on all ships, plan up to
 - [done] v277 low fuel popup when fuel drops under 20%
 - [done] v278 heavy damage popup when damage reaches 60%
 - [done] v279 new top speed popup
+- [done] v280 bonus when all daily missions are done (+300 coins and a popup)
 - v234 Ship wake on the water
 - v235 Ship horn sound near the Canal
 - v236 City names on the minimap
