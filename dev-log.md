@@ -642,3 +642,7 @@ Tried tyre smoke in free roam first (sprites emit, but not readable at 390px on 
 
 ## v267 - story chapter 8, Airport Run (theme 4)
 One more entry appended to the CH chapter list after chapter 7: "مشوار المطار", two airport jobs (the existing airport kind, long trip and big fare), 700 EGP, no car reward. Appended at the end so no saved chapter number shifts. No new objects or draw calls. Tests: chain probe, drive bot, suite in the report.
+
+
+## v268 - five-star streak bonus (theme 5 economy)
+Back-to-back 5-star trips now pay a bonus shown as a new receipt row "سلسلة N رحلات ٥ نجوم": +10% of the base fare for each 5-star trip in a row after the first, capped at +30%. The streak count (d.cs, saved with the other roam data) resets to 0 on any trip under 5 stars. Earlier saves have no d.cs and count as 0. The bonus is added to the total and the XP. Checked with a scripted finish(): streak 3, base 238, tip 41, bonus 48, total 327 shown on the receipt at 390px. No new objects or draw calls. Limit: only the receipt is checked here, not a full play session; deliveries (5 stars when on time) count too.
