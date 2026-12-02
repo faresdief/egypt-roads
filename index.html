@@ -1417,10 +1417,16 @@ const g2=new T.BufferGeometry();g2.setAttribute('position',new T.BufferAttribute
 const bm=new T.Mesh(g2,new T.MeshStandardMaterial({vertexColors:true,roughness:.9,metalness:0,emissive:col(0x14120c),emissiveIntensity:.5}));bm.name='hwyasw242boats';bm.position.z=2000;sc3.add(bm)}
 // v243: Aswan town blocks flanking the road at z 3450..3900 (west x -20..30, east x 91..102); visual only, outside every drivable rect, one merged mesh
 {const P=[],N=[],C=[],SB=(w,h,d,x,y,z,c)=>{const g=new T.BoxGeometry(w,h,d).toNonIndexed();g.translate(x,y,z);const pa=g.attributes.position,na=g.attributes.normal;for(let q=0;q<pa.count;q++){P.push(pa.getX(q),pa.getY(q),pa.getZ(q));N.push(na.getX(q),na.getY(q),na.getZ(q));C.push(c[0],c[1],c[2])}};
-const rr=mul32(243),PAL=[[.72,.55,.4],[.78,.66,.5],[.62,.42,.3],[.8,.72,.6],[.55,.4,.3]];
-for(let z=3460;z<=3890;z+=22)for(const side of[-1,1]){const w=side<0?14+rr()*10:7+rr()*3,h=8+rr()*16,d=14+rr()*5,x=side<0?30-w/2-rr()*30:101-w/2,c=PAL[Math.floor(rr()*5)];SB(w,h,d,x,h/2,z,c);SB(w+.6,.8,d+.6,x,h+.4,z,[.45,.35,.27]);if(rr()<.5)SB(w*.5,3,d*.5,x,h+2.3,z,[.6,.5,.38])}
+const BL=[],rr=mul32(243),PAL=[[.72,.55,.4],[.78,.66,.5],[.62,.42,.3],[.8,.72,.6],[.55,.4,.3]];
+for(let z=3460;z<=3890;z+=22)for(const side of[-1,1]){const w=side<0?14+rr()*10:7+rr()*3,h=8+rr()*16,d=14+rr()*5,x=side<0?30-w/2-rr()*30:101-w/2,c=PAL[Math.floor(rr()*5)];SB(w,h,d,x,h/2,z,c);BL.push([x,w,h,d,z,side]);SB(w+.6,.8,d+.6,x,h+.4,z,[.45,.35,.27]);if(rr()<.5)SB(w*.5,3,d*.5,x,h+2.3,z,[.6,.5,.38])}
 const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));g.setAttribute('normal',new T.BufferAttribute(new Float32Array(N),3));g.setAttribute('color',new T.BufferAttribute(new Float32Array(C),3));
-const cm=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.9,metalness:0,emissive:col(0x1a150e),emissiveIntensity:.55}));cm.name='hwyasw243city';cm.position.z=2000;sc3.add(cm)}
+const cm=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.9,metalness:0,emissive:col(0x1a150e),emissiveIntensity:.55}));cm.name='hwyasw243city';cm.position.z=2000;sc3.add(cm);
+// v253: windows on the road-facing wall of every Aswan block, one merged mesh of thin boxes (own seeded RNG, dark glass with a few lit windows)
+{P.length=0;N.length=0;C.length=0;const wr=mul32(253);
+for(const[bx,bw,bh,bd,bz,sd]of BL){const fx=sd<0?bx+bw/2+.08:bx-bw/2-.08,cols=Math.max(2,Math.floor((bd-3)/3.2)),rows=Math.max(1,Math.floor((bh-3)/3.4));
+for(let ci=0;ci<cols;ci++)for(let ri=0;ri<rows;ri++){const wz=bz-(cols-1)*1.6+ci*3.2,wy=3.2+ri*3.4,lit=wr()<.22;SB(.16,1.7,1.5,fx,wy,wz,lit?[1,.82,.42]:[.1,.15,.22])}}
+const wg=new T.BufferGeometry();wg.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));wg.setAttribute('normal',new T.BufferAttribute(new Float32Array(N),3));wg.setAttribute('color',new T.BufferAttribute(new Float32Array(C),3));
+const wm2=new T.Mesh(wg,new T.MeshStandardMaterial({vertexColors:true,roughness:.5,metalness:.1,emissive:col(0x1a1608),emissiveIntensity:.6}));wm2.name='hwyasw253win';wm2.position.z=2000;sc3.add(wm2)}}
 // v244: High Dam landmark closing the Nile strip at its south end (x 108..192, z 3950..3984): a wide embankment with a top deck and pylons; visual only, outside every drivable rect, one merged mesh
 {const P=[],N=[],C=[],SB=(w,h,d,x,y,z,c)=>{const g=new T.BoxGeometry(w,h,d).toNonIndexed();g.translate(x,y,z);const pa=g.attributes.position,na=g.attributes.normal;for(let q=0;q<pa.count;q++){P.push(pa.getX(q),pa.getY(q),pa.getZ(q));N.push(na.getX(q),na.getY(q),na.getZ(q));C.push(c[0],c[1],c[2])}};
 const CN=[.6,.58,.54],CD=[.42,.4,.37],LT=[1,.85,.5];
