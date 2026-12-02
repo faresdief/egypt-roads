@@ -94,6 +94,7 @@ Reading of Fares's note (Dec 1, 1:20 PM): "make it work on all ships, plan up to
 - [done] v282 receipt row for daily missions done
 - [done] v283 popup with mission progress after a ride (for example 2/4)
 - [done] v284 missions sheet heading shows how many missions are done (2/3)
+- [done] v285 job card shows the estimated fare (~65 ج) during pickup and ride
 - v234 Ship wake on the water
 - v235 Ship horn sound near the Canal
 - v236 City names on the minimap

@@ -711,3 +711,8 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 ## v284 - missions sheet count
 - The "مهام النهاردة" heading in the missions sheet (the "مهام" button) now ends with the count of finished missions, for example "مهام النهاردة (2/3)".
 - Text of one heading only.
+
+## v285 - job card fare estimate
+- The job card top line now shows the estimated base fare while a job is active, for example "مشوار ~65 ج", in both pickup and ride stages.
+- The estimate uses the same formula as the receipt base: (25 + distance x 0.085) x kind multiplier, with surge x1.5. Tips and bonuses are not included, hence "~".
+- Verified against probe: dist 468.7 m gave ~65 ج, matching the receipt formula.
