@@ -751,3 +751,8 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 ## v292 ship horn
 - fuelStep checks the distance to the three Nile ships and calls audio.shipHorn (two low sawtooth tones, 1.4 s) within 150 m, then waits 25 s. Audio only.
 - probe418 called fuelStep directly (headless game time barely advances): near gives horn 1, repeat inside cooldown still 1, far none, after cooldown 2. Not audible in headless, so state counters only.
+
+## v293 offline notice in the menu
+- Plan items v294 (low-quality toggle: menu option oLow and quality.js already exist) and v295 (game pauses on visibilitychange already) were skipped. The v296 item (offline notice) shipped as v293.
+- S.offNote(on) appends " · شغّالة بدون نت" to the menu subtitle. It is called on load and on controllerchange only when a service worker controls the page (https). The service worker caches index.html, manifest, icon and three.js, so the claim is true for the shell.
+- probe420: text on, on again (no double append), off. Screenshot at 390px with the note forced on shows one line. On localhost there is no service worker, so the note stays off there.
