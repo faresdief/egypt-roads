@@ -71,6 +71,7 @@ Reading of Fares's note (Dec 1, 1:20 PM): "make it work on all ships, plan up to
 - [done] v259 Date palms along the Aswan road
 - [done] v260 Nubian village west of the Aswan road
 - [done] v261 Train station prop
+- [done] v262 Station name sign (theme 1 wrap-up)
 - v234 Ship wake on the water
 - v235 Ship horn sound near the Canal
 - v236 City names on the minimap
