@@ -257,5 +257,8 @@ class Game{
  x.fillStyle='#FF8A1F';x.save();x.translate(X(this.pl),Z(this.pl));x.rotate(Math.PI-this.pl.h);
  x.beginPath();x.moveTo(0,-5);x.lineTo(3.4,4);x.lineTo(-3.4,4);x.closePath();x.fill();x.restore()}
 }
-window.addEventListener('DOMContentLoaded',()=>{S.game=new Game()});S.Game=Game;S.PRICE=PRICE;})(window.SS);
+window.addEventListener('DOMContentLoaded',()=>{S.game=new Game()});S.Game=Game;S.PRICE=PRICE;
+S.offNote=on=>{const sb=document.querySelector('#menu .sub');if(!sb)return;if(!sb.dataset.t)sb.dataset.t=sb.textContent;sb.textContent=sb.dataset.t+(on?' · شغّالة بدون نت':'')};
+if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',()=>{const mk=()=>S.offNote(!!navigator.serviceWorker.controller);mk();navigator.serviceWorker.addEventListener('controllerchange',mk)});
+})(window.SS);
 if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
