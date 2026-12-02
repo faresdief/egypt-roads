@@ -756,3 +756,7 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 - Plan items v294 (low-quality toggle: menu option oLow and quality.js already exist) and v295 (game pauses on visibilitychange already) were skipped. The v296 item (offline notice) shipped as v293.
 - S.offNote(on) appends " · شغّالة بدون نت" to the menu subtitle. It is called on load and on controllerchange only when a service worker controls the page (https). The service worker caches index.html, manifest, icon and three.js, so the claim is true for the shell.
 - probe420: text on, on again (no double append), off. Screenshot at 390px with the note forced on shows one line. On localhost there is no service worker, so the note stays off there.
+
+## v294 loading text on the start button
+- No loading text existed. rmGo now shows "بيحمّل المدينة..." and waits 60 ms so the text paints before start() blocks, then restores the old label. A second tap during that time is ignored.
+- probe422: label changes on click, second click ignored, state reaches ROAM, label restored. A screenshot of the loading text could not be taken because start() blocks the page, so none is attached.
