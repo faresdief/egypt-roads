@@ -1,4 +1,4 @@
-# Egypt Roads roadmap, v204 to v250
+# Egypt Roads roadmap, v204 to v300
 
 Rules for every version: free tools only, one visible change per version, a 390px screenshot, draw calls under 330, no walls on entrances or exits, the car is never auto-steered, no-stuck first, honest limits, and never touch the real-map mode (cancelled) or .github/workflows.
 Status is updated in dev-log.md. The plan can change when Fares asks.
@@ -61,6 +61,7 @@ Reading of Fares's note (Dec 1, 1:20 PM): "make it work on all ships, plan up to
 - [done] v249 Upper Egypt mission chain
 - [done] v250 Regression and wrap-up summary (see dev-log.md)
 - [done] v251 Aswan road lengthened to Cairo-Aswan about 6 km
+- [done] v252 Aswan gate sign text
 - v234 Ship wake on the water
 - v235 Ship horn sound near the Canal
 - v236 City names on the minimap
@@ -93,3 +94,16 @@ Order is mine, one visible change per version. Version numbers shift the wrap-up
 
 ## Not planned
 Real-map mode (cancelled), anything paid, changes to the look of existing designs beyond a requested feature.
+
+## Phase 6: v252 to v300 proposals (written Dec 2 at Fares' request, not yet approved)
+Order inside each theme is a plan, not a promise. One visible change per version. Draw-call cost is noted where a theme can add some. Each version still needs the drive bot (0 wedges), the suite (under 330 draw calls) and a 390px screenshot.
+
+1. Luxor and Aswan polish (v252 to v262). The player gets cities that read as real places. Order: v252 gate sign text (done), v253 windows on the town blocks, v254 Aswan side streets, v255 sign post clipping fix, v256 cruise boat model, then v257 to v262: a Luxor corniche, a sandstone market, palm trees along the road, a Nubian village stop, a train station prop. Cost: windows and trees must be merged or instanced, about +1 draw call each. Risk: side streets need new drivable rects (ringD2 and psIn) and can create stuck spots, so they get a wedge test first.
+2. Day, night and weather (v263 to v270). Better sunrise and sunset colours, headlights that matter at night, stars over the desert, dust and rain on the long roads, wet-road shine. Cost: low if done with shader tweaks and instancing; rain particles already exist. Risk: night visibility on small screens.
+3. Cars and driving feel (v271 to v278). More car models and paint colours, a clearer handling difference between cars, a tow service when stuck, tire marks. Cost: each car model is a few draw calls and file size. Risk: handling changes can ruin the feel, so only changes proven better on the jerky touch bot ship.
+4. Jobs and missions (v279 to v285). A second mission chain per city (Cairo, Port Said, Luxor, Aswan), long-haul fares between cities, timed deliveries, daily and weekly goals. Cost: logic only, no draw calls. Risk: old saves with existing counters can credit steps early.
+5. Economy and upgrades (v286 to v290). Car upgrades with visible effects, a garage with a few owned cars, fuel price changes by city, a coin sink so rewards stay meaningful. Cost: logic only. Risk: balance, because rewards already grew a lot in v248 to v251.
+6. Sound (v291 to v293). Engine sound that follows speed, city ambience per area, a cruise boat horn. Cost: audio only, but file size matters on mobile data. Risk: browsers need a tap before sound starts.
+7. Performance and mobile (v294 to v297). A quality check on weak phones, smaller textures, lower load time, offline play through the service worker. Cost: reduces draw calls. Risk: lowering quality changes the look, so it stays optional.
+8. More places (v298 to v300). One new small stop on the map, for example Alexandria's corniche or a Sinai rest stop, and the final wrap-up and regression release at v300. Cost: about +1 to +3 draw calls per stop. Risk: every new road needs the same no-wall, no-stuck checks as Luxor and Aswan.
+Real-map mode stays cancelled.
