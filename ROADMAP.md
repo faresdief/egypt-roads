@@ -50,6 +50,7 @@ Reading of Fares's note (Dec 1, 1:20 PM): "make it work on all ships, plan up to
 - [done] v238 Luxor fuel station
 - [done] v239 Karnak-style landmark in Luxor with tour jobs (tour kind now allowed in Luxor)
 - [done] v240 Aswan road stub south from Luxor
+- [done] v241 Aswan gate and signs
 - v234 Ship wake on the water
 - v235 Ship horn sound near the Canal
 - v236 City names on the minimap

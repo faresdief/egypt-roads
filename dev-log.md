@@ -556,3 +556,6 @@ Karnak-style column hall on the open ground east of the east side street (x 194.
 
 ## v240 Aswan road stub (shipped)
 The Luxor main street now continues south into a road toward Aswan: flat 50 m road plane at x=60, z 2698..4000 (hwyasw240road, +1 draw call, same lane texture as the Luxor highway, no ramp since the city streets are at ground level and hY is already 0 past z 895.5). New ringD2 rect [34.5, 85.5, 2690, 4000] overlaps the main street rect; psIn needed no change (its x 33..87 z>789 clause has no upper z bound). hwy entry for the minimap. No traffic, signs or city yet (v241+). Probe361 drive bot from Luxor (60, 2300) to the far end (60, 3980) and back: 9/9 waypoints, 0 recoveries, 0 wedges. Suite 34/34 (draw calls 253 to 277). Next: Aswan gate/signs, then traffic, then the Aswan city grid with the Nile corniche.
+
+## v241 Aswan gate and signs (shipped)
+A sandstone welcome arch with a green sign band spans the Aswan road at z=3000 (pillars at x=31 and x=89, outside the drivable strip; beam 9 m up), plus two roadside signs at z=2800 and z=3300. One merged mesh (hwyasw241gate), +1 draw call. Drive bot 9/9, 0 wedges, passes under the arch. Suite 34/34, draw calls 253-277. Limit: the sign band has no text yet.

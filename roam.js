@@ -550,6 +550,14 @@ class Roam{
      for(let q=0;q<pa.count;q++)ua.setXY(q,(pa.getX(q)-AX)/50+.5,1-(pa.getZ(q)-AZ0)/AL);
      const sr=new T.Mesh(g,asph(hwTex,1,AL/20));sr.name='hwyasw240road';sc3.add(sr);
      this.hwy.push({ax:'z',lc:AX,lo:AZ0,hi:AZ1,out:1,r:2,w:4,lux:1});this.ringD2.push([AX-25.5,AX+25.5,AZ0-8,AZ1])}
+    // v241: Aswan welcome gate over the road at z=3000 (pillars outside the drivable strip, beam 9 m up) + two roadside signs; one merged mesh
+    {const P=[],N=[],C=[],SB=(w,h,d,x,y,z,c)=>{const g=new T.BoxGeometry(w,h,d).toNonIndexed();g.translate(x,y,z);const pa=g.attributes.position,na=g.attributes.normal;for(let q=0;q<pa.count;q++){P.push(pa.getX(q),pa.getY(q),pa.getZ(q));N.push(na.getX(q),na.getY(q),na.getZ(q));C.push(c[0],c[1],c[2])}};
+     const SA=[.78,.66,.46],SD=[.45,.34,.22],GR=[.1,.45,.3],WH=[.95,.93,.85],GZ=3000;
+     for(const dx of[-29,29]){SB(5,12,5,60+dx,6,GZ,SA);SB(6.4,1.2,6.4,60+dx,.6,GZ,SD);SB(6,1,6,60+dx,12.5,GZ,SD)}
+     SB(66,3.2,4,60,10.4,GZ,SA);SB(62,2.2,4.4,60,10.4,GZ,GR);SB(40,.7,4.6,60,10.4,GZ,WH);SB(70,.8,5,60,12.3,GZ,SD);
+     for(const [sx,sz] of[[30,2800],[90,3300]]){SB(.5,4,.5,sx,2,sz,SD);SB(7,2.4,.5,sx,4.4,sz,GR);SB(5.6,1,.6,sx,4.4,sz,WH)}
+     const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));g.setAttribute('normal',new T.BufferAttribute(new Float32Array(N),3));g.setAttribute('color',new T.BufferAttribute(new Float32Array(C),3));
+     const gm=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.9,metalness:0,emissive:col(0x14120c),emissiveIntensity:.5}));gm.name='hwyasw241gate';sc3.add(gm)}
     const LH=[],perH=this.low?10:this.coarse?16:24,rnh=mul32(147);HW.forEach((h,hi)=>{const L=h.hi-h.lo;for(let k=0;k<12;k++){const ob=k<6,l=(ob?1:-1)*(3.85+3.7*(k%6)),v=(ob?h.out:-h.out)*(24+(k%6)*1.6+(ob?0:1)),sp=L/perH;for(let q=0;q<perH;q++)LH.push({hi,l,a0:h.lo+q*sp+(rnh()-.5)*sp*.3,v,c:rnh()})}});
     const imH=new T.InstancedMesh(this.rcG,this.rcM,LH.length);LH.forEach((c,n)=>imH.setColorAt(n,new T.Color().setRGB(...this.rcP[Math.floor(c.c*this.rcP.length)]).convertSRGBToLinear()));imH.name='hwycars147';imH.frustumCulled=false;sc3.add(imH);this.hwI=imH;this.hwL=LH;
     this.ringD2.push([-85.5,-34.5,-3000,-764],[764,3000,34.5,85.5])}
