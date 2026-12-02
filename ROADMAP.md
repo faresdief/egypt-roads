@@ -81,6 +81,7 @@ Reading of Fares's note (Dec 1, 1:20 PM): "make it work on all ships, plan up to
 - [done] v269 daily login bonus: +40 EGP on the first roam entry each day, +20 more per day in a row (max 6 extra days)
 - [done] v270 taxi menu card shows total distance and best trip fare
 - [done] v271 speed readout turns amber above 115 km/h and red above 150
+- [done] v272 damage readout turns amber from 25% and red from 60%
 - v234 Ship wake on the water
 - v235 Ship horn sound near the Canal
 - v236 City names on the minimap
