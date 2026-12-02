@@ -97,6 +97,7 @@ Reading of Fares's note (Dec 1, 1:20 PM): "make it work on all ships, plan up to
 - [done] v285 job card shows the estimated fare (~65 ج) during pickup and ride
 - [done] v286 fuel price varies by region: cheaper in Luxor/Aswan (سعر الصعيد), mid in Alex/Suez/Port Said
 - [done] v287 partial refuel: with too few coins the station sells as much fuel as you can pay for
+- [done] v288 receipt shows a "بنزين اتصرف N%" row for the fuel used during the ride
 - v234 Ship wake on the water
 - v235 Ship horn sound near the Canal
 - v236 City names on the minimap
@@ -142,3 +143,86 @@ Order inside each theme is a plan, not a promise. One visible change per version
 7. Performance and mobile (v294 to v297). A quality check on weak phones, smaller textures, lower load time, offline play through the service worker. Cost: reduces draw calls. Risk: lowering quality changes the look, so it stays optional.
 8. More places (v298 to v300). One new small stop on the map, for example Alexandria's corniche or a Sinai rest stop, and the final wrap-up and regression release at v300. Cost: about +1 to +3 draw calls per stop. Risk: every new road needs the same no-wall, no-stuck checks as Luxor and Aswan.
 Real-map mode stays cancelled.
+
+## Plan v288 to v350 (written Dec 2, autonomous; Fares is busy until tomorrow afternoon)
+Routine for every version: grep first (the feature may already exist, skip and pick the next item if so), one small visible change, build.py then --check, probe371 (wi 9, wedge 0), probe372 (coins 1350), a probe for the new item, suite (draw calls under 330, rerun up to 3 times), 390px screenshot that really shows the change, release branch + fresh-clone cmp of 5 files + one merge + live check, dev-log.md section, a [done] line here, report to main.
+Rules that never change: free tools only, no .github/workflows, no look changes beyond the item, taxi flow and free-roam stable, car never auto-steered, no walls on entrances or exits, no-stuck first, real-map mode stays cancelled, no more story chapters, no tyre marks or smoke, no brake lights.
+Decision rule: when something needs Fares, pick the safe option, write it in dev-log.md under "Decisions for Fares", and ask main to raise it later. Nothing blocks on him.
+Version count: v300 is a wrap-up and regression release, v350 is the final one. Items marked (if free) are skipped when they would add draw calls over budget.
+
+Economy (v288 to v290)
+- v288 receipt shows a fuel spent line for the ride (logic only).
+- v289 shop sheet shows total upgrades owned as a small summary line.
+- v290 garage list shows which cars you own and which are locked, with price (existing data only).
+Sound (v291 to v293)
+- v291 engine pitch follows speed (WebAudio, no files).
+- v292 soft horn variants by car type.
+- v293 cruise boat horn when near the Nile ship.
+Performance and mobile (v294 to v297)
+- v294 optional low-quality toggle in the menu (pixel ratio only).
+- v295 pause rendering extras when the tab is hidden.
+- v296 service worker offline notice in the menu.
+- v297 load-time message that shows progress text.
+More places and wrap-up (v298 to v300)
+- v298 one named landmark label on the minimap (if free).
+- v299 Alexandria corniche signboard (if free).
+- v300 regression release: full suite, full probe set, release notes in dev-log.md.
+
+Driving feel and HUD (v301 to v307)
+- v301 speed unit toggle km/h or mph in the menu.
+- v302 trip meter in the HUD (km this session).
+- v303 compass letter next to the minimap.
+- v304 handbrake hint shown once on first drift.
+- v305 auto headlights when night starts (existing lights button stays).
+- v306 wiper-style rain hint popup on first rain.
+- v307 speed warning colour tuning on the speedometer.
+Jobs variety (v308 to v314)
+- v308 night-shift bonus label on the job card.
+- v309 pickup waiting timer shown on the card.
+- v310 passenger chatter lines for tours (text only).
+- v311 long-haul fare label between cities.
+- v312 job history list (last 5 rides) in the missions sheet.
+- v313 best ride of the day line in the receipt.
+- v314 delivery receipt shows items count.
+Progression (v315 to v321)
+- v315 profile card in the menu with rank and totals.
+- v316 weekly goal line (rides this week).
+- v317 rank-up popup polish.
+- v318 achievements count heading (x/N).
+- v319 lifetime stats sheet (km, rides, earnings).
+- v320 streak flame next to daily gift.
+- v321 level-up reward preview in the XP bar tooltip.
+World detail (v322 to v328)
+- v322 street name labels on the minimap for main roads.
+- v323 benches along the Nile corniche (instanced, if free).
+- v324 kiosk lights at night (emissive, no new meshes).
+- v325 flag colours on the Aswan gate.
+- v326 palm sway speed tuning.
+- v327 bridge lamp glow tweak.
+- v328 sunset sky colour tuning (colour only).
+Mobile UX and accessibility (v329 to v335)
+- v329 bigger buttons option.
+- v330 left-hand layout option.
+- v331 vibration on crash for phones that support it.
+- v332 reduced motion option (camera shake off).
+- v333 text size option for the HUD.
+- v334 steering sensitivity option.
+- v335 on-screen hint for first-time controls.
+Audio and weather polish (v336 to v342)
+- v336 rain sound level follows rain amount.
+- v337 radio station name popup on change.
+- v338 city ambience volume by area.
+- v339 collision sound by speed.
+- v340 coin sound variants for combo size.
+- v341 mute remembered between sessions.
+- v342 music volume slider.
+Quality and hardening (v343 to v349)
+- v343 error screen text if WebGL is missing.
+- v344 save-data backup and restore (local only).
+- v345 reset progress confirm dialog polish.
+- v346 old save migration check with a probe.
+- v347 stuck-recovery hint after 6 seconds without movement.
+- v348 timing log of slow frames (debug flag only).
+- v349 final draw-call audit and cleanup list.
+Final (v350)
+- v350 final regression release, release notes, and a short Fares-facing summary at the top of dev-log.md.
