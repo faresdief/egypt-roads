@@ -654,3 +654,7 @@ First time you enter free roam each calendar day you get 40 EGP and a popup "م�
 
 ## v270 - lifetime stats on the taxi menu card (theme 5)
 The "مدينة التاكسي" card in the menu now also shows total distance driven on jobs ("مسافة: 27.5 كم") and the best trip fare ("أحسن مشوار: 327 جنيه") once you have done at least one ride. Both numbers already existed in the save (d.km, d.best); this only prints them in the existing info line. Checked at 390px with a scripted save (14 rides, 27.46 km, best 327): the line wraps to four lines in the card and nothing overflows. No new objects or draw calls. Limit: d.km only counts distance from finished jobs.
+
+
+## v271 - speed readout colour (theme 3 driving feel)
+The speed number in the free-roam HUD now turns amber above 115 km/h and red above 150 km/h (the same two thresholds style as the low-fuel red), and is the normal white below. It is one style colour on the existing element, set each HUD update. Checked by script and screenshot at 390px: 72 km/h white, 130 km/h amber (screenshot shows 128), 162 km/h red. No new objects or draw calls. Limit: 115 is the same speed where the passenger already comments "too fast"; there is no real speed limit in the game.
