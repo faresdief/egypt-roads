@@ -77,6 +77,7 @@ Reading of Fares's note (Dec 1, 1:20 PM): "make it work on all ships, plan up to
 - [done] v265 four more car paint colours (white, turquoise, orange, maroon). Skid marks were tried and dropped: not visibly proven
 - [done] v266 new story chapter 7 "ليلة الإنقاذ" (2 rescue jobs, 500 EGP) after the legend chapter
 - [done] v267 story chapter 8 "مشوار المطار" (2 airport jobs, 700 EGP)
+- [done] v268 five-star streak bonus on the trip receipt (+10% per extra 5-star trip in a row, max +30%)
 - v234 Ship wake on the water
 - v235 Ship horn sound near the Canal
 - v236 City names on the minimap
