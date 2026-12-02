@@ -639,6 +639,18 @@ class Roam{
       PB(.9,.9,.9,x,h-.1,zz,[.35,.22,.1])}
      const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));g.setAttribute('normal',new T.BufferAttribute(new Float32Array(N),3));g.setAttribute('color',new T.BufferAttribute(new Float32Array(C),3));
      const pm=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.85,metalness:0,side:T.DoubleSide,emissive:col(0x0e1608),emissiveIntensity:.5}));pm.name='hwyasw259palms';sc3.add(pm)}
+    // v260: Nubian village west of the Aswan road (x -40..20, z 4020..4260): 24 low flat-roofed houses in blue, turquoise, ochre and pink with dark doors and windows facing the road, seeded layout, one merged mesh, visual only, outside every drivable rect (road edge x 34.5)
+    {const P=[],N=[],C=[],pr=mul32(260);
+     const SB=(w,h,d,x,y,z,c)=>{const g=new T.BoxGeometry(w,h,d).toNonIndexed();g.translate(x,y,z);const pa=g.attributes.position,na=g.attributes.normal;for(let q=0;q<pa.count;q++){P.push(pa.getX(q),pa.getY(q),pa.getZ(q));N.push(na.getX(q),na.getY(q),na.getZ(q));C.push(c[0],c[1],c[2])}};
+     const WL=[[.2,.5,.75],[.15,.65,.65],[.85,.65,.25],[.88,.45,.5],[.9,.85,.7],[.3,.55,.35]],RF=[.5,.4,.3],DR=[.2,.12,.08],GL=[.1,.16,.24];
+     SB(60,.1,240,-10,.15,4140,[.75,.66,.5]);
+     for(let c=0;c<3;c++)for(let r=0;r<8;r++){const w=6+pr()*3,d=6+pr()*2,h=3.2+pr()*1.3,x=-34+c*18+(pr()-.5)*3,z=4034+r*30+(pr()-.5)*6,col2=WL[Math.floor(pr()*6)],fx=x+w/2+.06;
+      SB(w,h,d,x,h/2+.1,z,col2);SB(w+.5,.35,d+.5,x,h+.28,z,RF);
+      SB(.14,2.3,1.3,fx,1.25,z,DR);SB(.14,.6,.1,fx,2.55,z,col2);
+      for(const dz of[-d/3,d/3])SB(.14,.9,.9,fx,2.4,z+dz,GL);
+      if(pr()<.4){const w2=w*.55,h2=2.6;SB(w2,h2,d*.6,x-w*.1,h+.3+h2/2,z,WL[Math.floor(pr()*6)]);SB(w2+.4,.3,d*.6+.4,x-w*.1,h+.3+h2+.15,z,RF)}}
+     const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));g.setAttribute('normal',new T.BufferAttribute(new Float32Array(N),3));g.setAttribute('color',new T.BufferAttribute(new Float32Array(C),3));
+     const vm=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.9,metalness:0,emissive:col(0x16130c),emissiveIntensity:.55}));vm.name='hwyasw260village';sc3.add(vm)}
     const LH=[],perH=this.low?10:this.coarse?16:24,rnh=mul32(147);HW.forEach((h,hi)=>{const L=h.hi-h.lo;for(let k=0;k<12;k++){const ob=k<6,l=(ob?1:-1)*(3.85+3.7*(k%6)),v=(ob?h.out:-h.out)*(24+(k%6)*1.6+(ob?0:1)),sp=L/perH;for(let q=0;q<perH;q++)LH.push({hi,l,a0:h.lo+q*sp+(rnh()-.5)*sp*.3,v,c:rnh()})}});
     const imH=new T.InstancedMesh(this.rcG,this.rcM,LH.length);LH.forEach((c,n)=>imH.setColorAt(n,new T.Color().setRGB(...this.rcP[Math.floor(c.c*this.rcP.length)]).convertSRGBToLinear()));imH.name='hwycars147';imH.frustumCulled=false;sc3.add(imH);this.hwI=imH;this.hwL=LH;
     this.ringD2.push([-85.5,-34.5,-3000,-764],[764,3000,34.5,85.5])}
