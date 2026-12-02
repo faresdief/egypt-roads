@@ -666,3 +666,7 @@ The damage percentage in the free-roam HUD turns amber from 25% and red from 60%
 
 ## v273 - fuel readout warning colour (theme 3 driving feel)
 The fuel percentage already turned red below 20%. It now turns amber below 40% so the warning comes earlier, with enough fuel left to reach a station. One style change in hud(). Checked by script and 390px screenshot: 60% white, 35% amber, 10% red. No new objects or draw calls. Limit: colour only, fuel use and prices unchanged.
+
+
+## v274 - trip distance on the receipt
+(Brake lights were my first idea for this slot but they already exist in world.js, so I dropped that and made no change for it.) The receipt now has a "المسافة" row with the trip length in km, one decimal, taken from the job distance already used for the fare. Text only, no money change, no new objects. Checked by 390px screenshot of a finished ride.
