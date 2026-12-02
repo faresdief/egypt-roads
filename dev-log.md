@@ -658,3 +658,7 @@ The "مدينة التاكسي" card in the menu now also shows total distance d
 
 ## v271 - speed readout colour (theme 3 driving feel)
 The speed number in the free-roam HUD now turns amber above 115 km/h and red above 150 km/h (the same two thresholds style as the low-fuel red), and is the normal white below. It is one style colour on the existing element, set each HUD update. Checked by script and screenshot at 390px: 72 km/h white, 130 km/h amber (screenshot shows 128), 162 km/h red. No new objects or draw calls. Limit: 115 is the same speed where the passenger already comments "too fast"; there is no real speed limit in the game.
+
+
+## v272 - damage readout colour (theme 3 driving feel)
+The damage percentage in the free-roam HUD turns amber from 25% and red from 60%, white below, so you notice before the car is too hurt (the repair button appears from 8%). One style colour on the existing element, set each HUD update. Checked by script and screenshot at 390px: 10% white, 30% amber, 70% red (screenshot shows 45% amber). No new objects or draw calls. Limit: only colour, damage and repair prices are unchanged.
