@@ -567,6 +567,12 @@ class Roam{
      for(const [bx,bz,ry] of[[135,3200,.2],[160,3420,-.15],[145,3650,.1],[175,3820,0],[128,3900,-.2]]){SB(2.4,1,9,bx,.7,bz,HU,ry);SB(.3,9,.3,bx,5,bz,HU,ry);SB(.2,7,5,bx+.4,5.5,bz,SL,ry)}
      const g2=new T.BufferGeometry();g2.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));g2.setAttribute('normal',new T.BufferAttribute(new Float32Array(N),3));g2.setAttribute('color',new T.BufferAttribute(new Float32Array(C),3));
      const bm=new T.Mesh(g2,new T.MeshStandardMaterial({vertexColors:true,roughness:.9,metalness:0,emissive:col(0x14120c),emissiveIntensity:.5}));bm.name='hwyasw242boats';sc3.add(bm)}
+    // v243: Aswan town blocks flanking the road at z 3450..3900 (west x -20..30, east x 91..102); visual only, outside every drivable rect, one merged mesh
+    {const P=[],N=[],C=[],SB=(w,h,d,x,y,z,c)=>{const g=new T.BoxGeometry(w,h,d).toNonIndexed();g.translate(x,y,z);const pa=g.attributes.position,na=g.attributes.normal;for(let q=0;q<pa.count;q++){P.push(pa.getX(q),pa.getY(q),pa.getZ(q));N.push(na.getX(q),na.getY(q),na.getZ(q));C.push(c[0],c[1],c[2])}};
+     const rr=mul32(243),PAL=[[.72,.55,.4],[.78,.66,.5],[.62,.42,.3],[.8,.72,.6],[.55,.4,.3]];
+     for(let z=3460;z<=3890;z+=22)for(const side of[-1,1]){const w=side<0?14+rr()*10:7+rr()*3,h=8+rr()*16,d=14+rr()*5,x=side<0?30-w/2-rr()*30:101-w/2,c=PAL[Math.floor(rr()*5)];SB(w,h,d,x,h/2,z,c);SB(w+.6,.8,d+.6,x,h+.4,z,[.45,.35,.27]);if(rr()<.5)SB(w*.5,3,d*.5,x,h+2.3,z,[.6,.5,.38])}
+     const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));g.setAttribute('normal',new T.BufferAttribute(new Float32Array(N),3));g.setAttribute('color',new T.BufferAttribute(new Float32Array(C),3));
+     const cm=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.9,metalness:0,emissive:col(0x1a150e),emissiveIntensity:.55}));cm.name='hwyasw243city';sc3.add(cm)}
     const LH=[],perH=this.low?10:this.coarse?16:24,rnh=mul32(147);HW.forEach((h,hi)=>{const L=h.hi-h.lo;for(let k=0;k<12;k++){const ob=k<6,l=(ob?1:-1)*(3.85+3.7*(k%6)),v=(ob?h.out:-h.out)*(24+(k%6)*1.6+(ob?0:1)),sp=L/perH;for(let q=0;q<perH;q++)LH.push({hi,l,a0:h.lo+q*sp+(rnh()-.5)*sp*.3,v,c:rnh()})}});
     const imH=new T.InstancedMesh(this.rcG,this.rcM,LH.length);LH.forEach((c,n)=>imH.setColorAt(n,new T.Color().setRGB(...this.rcP[Math.floor(c.c*this.rcP.length)]).convertSRGBToLinear()));imH.name='hwycars147';imH.frustumCulled=false;sc3.add(imH);this.hwI=imH;this.hwL=LH;
     this.ringD2.push([-85.5,-34.5,-3000,-764],[764,3000,34.5,85.5])}

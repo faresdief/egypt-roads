@@ -52,6 +52,7 @@ Reading of Fares's note (Dec 1, 1:20 PM): "make it work on all ships, plan up to
 - [done] v240 Aswan road stub south from Luxor
 - [done] v241 Aswan gate and signs
 - [done] v242 Nile strip beside the Aswan road (traffic was already present)
+- [done] v243 Aswan town blocks along the road
 - v234 Ship wake on the water
 - v235 Ship horn sound near the Canal
 - v236 City names on the minimap
