@@ -63,6 +63,7 @@ Reading of Fares's note (Dec 1, 1:20 PM): "make it work on all ships, plan up to
 - [done] v251 Aswan road lengthened to Cairo-Aswan about 6 km
 - [done] v252 Aswan gate sign text
 - [done] v253 Windows on Aswan town blocks
+- [done] v254 Aswan side streets
 - v234 Ship wake on the water
 - v235 Ship horn sound near the Canal
 - v236 City names on the minimap
