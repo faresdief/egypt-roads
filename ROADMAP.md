@@ -102,6 +102,7 @@ Reading of Fares's note (Dec 1, 1:20 PM): "make it work on all ships, plan up to
 - [done] v290 shop sheet lists every car as owned or locked with its price (existing data only)
 - [done] v291 horn sound differs per car type (v291 engine pitch already existed, so this takes its slot)
 - [done] v292 ship horn plays when you drive within 150 m of a Nile ship (25 s cooldown)
+- [done] v293 menu subtitle says "شغّالة بدون نت" once the service worker controls the page (plan v296; v294 low-quality toggle and v295 pause-on-hidden already exist)
 - v234 Ship wake on the water
 - v235 Ship horn sound near the Canal
 - v236 City names on the minimap
