@@ -662,3 +662,7 @@ The speed number in the free-roam HUD now turns amber above 115 km/h and red abo
 
 ## v272 - damage readout colour (theme 3 driving feel)
 The damage percentage in the free-roam HUD turns amber from 25% and red from 60%, white below, so you notice before the car is too hurt (the repair button appears from 8%). One style colour on the existing element, set each HUD update. Checked by script and screenshot at 390px: 10% white, 30% amber, 70% red (screenshot shows 45% amber). No new objects or draw calls. Limit: only colour, damage and repair prices are unchanged.
+
+
+## v273 - fuel readout warning colour (theme 3 driving feel)
+The fuel percentage already turned red below 20%. It now turns amber below 40% so the warning comes earlier, with enough fuel left to reach a station. One style change in hud(). Checked by script and 390px screenshot: 60% white, 35% amber, 10% red. No new objects or draw calls. Limit: colour only, fuel use and prices unchanged.
