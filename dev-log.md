@@ -583,3 +583,7 @@ The achievements list already existed (in the missions sheet), so v248 adds five
 
 ## v249 Upper Egypt mission chain (shipped)
 New mission chain "رحلة الصعيد" in the missions sheet: visit Luxor twice (+150), visit the High Dam (+200), take the Nile cruise (+300). Progress is saved in d.uc and d.ucb, checked before achievements. Tests: chain probe 0 to 3 steps, drive bot 9/9 with 0 wedges, suite 34 pass 0 fail, draw calls 253-279. Limit: old saves with earlier counters get early steps credited at once. Release made via a release branch, fresh-clone compare, then one merge.
+
+## v250 Regression and wrap-up (shipped, docs only)
+No game code changed. Re-ran on the live build (identical to er_base): chain probe 0 to 3 steps, coins 300 to 1350; drive bot 9/9 with 0 wedges on the Aswan road; suite 34 pass 0 fail, draw calls 253-279 (limit 330).
+Summary of v240-v249: Aswan and Luxor roads, High Dam, Nile cruise (50 coins, docks at (78,3560) and (78,2240)), five Aswan achievements, the "رحلة الصعيد" mission chain (+150/+200/+300). Known limits: old saves with earlier counters credit early chain steps at once; draw-call spikes on stages 1-2 (up to ~394) also happen on older builds. Release rule since v243: release branch, fresh-clone compare, one merge, never delete or rename production files on main. The v240/v241 outage came from the rename scripts, which are retired.

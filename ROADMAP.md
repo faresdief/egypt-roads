@@ -59,6 +59,7 @@ Reading of Fares's note (Dec 1, 1:20 PM): "make it work on all ships, plan up to
 - [done] v247 Nile cruise Aswan-Luxor
 - [done] v248 Aswan achievements (added to the existing list)
 - [done] v249 Upper Egypt mission chain
+- [done] v250 Regression and wrap-up summary (see dev-log.md)
 - v234 Ship wake on the water
 - v235 Ship horn sound near the Canal
 - v236 City names on the minimap
