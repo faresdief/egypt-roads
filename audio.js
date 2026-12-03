@@ -37,7 +37,7 @@ class AudioEngine{
  this.A={rain:src('highpass',3200,.5),wind:src('lowpass',500,.6),city:src('bandpass',140,.7)};
  const o=c.createOscillator();o.type='sine';o.frequency.value=4300;const l=c.createOscillator();l.frequency.value=13;const lg=c.createGain();lg.gain.value=.5;const cg=c.createGain();cg.gain.value=0;const lm=c.createGain();lm.gain.value=.5;
  l.connect(lg);lg.connect(lm.gain);o.connect(lm);lm.connect(cg);cg.connect(this.m);o.start();l.start();this.A.cri=cg}
- amb(atm,on){const c=this.ctx;if(!c)return;this.ambInit();const t=c.currentTime,A=this.A,w=on?{rain:atm==='rain'?.07:0,wind:atm==='fog'?.05:.018,city:atm==='night'?.02:.035,cri:atm==='night'?.012:0}:{rain:0,wind:0,city:0,cri:0};
+ amb(atm,on){const c=this.ctx;if(!c)return;this.ambInit();const t=c.currentTime,A=this.A,w=on?{rain:this.rainGain(),wind:atm==='fog'?.05:.018,city:atm==='night'?.02:.035,cri:atm==='night'?.012:0}:{rain:0,wind:0,city:0,cri:0};
  for(const k in w)A[k].gain.setTargetAtTime(w[k],t,.6)}
  update(pct,drift,on,thr){const c=this.ctx;if(!c)return;const t=c.currentTime;this.amb(this.atm,on);pct=Math.max(0,Math.min(1,pct||0));thr=thr||0;
  const P=PROF[this.prof]||PROF.verna;if(this._pk!==this.prof){this._pk=this.prof;for(let i=0;i<3;i++)this.eo[i].o.type=P.t[i]}
@@ -61,6 +61,7 @@ class AudioEngine{
  flash(){this.tone(2200,.12,'triangle',.08)}
  unlock(){this.tone(660,.1,'square',.07);this.tone(880,.1,'square',.07,.1);this.tone(1320,.22,'square',.07,.2)}
  music(st){const c=this.ctx;if(!c)return;if(this.mtm){clearInterval(this.mtm);this.mtm=null}if(!st)return;let i=0;const sc=st===1?[0,3,5,7,10,12,10,7]:[0,4,7,12,7,4],base=st===1?220:262,tp=st===1?'triangle':'square';this.mtm=setInterval(()=>{if(this.muted)return;const n=sc[i%sc.length];i++;this.tone(base*Math.pow(2,n/12),.24,tp,.045);if(i%2===0)this.tone(base/4,.32,'sine',.05)},290)}
+ rainGain(){if(!this.ctx||this.atm!=='rain')return 0;return .02+.08*(this.rainK||0)}
  mute(){this.muted=!this.muted;if(this.m)this.m.gain.value=this.muted?0:.55;try{localStorage.setItem('er_mute',this.muted?'1':'0')}catch(e){}return this.muted}
 }
 S.AudioEngine=AudioEngine;})(window.SS);
