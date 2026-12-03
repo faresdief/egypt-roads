@@ -1133,3 +1133,13 @@ Tests: build.py and --check pass. probe500 sets the car to 60% damage with 1000 
 Honest limits:
 - Damage is not carried across sessions in the save file, so the repair is a same-session convenience. If damage should persist between sessions, that is a separate save change.
 - Repair is all or nothing; there is no partial repair.
+
+## v363: rank preview on the level-up popup (Phase C)
+
+The level-up popup used to say "ترقية! مستوى N | +X جنيه" and nothing else. It now reads the rank you are in, how many levels are left before the next rank, and what the next level pays. For a level 5 popup that is: "ترقية! مستوى 5 - سواق شاطر | +300 جنيه | باقي 2 مستوى لرتبة أسطى الشارع | الجاي +360 جنيه". At the top rank it says so instead of counting down.
+
+Why: the rank names were already in the game and only visible in the HUD line, and the player had no idea how close the next one was. This is text only, no meshes and no draw-call cost.
+
+Tests: build.py and --check pass. probe501 sets level 4 with 719 xp, completes a fare ride, and reads the popup: the level goes to 5 and the popup carries the rank name, the two levels to the next rank and the next reward. No page errors.
+
+Honest limit: the rank ladder is 2 levels per rank, so the countdown is at most 2 and it is short by design; the real progression is the level number.
