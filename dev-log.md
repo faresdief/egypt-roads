@@ -765,3 +765,7 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 - drawMap draws a blue marker and the word "السد" at the High Dam (x60, z5940) when z>5000 and the dam is within 3R (720 m). The marker clamps to 0.8R like the pyramid marker. Canvas 2D only, no scene objects, no draw calls.
 - The text is counter-rotated so it stays upright on the rotating map. First try put the label above the marker and the circle clipped it, so it sits below.
 - probe423: teleport to z5700 and call drawMap, crop of the minimap at 4x shows marker and label. At real size (100px) the label is small.
+
+## v296 Alexandria corniche banner
+- fuelStep shows the popup "كورنيش الإسكندرية" once when the car enters the corniche strip (z -3050..-3006, x -400..300). It resets after you leave by about 30 m. Done as a popup instead of a textured sign so it adds no draw call (draws sit at 329 in the stage-1 spike, limit 330).
+- probe424: entering shows it once, staying inside does not repeat, leaving and re-entering shows it again, other places show none.
