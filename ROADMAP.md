@@ -253,3 +253,4 @@ Quality and hardening (v343 to v349)
 Final (v350)
 - v350 final regression release, release notes, and a short Fares-facing summary at the top of dev-log.md.
 - [done] v315 steering sensitivity setting (خفيف / عادي / تقيل) in the missions sheet, saved with the game; it smooths how fast the steering reaches full lock (plan v334)
+- [done] v316 left-hand layout option in the missions sheet: mirrors the steering wheel, pedals and speed dash, saved with the game, default off (plan v330)
