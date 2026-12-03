@@ -1060,3 +1060,12 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 - Mesh counts: a traffic car goes from 134 meshes to 61, the player car from 137 to 88 (the player car has more lit and vertex-coloured parts, which the merge leaves alone).
 - Limit: 308 with a car in view is under the 330 line, but the city-only view is still 338, so Phase A still has work. Also, cars are still rebuilt from scratch on every paint change and every traffic respawn, so the merge runs each time; it is cheap (about 60 buckets per car) but it is not free.
 - Tested: probe483 (mesh counts, detail list present, four wheels still referenced, no console errors), probe484 on both builds (seeded traffic, player parked next to a car, 11 frames each: 366 before, 308 after).
+
+## v358 — every ride threw at the finish line, fixed (bug introduced in v352)
+
+- v352 added the weekly-goal call inside `finish()` as `this.wkTick()(d.hist=...).unshift(...)`. The missing semicolon made the code call the *return value* of `wkTick` as a function, and `wkTick` returns nothing, so `finish()` threw a TypeError at that line on every completed ride since v352.
+- What a player saw: the fare was paid (coins and the ride counters are updated a few statements earlier), and then everything after that line never ran: no receipt, no popups, no level-up or achievement check, no mission progress, no ride history row, no job cleanup, no save of the trip. So the game paid you and then left you sitting in a job that would not close.
+- The fix is `this.wkTick();` as its own statement. Nothing else changes; the rest of `finish()` simply runs again.
+- Why it was missed: the v352 probe tested `wkTick` directly and never completed a ride through `finish()`. That gap is closed: probe490 now drives a real job through pickup, ride and finish, and it is part of the release check from here on.
+- Tested: probe490 against the v357 build reproduces the TypeError in `finish` (so the bug was live), and against this build a fare job completes cleanly: job cleared, 117 جنيه paid, ride counter 1, history row written, no console errors.
+- Honest note: this is my own regression from v352, it was live for six versions (v352 to v357), and the versions in between measured draw calls but never drove a full ride. The intercity travel-ride work that was in progress is held back for v359 so this release is only the fix.
