@@ -7,7 +7,7 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - `index.html` is generated. `python3 build.py` splices `styles.css` and the 10 module
   scripts (order is in `build.py`) into it; `python3 build.py --check` verifies it is in
   sync. Never edit `index.html` by hand.
-- Bump `CACHE` in `sw.js` on every release. Current: `er-v57`.
+- Bump `CACHE` in `sw.js` on every release. Current: `er-v315`.
 - Publish: upload `index.html` + any changed module + `sw.js` through the GitHub web
   uploader on a new branch, open the PR, merge, wait ~60 s for Pages, then verify the
   live `sw.js` cache name and that the live `index.html` matches the local build byte
@@ -861,3 +861,11 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 - The settings section in the missions sheet has a second row, "نص أكبر". On, the top-bar values go from 17px to 20px, their labels from 11px to 13px, the job title from 15px to 17px and the tool buttons to 13px text. Off is the current HUD exactly. Saved in the save file next to the bigger-buttons flag.
 - Both rows are independent, so a player can have big buttons, big text, both or neither. CSS only, no draw calls, default off.
 - probe446: with it off the level text measures 17px and the job title 15px; turning it on adds the bigtxt class, they measure 20px and 17px, the row reads "مفعّل" and the save holds txtBig=1; after a reload the HUD comes up at 20px. The bigger-buttons row is still there and untouched.
+
+## v315 — steering sensitivity
+
+- New row in the missions-sheet settings section: "حساسية الدركسون", cycling خفيف / عادي / تقيل, saved in the save file (`d.stv`), default عادي.
+- عادي keeps the old feel exactly (no filtering). خفيف ramps the steer signal in fast (rate 14/s), تقيل ramps it in slowly (4.5/s), so the car turns smoothly instead of snapping to full lock.
+- Applied in `sim()` before `p.step`, so it only filters the input, not the physics.
+- Limit: it changes how fast the steering reaches full lock, not the top speed of the steering itself; with tilt steering on, the tilt signal is filtered too.
+- Tested: probe447 (labels cycle, saved value survives a reload, ramp measured: عادي instant -1.0, تقيل -0.072 after one frame and -0.258 after four, خفيف -0.224 after one).
