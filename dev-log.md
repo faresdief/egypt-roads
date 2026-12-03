@@ -805,3 +805,7 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 - Skipped: plan v308 night-shift label (roam jobs have no night bonus, adding one would change fares), v313 best ride line (the receipt already shows "أحسن مشوار"), v314 delivery items count (deliveries have no item list; a fake count would be dishonest).
 - Old saves have no hist, so the section appears after the first ride.
 - probe430: 7 rides give 5 rows, newest first, with the right type and name.
+
+## v304 achievements count (plan v318)
+- The missions sheet heading is now "الإنجازات (x/N)" with the unlocked count and the total. Text only.
+- probe431: 0 unlocked shows 0/33, two unlocked shows 2/33.

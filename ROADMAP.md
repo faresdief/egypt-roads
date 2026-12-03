@@ -113,6 +113,7 @@ Reading of Fares's note (Dec 1, 1:20 PM): "make it work on all ships, plan up to
 - [done] v301 one-time tip "اضغط المسافة (Space) للفرملة اليدوية والدرفت" the first time you slide at speed (plan v304; keyboard only, hidden on touch; plan v305 headlights default on, v306 rain popup and v307 speed colours already exist, so skipped)
 - [done] v302 job card says "(طويل)" next to the job type when the ride is 1500 m or more (plan v311; in-city only, the airport job already says long)
 - [done] v303 missions sheet shows "آخر مشاويرك": the last 5 rides (type, passenger, fare), saved with the game (plan v312; plan v308 night bonus and v314 items count skipped: roam jobs have no night bonus or item list, v313 best-ride line already in the receipt)
+- [done] v304 achievements heading in the missions sheet shows the count, e.g. "الإنجازات (2/33)" (plan v318; text only)
 - v234 Ship wake on the water
 - v235 Ship horn sound near the Canal
 - v236 City names on the minimap
