@@ -1088,3 +1088,20 @@ Tests: build.py and --check pass. probe491 (travel job, forced kind): dist 2741,
 ## Decisions for Fares
 - Travel rides pick the nearest other city, not the farthest, so a trip stays around 1.5 to 2 minutes of driving. If you want longer hauls (Cairo to Aswan), that is a one-line change.
 - If the desert drive turns out to be unpleasant or blocked in real play, the fix is a proper intercity road with an entrance and an exit rather than removing the job.
+
+## v360: timed deliveries with an early bonus (Phase B)
+
+A delivery job now carries a visible deadline bonus. While you are driving, the job card shows "الوقت: N ث | مكافأة شغالة" and switches to "المكافأة راحت" once you fall behind the bonus deadline, which is 35% of the time limit left. Landing the delivery before that deadline pays a "مكافأة توصيل سريع" row in the receipt, worth 15% of the base fare on top of the normal tip.
+
+Why it is worth having: delivery was the one job kind with no reason to hurry beyond the tip, and the tip already shrinks with time. Now there is a clear line to beat and the receipt says whether you beat it.
+
+Numbers from the probe (same job, same 300 m distance, only the remaining time differs): finishing early paid 106 in the history row, finishing with 5 seconds left paid 80. The 26 difference is the 11 bonus plus the larger tip. Nothing else changed: no new meshes, no draw-call cost, and every other job kind is untouched.
+
+Honest limits:
+- The bonus is checked only when the ride finishes, so it uses the remaining time at the drop-off, not at the door.
+- The card text is Arabic only, like the rest of the HUD.
+
+Tests: build.py and --check pass. probe498 (two identical delivery jobs, one finished early and one finished late) shows the history row difference above. probe490 still passes on a fare ride (117 paid, history row written, no page errors).
+
+## Decisions for Fares
+- I skipped the planned "second mission chain in Cairo" item and did timed deliveries instead. The reason: more story chapters are on the retired list you gave me, and a second chain of chapters is close enough to that to be risky. If you want a side chain of jobs that is not story, say so and it comes back into the plan.
