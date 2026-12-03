@@ -1069,3 +1069,22 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 - Why it was missed: the v352 probe tested `wkTick` directly and never completed a ride through `finish()`. That gap is closed: probe490 now drives a real job through pickup, ride and finish, and it is part of the release check from here on.
 - Tested: probe490 against the v357 build reproduces the TypeError in `finish` (so the bug was live), and against this build a fare job completes cleanly: job cleared, 117 جنيه paid, ride counter 1, history row written, no console errors.
 - Honest note: this is my own regression from v352, it was live for six versions (v352 to v357), and the versions in between measured draw calls but never drove a full ride. The intercity travel-ride work that was in progress is held back for v359 so this release is only the fix.
+
+## v359: intercity travel rides (Phase B, first item)
+
+Fares asked for travel rides between cities in the approved plan, so this version adds one new job kind, `travel`.
+
+What a player sees: a new job can appear as "مشوار سفر" (a trip to another city). The passenger's name is shown with the destination city, e.g. "أستاذ سامي → الأقصر". The fare is large because the distance is long: a 2.7 km trip to Luxor paid 658 base plus tip, about 838 with the clean-ride bonus. The time limit is generous (distance/11 + 150 s) because the drive is across open desert, not city streets.
+
+How it works: `pickKind()` gives travel about 7% of jobs, taking a slice from the other kinds so the total still sums to 1. `newJob()` picks the nearest other city that is more than 1200 units away (from Cairo that is Luxor at 2741; from Luxor it is Cairo), then chooses a random road point from that city's street list as the destination. Those point lists already existed for the city-aware job logic (`alexPts`, `suezPts`, `psPts`, `luxPts`, `asPts`), so no new geometry and no new draw calls. `finish()` gets a 1.9 fare multiplier and the fare estimate in the HUD gets 1.7 so the shown number is close to what is paid.
+
+Honest limits:
+- The intercity stretch is open desert. The automated probe checks that the job spawns, that the destination sits on a real road point in the other city, that boarding and finishing work, and that the money and history row are written. It does not drive the full 2.7 km end to end: the headless probe cannot advance the physics loop (the car does not move when keys are set from the probe), so a real-drive check of the desert corridor has not been done yet.
+- Terrain sampled along the Cairo to Luxor line rises at most 6 units per 68 units of distance, so there is no cliff, but that is a sample, not a drive.
+- No new meshes, so draw calls are unchanged by construction.
+
+Tests: build.py and --check pass. probe491 (travel job, forced kind): dist 2741, tmax 399, board ok, finish ok, 838 paid, history row written. probe490 (fare ride, the release gate for `finish()`): 117 paid, history row written, no page errors.
+
+## Decisions for Fares
+- Travel rides pick the nearest other city, not the farthest, so a trip stays around 1.5 to 2 minutes of driving. If you want longer hauls (Cairo to Aswan), that is a one-line change.
+- If the desert drive turns out to be unpleasant or blocked in real play, the fix is a proper intercity road with an entrance and an exit rather than removing the job.
