@@ -856,3 +856,8 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 - The missions sheet now ends with a small "إعدادات" section holding one row: "أزرار أكبر" with a toggle. Turning it on makes the side buttons (pause, sound, lights) 52px instead of 40px and gives the tool buttons more padding and a larger label, for thumbs on small phones. The choice is saved in the save file and comes back on the next visit.
 - Nothing else about the layout changed: the buttons stay in the same corner and order, the default is off so existing players see exactly the old HUD, and it is CSS only, so no draw calls.
 - probe445: with the option off the pause button measures 40px and the row reads "مقفول"; turning it on sets the big class, the button measures 52px, the row reads "مفعّل" and the save holds btnBig=1; after a reload the HUD comes up already big at 52px.
+
+## v314 bigger HUD text option (plan v333)
+- The settings section in the missions sheet has a second row, "نص أكبر". On, the top-bar values go from 17px to 20px, their labels from 11px to 13px, the job title from 15px to 17px and the tool buttons to 13px text. Off is the current HUD exactly. Saved in the save file next to the bigger-buttons flag.
+- Both rows are independent, so a player can have big buttons, big text, both or neither. CSS only, no draw calls, default off.
+- probe446: with it off the level text measures 17px and the job title 15px; turning it on adds the bigtxt class, they measure 20px and 17px, the row reads "مفعّل" and the save holds txtBig=1; after a reload the HUD comes up at 20px. The bigger-buttons row is still there and untouched.

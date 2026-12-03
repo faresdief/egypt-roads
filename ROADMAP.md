@@ -123,6 +123,7 @@ Reading of Fares's note (Dec 1, 1:20 PM): "make it work on all ships, plan up to
 - [done] v311 mute is remembered between sessions via localStorage er_mute (plan v341; plan v326-328 cosmetic tuning deferred until a run can see the result)
 - [done] v312 camera shake turns off when the phone asks for reduced motion (plan v332; follows the OS setting, no in-game switch)
 - [done] v313 bigger buttons option in a small settings row at the end of the missions sheet, saved in the save file (plan v329; CSS only, default off)
+- [done] v314 bigger HUD text option in the same settings section, saved in the save file (plan v333; CSS only, default off)
 - v234 Ship wake on the water
 - v235 Ship horn sound near the Canal
 - v236 City names on the minimap
