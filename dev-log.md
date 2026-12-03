@@ -951,6 +951,13 @@ No game change. v375 does not exist as a game version: that number was a docs-on
 4. اطلع على طريق إسكندرية وبورسعيد وأسوان وشوف لوحات المسافات، وعلى طريق السويس بالليل شوف الغبار.
 5. اتفرج على الفلايك في النيل وكورنيش إسكندرية ومحطات الأوتوبيس، وبلّغ لو أي حاجة شكلها مش حلو أو مش بتتحمل على التليفون.
 
+## v380 - daily taxi challenge
+- New row "تحدي اليوم" in the missions sheet: one extra challenge per day (rides 8, earn 1400-1800, clean 5, stars5 4, fast 2), picked from the date so it is the same all day.
+- Reward is DAILY_REW.chal in roam.js (one place). Set to 150 coins, about one average fare (fares paid 97-161 in tests). Day-7 bonus comes in v381.
+- Old saves get a challenge on first open. A broken challenge value is ignored.
+- Limits: the date comes from the phone clock, no server, so changing the clock changes the day.
+- Tests: probe537 (payout once, second pass pays 0, old save, junk values, sheet row), fare ride 97 coins, Cairo draw calls 338 (same as v378).
+
 ## Decisions for Fares
 - Draw calls: Cairo's start view measured 362 in the per-city table, over the 330 line the plan set; the other five cities are 198 to 205. The cause is the 16 traffic agents in Cairo, each a merged car plus its glow sprites. Getting Cairo under 330 means showing fewer traffic cars, which makes the city feel emptier. I have not changed it: that is a taste call between a busy city and a number. If you want it under budget, say so and I will drop Cairo to 12 agents and re-measure.
 - DECIDED by Fares (relayed by main, 8:06 PM): leave Cairo traffic as is, no reduction in agent count. Cairo stays at 16 agents; the 362 draw calls in its start view are accepted.
