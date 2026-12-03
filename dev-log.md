@@ -817,3 +817,7 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 
 ### Decisions for Fares
 - Weekly ride goal (20 rides) has no reward. Say if you want a coin bonus when it is reached. Default: none.
+
+## v306 login streak line (plan v320)
+- The menu info line adds "دخول ورا بعض: N يوم" from the existing daily gift streak (d.dlS). Shown when the streak is 2 or more days and the last gift day is today or yesterday, so a broken streak is not shown. Text only, no flame icon (emoji can render as a box).
+- probe433: 3-day streak shows today and yesterday, hidden when last day is 3 days old, hidden at 1 day.
