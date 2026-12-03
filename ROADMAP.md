@@ -109,6 +109,7 @@ Reading of Fares's note (Dec 1, 1:20 PM): "make it work on all ships, plan up to
 - [done] v297 regression release (stands in for plan v300): full suite 34/34 (draw calls 281,282,268,268,273,253,264,262,257,271; first run had a stage-2 spike of 362, rerun clean) and probes 371/372/414/413/412/415/416/418/420/422/423/424 all pass; no feature, cache bump only
 - [done] v298 trip meter under the speedometer ("رحلة x.x كم", km driven this session; plan v302; teleports over 40 m per frame are ignored)
 - [done] v299 tap the speed box to switch km/h and mph (plan v301; done as a tap on the HUD speed box, saved in localStorage, not a menu item; trip meter follows the unit)
+- [done] v300 red "N" on the minimap rim always points north (plan v303; the minimap rotates with the car, so the N moves around the rim; no draw call)
 - v234 Ship wake on the water
 - v235 Ship horn sound near the Canal
 - v236 City names on the minimap
