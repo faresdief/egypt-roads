@@ -966,6 +966,14 @@ class Roam{
  // v354: draw-call cleanup - meshes that share a material and shadow flags become one mesh (same material, same world-space triangles, no visible change)
  mergeSame(){const sc=this.scene;if(!sc)return 0;
   const skip=new Set();for(const k in this){const v=this[k];if(v&&v.isObject3D)skip.add(v)}
+  // v356: materials that the game edits at run time must stay per-object (road wet look, police lights)
+  const keepM=new Set();
+  if(this.roadMats)for(const m of this.roadMats)if(m&&m.uuid)keepM.add(m.uuid);
+  if(this.cops)for(const c of this.cops)if(c&&c.bc&&c.bc.material&&c.bc.material.uuid)keepM.add(c.bc.material.uuid);
+  for(const k of['starA','starB','bcn','rbM','shS','fesM','neonM','gzB','nlG'])if(this[k]&&this[k].material&&this[k].material.uuid)keepM.add(this[k].material.uuid);
+  // one material instance per identical parameter set, so meshes that already look the same can merge
+  const sig=m=>[m.type,m.color?m.color.getHex():'-',m.roughness,m.metalness,m.emissive?m.emissive.getHex():'-',m.emissiveIntensity,!!m.flatShading,m.side,m.opacity,!!m.transparent,m.fog===false?'nf':'f',m.blending,m.alphaTest,m.depthWrite,m.toneMapped,!!m.vertexColors].join('|');
+  const canon=new Map();
   sc.updateMatrixWorld(true);
   const bkt=new Map();
   sc.traverse(o=>{
@@ -975,7 +983,8 @@ class Roam{
    if(g.morphAttributes&&Object.keys(g.morphAttributes).length)return;
    if(skip.has(o))return;
    let a=o.parent,bad=false;while(a&&a!==sc){if(skip.has(a)){bad=true;break}a=a.parent}if(bad)return;
-   const key=m.uuid+'|'+(!!m.vertexColors)+'|'+(o.castShadow?1:0)+'|'+(o.receiveShadow?1:0);
+   if(!keepM.has(m.uuid)){const k=sig(m);const c=canon.get(k);if(c)o.material=c;else canon.set(k,m)}
+   const mm=o.material;const key=mm.uuid+'|'+(!!mm.vertexColors)+'|'+(o.castShadow?1:0)+'|'+(o.receiveShadow?1:0);
    let arr=bkt.get(key);if(!arr){arr=[];bkt.set(key,arr)}arr.push(o)});
   let made=0;
   for(const arr of bkt.values()){if(arr.length<2)continue;
