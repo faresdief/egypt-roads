@@ -105,6 +105,7 @@ Reading of Fares's note (Dec 1, 1:20 PM): "make it work on all ships, plan up to
 - [done] v293 menu subtitle says "شغّالة بدون نت" once the service worker controls the page (plan v296; v294 low-quality toggle and v295 pause-on-hidden already exist)
 - [done] v294 start button shows "بيحمّل المدينة..." while the city builds and ignores a second tap (plan v297)
 - [done] v295 minimap shows a blue "السد" High Dam marker with a label when you are on the Aswan road within about 720 m (plan v298)
+- [done] v296 a "كورنيش الإسكندرية" banner pops up once when you drive onto the Alexandria corniche (plan v299; done as a popup, not a 3D sign, so no draw call)
 - v234 Ship wake on the water
 - v235 Ship horn sound near the Canal
 - v236 City names on the minimap
