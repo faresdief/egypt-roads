@@ -14,7 +14,7 @@ class AudioEngine{
  constructor(){this.ctx=null;this.muted=false;try{this.muted=localStorage.getItem('er_mute')==='1'}catch(e){}this.pThr=0;this.crk=0}
  init(){try{if(this.ctx){if(this.ctx.state==='suspended')this.ctx.resume().catch(()=>{});return}
  const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const c=this.ctx=new A();
- this.m=c.createGain();this.m.gain.value=this.muted?0:.55;this.m.connect(c.destination);
+ this.m=c.createGain();this.m.gain.value=this.muted?0:.55;this.m.connect(c.destination);this.mg=c.createGain();this.mg.gain.value=this.musLvl===undefined?.5:this.musLvl;this.mg.connect(this.m);
  // Engine: saw + sub-square + detuned harmonic through a lowpass. Pitch and
  // filter follow RPM; a second pair of oscillators adds a growl an octave down.
  this.eo=[];const mk=(type,f,g)=>{const o=c.createOscillator();o.type=type;o.frequency.value=f;const gn=c.createGain();gn.gain.value=g;o.connect(gn);return{o,g:gn}};
@@ -52,16 +52,18 @@ class AudioEngine{
  if(on&&this.pThr>.55&&thr<.15&&pct>.45&&this.crk<=0){this.crk=.25+Math.random()*.3}
  this.pThr=thr;
  if(this.crk>0){this.crk-=1/60;if(Math.random()<.16)this.tone(70+Math.random()*90,.05,'square',.045)}}
- tone(f,d,type,v,w,to){const c=this.ctx;if(!c)return;try{const t=c.currentTime+(w||0),o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);
- if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(this.m);o.start(t);o.stop(t+d+.02)}catch(e){}}
+ tone(f,d,type,v,w,to,bus){const c=this.ctx;if(!c)return;try{const t=c.currentTime+(w||0),o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);
+ if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(bus||this.m);o.start(t);o.stop(t+d+.02)}catch(e){}}
  horn(){const H={verna:[415,523,.55,'square'],taxi:[392,494,.7,'square'],micro:[311,392,.75,'square'],fiat:[587,740,.35,'square'],empow:[440,554,.5,'square'],amg:[349,440,.6,'sawtooth'],m4:[370,466,.55,'sawtooth'],p911:[494,622,.45,'sawtooth']},h=H[this.prof]||H.verna;this.hornV=h.join(',');this.tone(h[0],h[2],h[3],h[3]==='sawtooth'?.05:.08);this.tone(h[1],h[2],h[3],h[3]==='sawtooth'?.05:.08)}
  shipHorn(){this.shN=(this.shN||0)+1;this.tone(98,1.4,'sawtooth',.07);this.tone(147,1.4,'sawtooth',.045)}
+ setMus(v){this.musLvl=v;if(this.mg)this.mg.gain.value=v}
+ musGain(){return this.mg?this.mg.gain.value:(this.musLvl===undefined?.5:this.musLvl)}
  crashLevel(f){return Math.max(0,Math.min(1,((f===undefined?6:f)-2)/8))}
  thud(f){const L=this.crashLevel(f);this.tone(150-70*L,.18+.28*L,'sine',.1+.5*L,0,40-12*L)}
  coin(){this.tone(988,.08,'square',.06);this.tone(1319,.2,'square',.06,.08)}
  flash(){this.tone(2200,.12,'triangle',.08)}
  unlock(){this.tone(660,.1,'square',.07);this.tone(880,.1,'square',.07,.1);this.tone(1320,.22,'square',.07,.2)}
- music(st){const c=this.ctx;if(!c)return;if(this.mtm){clearInterval(this.mtm);this.mtm=null}if(!st)return;let i=0;const sc=st===1?[0,3,5,7,10,12,10,7]:[0,4,7,12,7,4],base=st===1?220:262,tp=st===1?'triangle':'square';this.mtm=setInterval(()=>{if(this.muted)return;const n=sc[i%sc.length];i++;this.tone(base*Math.pow(2,n/12),.24,tp,.045);if(i%2===0)this.tone(base/4,.32,'sine',.05)},290)}
+ music(st){const c=this.ctx;if(!c)return;if(this.mtm){clearInterval(this.mtm);this.mtm=null}if(!st)return;let i=0;const sc=st===1?[0,3,5,7,10,12,10,7]:[0,4,7,12,7,4],base=st===1?220:262,tp=st===1?'triangle':'square';this.mtm=setInterval(()=>{if(this.muted)return;const n=sc[i%sc.length];i++;this.tone(base*Math.pow(2,n/12),.24,tp,.045,0,null,this.mg);if(i%2===0)this.tone(base/4,.32,'sine',.05,0,null,this.mg)},290)}
  cityGain(){if(!this.ctx)return 0;const b=this.atm==='night'?.02:.035;return b*(.3+.7*(this.cityK===undefined?1:this.cityK))}
  rainGain(){if(!this.ctx||this.atm!=='rain')return 0;return .02+.08*(this.rainK||0)}
  mute(){this.muted=!this.muted;if(this.m)this.m.gain.value=this.muted?0:.55;try{localStorage.setItem('er_mute',this.muted?'1':'0')}catch(e){}return this.muted}
