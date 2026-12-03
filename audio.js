@@ -56,7 +56,8 @@ class AudioEngine{
  if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(this.m);o.start(t);o.stop(t+d+.02)}catch(e){}}
  horn(){const H={verna:[415,523,.55,'square'],taxi:[392,494,.7,'square'],micro:[311,392,.75,'square'],fiat:[587,740,.35,'square'],empow:[440,554,.5,'square'],amg:[349,440,.6,'sawtooth'],m4:[370,466,.55,'sawtooth'],p911:[494,622,.45,'sawtooth']},h=H[this.prof]||H.verna;this.hornV=h.join(',');this.tone(h[0],h[2],h[3],h[3]==='sawtooth'?.05:.08);this.tone(h[1],h[2],h[3],h[3]==='sawtooth'?.05:.08)}
  shipHorn(){this.shN=(this.shN||0)+1;this.tone(98,1.4,'sawtooth',.07);this.tone(147,1.4,'sawtooth',.045)}
- thud(){this.tone(110,.3,'sine',.4,0,35)}
+ crashLevel(f){return Math.max(0,Math.min(1,((f===undefined?6:f)-2)/8))}
+ thud(f){const L=this.crashLevel(f);this.tone(150-70*L,.18+.28*L,'sine',.1+.5*L,0,40-12*L)}
  coin(){this.tone(988,.08,'square',.06);this.tone(1319,.2,'square',.06,.08)}
  flash(){this.tone(2200,.12,'triangle',.08)}
  unlock(){this.tone(660,.1,'square',.07);this.tone(880,.1,'square',.07,.1);this.tone(1320,.22,'square',.07,.2)}

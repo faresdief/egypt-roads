@@ -7,7 +7,7 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - `index.html` is generated. `python3 build.py` splices `styles.css` and the 10 module
   scripts (order is in `build.py`) into it; `python3 build.py --check` verifies it is in
   sync. Never edit `index.html` by hand.
-- Bump `CACHE` in `sw.js` on every release. Current: `er-v319`.
+- Bump `CACHE` in `sw.js` on every release. Current: `er-v320`.
 - Publish: upload `index.html` + any changed module + `sw.js` through the GitHub web
   uploader on a new branch, open the PR, merge, wait ~60 s for Pages, then verify the
   live `sw.js` cache name and that the live `index.html` matches the local build byte
@@ -900,3 +900,10 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 - `audio.cityGain()` scales the city loop by that weight (0.3 + 0.7 x weight), so the middle of the city sounds exactly as before and the highways and the desert edge are quieter. The roam loop feeds `g.audio.cityK` every frame.
 - Limit: it is one weight by distance plus the highway check, not a per-district mix, and the crickets, wind and rain loops are unchanged.
 - Tested: probe451 (weight 1 at the city centre, 0.4 at 1.2 km, 0.2 at 2.5 km, 0.099 on the north-south highway; city gain 0.02 / 0.013 / 0.006 at weights 1 / 0.5 / 0; the live gain tracked the car's real position).
+
+## v320 — crash sound scales with the hit
+
+- The crash thud now depends on how hard the hit was. `audio.crashLevel(f)` maps the impact force to 0..1 (0 at f=2, 0.5 at f=6, 1 at f=10 and above), and `thud(f)` uses it: a light bump is a short quiet 146 Hz thump (volume 0.13) and a hard crash is a longer loud 84 Hz one (volume 0.57). `hit()` now passes the impact force through.
+- A bump under f=2 still makes no sound, as before, so kerbs and slow scrapes stay quiet.
+- Limit: only the car-to-car and car-to-wall impact in `hit()` scales; the other two thud calls keep the old medium level.
+- Tested: probe452 (crashLevel 0 / 0.5 / 1 at f 2 / 6 / 10 and capped at 1; three hits at f 2.5 / 6 / 9.5 produced 146 Hz at volume 0.13, 115 Hz at 0.35 and 84 Hz at 0.57).
