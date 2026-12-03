@@ -1143,3 +1143,15 @@ Why: the rank names were already in the game and only visible in the HUD line, a
 Tests: build.py and --check pass. probe501 sets level 4 with 719 xp, completes a fare ride, and reads the popup: the level goes to 5 and the popup carries the rank name, the two levels to the next rank and the next reward. No page errors.
 
 Honest limit: the rank ladder is 2 levels per rank, so the countdown is at most 2 and it is short by design; the real progression is the level number.
+
+## v364: car wash and polish (Phase C)
+
+The workshop sheet has a new row: "غسيل وتلميع العربية" for 120 EGP. Paying makes the player's car shine for 60 seconds: the body materials get more metal and less roughness, plus a faint tint of their own colour as emission, so the paint catches the light. While the wash is running the row shows the seconds left, and when it runs out the car is rebuilt from its spec, which puts the exact original materials back.
+
+Scope: this is a look change on the player car only, which the plan lists as allowed. Nothing else in the scene changes, because every material is cloned before it is touched, so traffic and parked cars keep the materials they had. No new meshes, no draw-call cost.
+
+Tests: build.py and --check pass. probe502 opens the workshop, reads the row, pays, and measures the car's metalness values before and after (0.22/0.85/0.9 to 0.62/1/1), confirms 120 coins spent and a 60 second timer, then runs one update tick past the timer and confirms the values are back to the originals and the timer is at zero. The row shows "(30 ث)" when 30 seconds are left. No page errors.
+
+Honest limits:
+- The shine is a material change, not a new effect: no extra specular highlights or water drops.
+- It does not survive a repaint or a car change, because both rebuild the car from the spec.
