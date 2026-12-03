@@ -120,6 +120,7 @@ Reading of Fares's note (Dec 1, 1:20 PM): "make it work on all ships, plan up to
 - [done] v308 level chip tooltip and tap show the next level reward, "الترقية الجاية: مستوى N+1 | +X جنيه" (plan v321; text only)
 - [done] v309 minimap labels the Ring Road and the two highways by name (plan v322; canvas text only, city grid streets stay unlabelled because they have no names)
 - [done] v310 hard crashes vibrate the phone where the browser supports it (plan v331; plan v323 benches, v324 kiosk lights and v325 flag colours skipped as already existing or needing new meshes)
+- [done] v311 mute is remembered between sessions via localStorage er_mute (plan v341; plan v326-328 cosmetic tuning deferred until a run can see the result)
 - v234 Ship wake on the water
 - v235 Ship horn sound near the Canal
 - v236 City names on the minimap
