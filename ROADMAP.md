@@ -274,6 +274,8 @@ Final (v350)
 
 ## Plan v356 to v400 (written Dec 3 at Fares' request; nothing here starts until he approves)
 
+Approved by Fares on Dec 3 (53564895, then 53569768): phase A with intercity travel rides added to it, then B, C, D (all of it, including the desert dust), and F. Phase E is not approved and is skipped. From v356 on the version numbers follow the order work actually ships, so they shift as items move; the item list is the promise, not the numbers.
+
 How this plan is written: it continues from v355 (the service-worker cache token bump). Every item was checked against what the game already has, so anything that exists (garage list, 9 upgrades, 33 achievements, 8 story chapters, backup/restore, steering and layout settings, mute and music volume, daily gift, weekly goal, reset progress, trip meter, speed unit, compass, minimap labels, rain sound, city ambience, crash sound scaling) is not repeated here. Rules that stay: free tools only, one visible change per version, no look change to an existing design beyond the item itself, taxi flow and free-roam stable, car never auto-steered, no walls on entrances or exits, no-stuck first, test at 390px, and draw calls under 330 in the worst city view.
 
 The performance budget is the real constraint. After v354 the taxi city is 287 draw calls per frame in the start view, and the scene already has 185 distinct materials, so the cheapest remaining wins are geometry merges and instancing, not new meshes. Any item below that adds objects is written to use instanced or merged geometry, and a version that pushes the worst view over 330 gets split or dropped. Anything that changes how the game looks is marked (look change) and needs Fares' OK before it is built.
