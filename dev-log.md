@@ -980,6 +980,11 @@ No game change. v375 does not exist as a game version: that number was a docs-on
 - Limits: phone clock decides the day, no server. Missing one day resets the streak (as before).
 - Tests: probe541 (save at day 13, next day gives day 14, achievement unlocked, payout sums match: 140 + 300 + 900 + earlier achievements + the old login bonus), fare ride passes.
 
+## v385 - batch A regression (no code change)
+- Batch A (v380-v384) added: daily taxi challenge (v380), challenge streak with a day-7 bonus (v381), 8 more achievements (v382, v383), login streak past day 7 (v384).
+- All reward amounts live in DAILY_REW (loginWeek, chal, streakStep, streakCap, day7) and in the ACH list in roam.js. Fares can raise them later after playing.
+- Checks on the live build (code = v384): old-save migration ok, fare ride paid 97, jerky bot over 4 cities: longest stuck 5.8 s with no wedge, draw calls Cairo 338, Alexandria 207, Luxor 199, Aswan 200. Same as v378.
+
 ## Decisions for Fares
 - Draw calls: Cairo's start view measured 362 in the per-city table, over the 330 line the plan set; the other five cities are 198 to 205. The cause is the 16 traffic agents in Cairo, each a merged car plus its glow sprites. Getting Cairo under 330 means showing fewer traffic cars, which makes the city feel emptier. I have not changed it: that is a taste call between a busy city and a number. If you want it under budget, say so and I will drop Cairo to 12 agents and re-measure.
 - DECIDED by Fares (relayed by main, 8:06 PM): leave Cairo traffic as is, no reduction in agent count. Cairo stays at 16 agents; the 362 draw calls in its start view are accepted.
