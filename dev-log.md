@@ -1121,3 +1121,15 @@ Honest limits: the counters only move when a job finishes, so an abandoned job n
 
 ## Decisions for Fares
 - I skipped the planned "daily challenge" item: a daily mission list already exists, seeded from the date (`mkDay` + `dayList`) with per-mission rewards and a 300 bonus when the whole list is done, and the daily login streak exists too. Building a second daily system would have duplicated it. If you want one big daily challenge on top of the daily missions, that is a separate small item.
+
+## v362: workshop repair (Phase C, first item)
+
+The workshop sheet now has a repair row above the paint section. It shows the damage as a percentage and a price, and one tap brings the car back to zero damage. The price is 6 EGP per percent of damage with a 40 EGP floor, so a car at 60% costs 360. The row only exists while the car is damaged, so nothing is added to the sheet for a clean car.
+
+Why: until now damage only cost you money through the damage cut at the end of every ride, and there was no way to spend your own coins to fix it. The shop was the natural place and the row reuses the same row layout, button style and coin-spend path as the three upgrade rows, so nothing new was designed.
+
+Tests: build.py and --check pass. probe500 sets the car to 60% damage with 1000 coins, opens the workshop, reads the row ("إصلاح العربية 60%" and 360 ج), clicks it, and confirms 360 coins are spent, the damage is 0 and the row disappears; with 0 damage the row is absent. No new meshes, no draw-call cost.
+
+Honest limits:
+- Damage is not carried across sessions in the save file, so the repair is a same-session convenience. If damage should persist between sessions, that is a separate save change.
+- Repair is all or nothing; there is no partial repair.
