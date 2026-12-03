@@ -1339,6 +1339,20 @@ SB(3,.2,2.4,kx,.65,-3043,kc);SB(2.8,2.1,2.2,kx,1.8,-3043,kc);
 SB(1.4,.8,.08,kx,1.9,-3041.86,[.16,.2,.24]);
 SB(3.6,.18,3,kx,2.95,-3043,[.88,.8,.52]);SB(.16,2.4,.16,kx-1.5,1.8,-3044.2,IRN);SB(.16,2.4,.16,kx+1.5,1.8,-3044.2,IRN);PR.push([kx,-3043])}
 this.alexProps=PR}
+// v369: Alexandria corniche bus stops with waiting passengers (one merged mesh, one draw call; hwy name so the ring lift and the world bend skip it)
+{const BP=[],BN=[],BC=[],BX=(w,hh,d,x,y,z,c)=>{const g=new T.BoxGeometry(w,hh,d).toNonIndexed();g.translate(x,y,z);const pa=g.attributes.position,na=g.attributes.normal;for(let q=0;q<pa.count;q++){BP.push(pa.getX(q),pa.getY(q),pa.getZ(q));BN.push(na.getX(q),na.getY(q),na.getZ(q));BC.push(c[0],c[1],c[2])}};
+const SHE=[.24,.3,.36],SHE2=[.16,.2,.26],GL=[.45,.6,.66],SKIN=[.62,.45,.32],CLO=[[.2,.35,.6],[.55,.2,.22],[.3,.3,.3],[.7,.62,.3]],BSIG=[.1,.28,.55],WHT=[.92,.92,.9];
+const BS=[-330,-210,-90,30,150];
+for(let n=0;n<BS.length;n++){const x=BS[n],z=-3013.5;
+BX(5,.18,2.4,x,2.55,z,SHE);BX(5,.12,2.4,x,2.72,z,WHT);
+BX(.16,2.4,.16,x-2.3,1.35,z-1.05,SHE2);BX(.16,2.4,.16,x+2.3,1.35,z-1.05,SHE2);
+BX(4.7,1.5,.12,x,1.55,z-1.15,GL);BX(4.7,.1,.12,x,2.3,z-1.15,SHE2);
+BX(3.6,.14,.5,x,.6,z-.7,[.5,.36,.2]);BX(3.6,.5,.1,x,.95,z-1.0,[.4,.29,.16]);
+BX(.14,2.8,.14,x+2.6,1.4,z+0.9,SHE2);BX(.9,1.1,.08,x+2.6,2.4,z+0.9,BSIG);
+for(let q=0;q<2;q++){const px=x-1.1+q*2.2,pz=z+0.75+q*0.35,cc=CLO[(n*2+q)%CLO.length];
+BX(.28,.85,.24,px,.42,pz,[.2,.2,.24]);BX(.5,.8,.34,px,1.25,pz,cc);BX(.34,.34,.3,px,1.78,pz,SKIN)}}
+const bg=new T.BufferGeometry();bg.setAttribute('position',new T.BufferAttribute(new Float32Array(BP),3));bg.setAttribute('normal',new T.BufferAttribute(new Float32Array(BN),3));bg.setAttribute('color',new T.BufferAttribute(new Float32Array(BC),3));
+const bm=new T.Mesh(bg,new T.MeshStandardMaterial({vertexColors:true,roughness:.8,metalness:0,emissive:col(0x101010),emissiveIntensity:.5}));bm.name='hwybusstop369';sc3.add(bm);this.alexStops=BS.map(x=>[x,-3013.5])}
 const cg=new T.BufferGeometry();cg.setAttribute('position',new T.BufferAttribute(new Float32Array(SP),3));cg.setAttribute('normal',new T.BufferAttribute(new Float32Array(SN2),3));cg.setAttribute('color',new T.BufferAttribute(new Float32Array(SO),3));
 const am=new T.Mesh(cg,new T.MeshStandardMaterial({vertexColors:true,roughness:.85,metalness:0,emissive:col(0x14120c),emissiveIntensity:.5}));am.name='hwyalexcity183';sc3.add(am);
 {const qc=document.createElement('canvas');qc.width=512;qc.height=128;const x=qc.getContext('2d');x.fillStyle='#8a5a1c';x.fillRect(0,0,512,128);x.strokeStyle='#f4f8f4';x.lineWidth=8;x.strokeRect(6,6,500,116);x.fillStyle='#f4f8f4';x.textAlign='center';x.textBaseline='middle';x.font='700 62px Tahoma,Arial,sans-serif';x.fillText('قلعة قايتباي',256,46);x.font='700 34px Tahoma,Arial,sans-serif';x.fillText('Qaitbay Citadel',256,96);
