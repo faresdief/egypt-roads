@@ -742,6 +742,19 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 - Display only, no balance change. Plan v288 to v350 added to ROADMAP.md in the same release.
 - probe414: used 7% -> row "7%"; refuelled to 100 -> no row.
 
+## v368: Alexandria corniche benches and kiosks (Phase D)
+
+The Alexandria corniche now has 20 benches on the land-side pavement and 18 kiosks on the sea-side kerb, spaced along the whole seafront from x -372 to x 272. Both are built from boxes and merged into the existing Alexandria city mesh (hwyalexcity183) with vertex colours, so the whole addition costs no new draw calls and no new materials. Kiosks get a coloured body, a dark window band, an awning and two posts; benches get a seat, a back and two iron legs.
+
+Placement was checked numerically, not by eye, because a prop on a road is the one thing that cannot ship: a probe reads every prop position and tests it against all six Alexandria road rectangles, including the highway continuation and the two piers. The first build failed this check with three benches standing in the highway continuation at x -84, -60 and -36, and they were skipped before release. The shipped build reports 38 props, none inside any road rectangle. The same probe checks the kiosk x positions against the palm and lamp spacing (palms every 30 from -365, lamps every 30 from -380) and reports no kiosk closer than 3.6 units to either.
+
+Tests: build.py and --check pass. probe511 reports the placement above and the draw calls: in one seeded session the Cairo start view measures 314 and the Alexandria corniche view measures 314, because the props are part of an existing mesh rather than a new one. Teleporting the player onto the corniche produces no page errors. The fare-ride gate probe still passes.
+
+Honest limits:
+- Scenery only: the kiosks are closed boxes with no vendor, no menu and no interaction, and the benches are not sittable.
+- They are static merged geometry, not instanced, and they were not added to any other city.
+
+- I skipped the "microbuses as city traffic" item because it is already there: the Cairo traffic pool already includes the white microbus (CARS index 2, van shape), one slot in seven, since the traffic system was written. Nothing to add.
 ## Decisions for Fares
 - (none yet)
 
