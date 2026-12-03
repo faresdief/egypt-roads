@@ -72,7 +72,7 @@ class AudioEngine{
  fare(){this.tone(523,.14,'triangle',.07,.3);this.tone(659,.14,'triangle',.07,.42);this.tone(784,.14,'triangle',.07,.54);this.tone(1047,.4,'triangle',.08,.66)}
  flash(){this.tone(2200,.12,'triangle',.08)}
  unlock(){this.tone(660,.1,'square',.07);this.tone(880,.1,'square',.07,.1);this.tone(1320,.22,'square',.07,.2)}
- music(st){const c=this.ctx;if(!c)return;if(this.mtm){clearInterval(this.mtm);this.mtm=null}if(!st)return;let i=0;const sc=st===1?[0,3,5,7,10,12,10,7]:[0,4,7,12,7,4],base=st===1?220:262,tp=st===1?'triangle':'square';this.mtm=setInterval(()=>{if(this.muted)return;const n=sc[i%sc.length];i++;this.tone(base*Math.pow(2,n/12),.24,tp,.045,0,null,this.mg);if(i%2===0)this.tone(base/4,.32,'sine',.05,0,null,this.mg)},290)}
+ music(st){const c=this.ctx;if(!c)return;if(this.mtm){clearInterval(this.mtm);this.mtm=null}if(!st)return;let i=0;const T={1:{sc:[0,3,5,7,10,12,10,7],base:220,tp:'triangle',ms:290},2:{sc:[0,4,7,12,7,4],base:262,tp:'square',ms:290},3:{sc:[0,2,4,7,9,7,4,2],base:247,tp:'sine',ms:340},4:{sc:[0,3,7,10,7,3,5,2],base:196,tp:'triangle',ms:380}},t=T[st]||T[2],sc=t.sc,base=t.base,tp=t.tp;this.mtm=setInterval(()=>{if(this.muted)return;const n=sc[i%sc.length];i++;this.tone(base*Math.pow(2,n/12),.24,tp,.045,0,null,this.mg);if(i%2===0)this.tone(base/4,.32,'sine',.05,0,null,this.mg)},t.ms)}
  cityGain(){if(!this.ctx)return 0;const b=this.atm==='night'?.02:.035;return b*(.3+.7*(this.cityK===undefined?1:this.cityK))}
  rainGain(){if(!this.ctx||this.atm!=='rain')return 0;return .02+.08*(this.rainK||0)}
  mute(){this.muted=!this.muted;if(this.m)this.m.gain.value=this.muted?0:.55;try{localStorage.setItem('er_mute',this.muted?'1':'0')}catch(e){}return this.muted}
