@@ -890,6 +890,30 @@ Honest limits:
 - The Cairo start view cannot show the sign's cost; hidden-versus-visible shows no change there.
 - Headless Chrome cannot show the sign on screen, so placement and orientation are checked numerically.
 
+## v379: draw-call, triangle, memory and load-time report for all six cities (Phase F)
+
+One browser process per city, 390px, same seeded random sequence, start position of the city, game build v378. Draw calls are the median over the frames the headless browser caught (7 to 13 per city).
+
+| city | draw calls | triangles in frame | geometries | textures | JS heap | load to driving |
+|---|---|---|---|---|---|---|
+| Cairo | 338 | 503k | 334 | 49 | 20 MB | 24.4 s |
+| Alexandria | 206 | 606k | 342 | 50 | 20 MB | 23.5 s |
+| Suez | 205 | 631k | 337 | 49 | 19 MB | 23.5 s |
+| Port Said | 206 | 594k | 341 | 52 | 21 MB | 23.1 s |
+| Luxor | 199 | 469k | 338 | 50 | 19 MB | 24.2 s |
+| Aswan | 199 | 399k | 340 | 50 | 21 MB | 24.1 s |
+
+What it says:
+- Only Cairo is over the 330 line, and that is the traffic spawn Fares has decided to leave alone (16 agents). The other five cities are 199 to 206.
+- Memory is flat across cities: 19 to 21 MB of JS heap, 334 to 342 geometries, 49 to 52 textures. One page builds all six cities, so this does not grow when the player drives between them.
+- Load time is dominated by the software renderer in this sandbox: about 23 to 24 s from page open to driving, in every city. It says nothing about a phone's GPU, only that no city is slower to build than another.
+
+Honest limits:
+- Headless Chrome uses a software GPU, so load time and triangles per second are not phone numbers; the draw-call counts are the metric that transfers.
+- The heap figure is the JS heap only. It leaves out GPU memory, which this setup cannot read.
+- Only the start view of each city was measured, not a drive through the busiest streets.
+- The draw-call numbers move with traffic spawn between builds (see v378), so they compare cities within this run, not against older tables.
+
 ## Decisions for Fares
 - Draw calls: Cairo's start view measured 362 in the per-city table, over the 330 line the plan set; the other five cities are 198 to 205. The cause is the 16 traffic agents in Cairo, each a merged car plus its glow sprites. Getting Cairo under 330 means showing fewer traffic cars, which makes the city feel emptier. I have not changed it: that is a taste call between a busy city and a number. If you want it under budget, say so and I will drop Cairo to 12 agents and re-measure.
 - DECIDED by Fares (relayed by main, 8:06 PM): leave Cairo traffic as is, no reduction in agent count. Cairo stays at 16 agents; the 362 draw calls in its start view are accepted.
