@@ -2280,6 +2280,15 @@ draw(dt){const g=this.g,w=g.world,p=this.pl,c=w.cam,sp=p.speed,wv=p.wv(),d=p.d;g
 this.tlUpd(dt);this.ringUpd(dt);this.pedUpd(dt);
 // v264: Nile mist: the night fog thickens smoothly (density .0034 to .0065) over the Nile stretch of the Aswan road, z 4950..6050 (full from 5100 to 5900), and eases back outside it; one number on the existing fog, no new objects
 {const fg=this.scene&&this.scene.fog,z=this.pl.z;if(fg){const m=Math.max(0,Math.min(1,(z-4950)/150))*Math.max(0,Math.min(1,(6050-z)/150)),d=.0034+.0031*m;if(Math.abs(fg.density-d)>1e-6)fg.density=d}}
+// v371: desert dust haze on the open stretches between cities: the night fog thickens a little and takes a dusty tint, easing in and out with distance from every city (one fog number and one colour, no new objects, nothing in the cities changes)
+{const fg=this.scene&&this.scene.fog,p=this.pl;
+if(fg&&p){const DC=[[0,0,700],[-60,-2900,300],[1505,-2300,330],[1590,60,330],[60,2200,330],[60,5400,330]];
+let k=1;for(const c of DC){const d=Math.hypot(p.x-c[0],p.z-c[1]);k=Math.min(k,Math.max(0,Math.min(1,(d-c[2])/260)))}
+const DS=this.dustS||(this.dustS={t:0});DS.t+=(k-DS.t)*Math.min(1,dt*0.7);
+const base=.0034+.0031*Math.max(0,Math.min(1,(p.z-4950)/150))*Math.max(0,Math.min(1,(6050-p.z)/150));
+const d2=base*(1+.5*DS.t);if(Math.abs(fg.density-d2)>1e-6)fg.density=d2;
+if(!DS.c0){DS.c0=col(0x070b16);DS.c1=col(0x2e2418);DS.cc=new T.Color()}
+fg.color.copy(DS.cc.copy(DS.c0).lerp(DS.c1,DS.t*.8))}}
 // v263: wet-road shine while it rains: road roughness, metalness, darkness and a faint sky-blue sheen ease toward a wet look in about 2.5 s and back when the rain stops (materials only, no extra draw calls)
 if(this.rain&&this.roadMats){if(!this.wetE0){this.wetE0=col(0x14161c);this.wetE1=col(0x26406e)}const wt=this.rain.on?1:0,w0=this.wet||0;if(w0!==wt){const w=w0+Math.sign(wt-w0)*Math.min(Math.abs(wt-w0),dt*.4);this.wet=w;for(const m of this.roadMats){m.roughness=.9-.6*w;m.metalness=.2*w;m.color.setScalar(1-.45*w);m.emissive.copy(this.wetE0).lerp(this.wetE1,w);m.emissiveIntensity=.8+.3*w}}}
 const rn2=this.rain;if(rn2){rn2.t-=dt;rn2.k=(rn2.k||0)+((rn2.on?1:0)-(rn2.k||0))*Math.min(1,dt*.6);if(rn2.t<=0){rn2.on=!rn2.on;rn2.t=rn2.on?60+Math.random()*70:70+Math.random()*90;if(this.rainPts)this.rainPts.visible=rn2.on;g.popup(rn2.on?'الدنيا بتمطر خفيف: براحة على الفرامل':'المطر وقف')}
