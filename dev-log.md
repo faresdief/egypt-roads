@@ -997,6 +997,12 @@ No game change. v375 does not exist as a game version: that number was a docs-on
 - Limits: headless tests cannot hear sound. Tested that the functions exist, play the right number of notes, respect mute and do not throw without audio. Needs Fares's ears for the volume.
 - No UI or text changes.
 
+## v393 - road rumble (audio only)
+- Checked first: engine pitch and filter, tyre skid, intake breath, exhaust crackle and horns already exist. What was missing was road noise. Added a very low rumble that grows with speed (capped at 0.045, so it stays under the engine).
+- Goes through the master volume, so mute silences it. Does nothing without audio.
+- Limits: not audible in headless tests. Tested that it builds, follows the update call and never throws. Volume needs Fares's ears; one constant (0.06 multiplier, cap 0.045) in audio.js.
+- No UI or text changes.
+
 ## Decisions for Fares
 - Draw calls: Cairo's start view measured 362 in the per-city table, over the 330 line the plan set; the other five cities are 198 to 205. The cause is the 16 traffic agents in Cairo, each a merged car plus its glow sprites. Getting Cairo under 330 means showing fewer traffic cars, which makes the city feel emptier. I have not changed it: that is a taste call between a busy city and a number. If you want it under budget, say so and I will drop Cairo to 12 agents and re-measure.
 - DECIDED by Fares (relayed by main, 8:06 PM): leave Cairo traffic as is, no reduction in agent count. Cairo stays at 16 agents; the 362 draw calls in its start view are accepted.

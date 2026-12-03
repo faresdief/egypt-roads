@@ -31,6 +31,8 @@ class AudioEngine{
  const n2=c.createBufferSource();n2.buffer=b;n2.loop=true;
  this.xf=c.createBiquadFilter();this.xf.type='bandpass';this.xf.frequency.value=300;this.xf.Q.value=1.4;
  this.xg=c.createGain();this.xg.gain.value=0;n2.connect(this.xf);this.xf.connect(this.xg);this.xg.connect(this.m);n2.start();
+ // Road rumble: very low noise that grows with speed (tyres on asphalt)
+ const n3=c.createBufferSource();n3.buffer=b;n3.loop=true;const rf=c.createBiquadFilter();rf.type='lowpass';rf.frequency.value=110;rf.Q.value=.5;this.rg=c.createGain();this.rg.gain.value=0;n3.connect(rf);rf.connect(this.rg);this.rg.connect(this.m);n3.start();
  }catch(e){this.ctx=null}}
  ambInit(){const c=this.ctx;if(this.A||!c)return;const b=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
  const src=(type,fr,q)=>{const n=c.createBufferSource();n.buffer=b;n.loop=true;const f=c.createBiquadFilter();f.type=type;f.frequency.value=fr;f.Q.value=q;const g=c.createGain();g.gain.value=0;n.connect(f);f.connect(g);g.connect(this.m);n.start();return g};
@@ -48,6 +50,7 @@ class AudioEngine{
  this.xf.frequency.setTargetAtTime(160+pct*420,t,.05);
  this.xg.gain.setTargetAtTime(on?(.015+thr*.05):0,t,.08);
  this.ng.gain.setTargetAtTime(on&&drift?.13:0,t,.05);
+ if(this.rg)this.rg.gain.setTargetAtTime(on?Math.min(.045,pct*pct*.06):0,t,.12);
  // Exhaust crackle when lifting off at revs
  if(on&&this.pThr>.55&&thr<.15&&pct>.45&&this.crk<=0){this.crk=.25+Math.random()*.3}
  this.pThr=thr;
