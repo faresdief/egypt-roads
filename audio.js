@@ -14,7 +14,7 @@ class AudioEngine{
  constructor(){this.ctx=null;this.muted=false;try{this.muted=localStorage.getItem('er_mute')==='1'}catch(e){}this.pThr=0;this.crk=0}
  init(){try{if(this.ctx){if(this.ctx.state==='suspended')this.ctx.resume().catch(()=>{});return}
  const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const c=this.ctx=new A();
- this.m=c.createGain();this.m.gain.value=this.muted?0:.55;this.m.connect(c.destination);this.mg=c.createGain();this.mg.gain.value=this.musLvl===undefined?.5:this.musLvl;this.mg.connect(this.m);
+ this.m=c.createGain();this.m.gain.value=this.muted?0:.55;const lim=c.createDynamicsCompressor();lim.threshold.value=-10;lim.knee.value=12;lim.ratio.value=6;lim.attack.value=.004;lim.release.value=.2;this.m.connect(lim);lim.connect(c.destination);if(!this.vis&&typeof document!=='undefined'){this.vis=1;document.addEventListener('visibilitychange',()=>{const x=this.ctx;if(!x)return;try{if(document.hidden){if(x.state==='running')x.suspend().catch(()=>{})}else if(x.state==='suspended')x.resume().catch(()=>{})}catch(e){}})}this.mg=c.createGain();this.mg.gain.value=this.musLvl===undefined?.5:this.musLvl;this.mg.connect(this.m);
  // Engine: saw + sub-square + detuned harmonic through a lowpass. Pitch and
  // filter follow RPM; a second pair of oscillators adds a growl an octave down.
  this.eo=[];const mk=(type,f,g)=>{const o=c.createOscillator();o.type=type;o.frequency.value=f;const gn=c.createGain();gn.gain.value=g;o.connect(gn);return{o,g:gn}};
