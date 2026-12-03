@@ -851,3 +851,8 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 - When the device asks for reduced motion (the OS accessibility setting, prefers-reduced-motion: reduce), the camera stops shaking. The shake amount is now shakeK() and it returns 0 in that mode, so the bump and speed wobble on the camera is gone; everything else in the view is untouched.
 - No new buttons or layout: the option is the system setting the player already has, read once when a roam starts. Limit: there is no in-game switch, so a player on a phone without that setting keeps the shake, and changing the OS setting mid-session takes effect on the next roam start.
 - probe444: with the setting off, a 1.5 bump gives shake 0.36 (0.387 at speed) and the camera shakes as before; with prefers-reduced-motion: reduce emulated, the same bump gives 0 at both speeds.
+
+## v313 bigger buttons option (plan v329)
+- The missions sheet now ends with a small "إعدادات" section holding one row: "أزرار أكبر" with a toggle. Turning it on makes the side buttons (pause, sound, lights) 52px instead of 40px and gives the tool buttons more padding and a larger label, for thumbs on small phones. The choice is saved in the save file and comes back on the next visit.
+- Nothing else about the layout changed: the buttons stay in the same corner and order, the default is off so existing players see exactly the old HUD, and it is CSS only, so no draw calls.
+- probe445: with the option off the pause button measures 40px and the row reads "مقفول"; turning it on sets the big class, the button measures 52px, the row reads "مفعّل" and the save holds btnBig=1; after a reload the HUD comes up already big at 52px.
