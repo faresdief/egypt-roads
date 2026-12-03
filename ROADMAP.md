@@ -104,6 +104,7 @@ Reading of Fares's note (Dec 1, 1:20 PM): "make it work on all ships, plan up to
 - [done] v292 ship horn plays when you drive within 150 m of a Nile ship (25 s cooldown)
 - [done] v293 menu subtitle says "شغّالة بدون نت" once the service worker controls the page (plan v296; v294 low-quality toggle and v295 pause-on-hidden already exist)
 - [done] v294 start button shows "بيحمّل المدينة..." while the city builds and ignores a second tap (plan v297)
+- [done] v295 minimap shows a blue "السد" High Dam marker with a label when you are on the Aswan road within about 720 m (plan v298)
 - v234 Ship wake on the water
 - v235 Ship horn sound near the Canal
 - v236 City names on the minimap
