@@ -1182,3 +1182,15 @@ Tests: build.py and --check pass. The sign probe above passes on the shipped bui
 Honest limits:
 - One sign, not a set: the other highway mouths (Alexandria, Port Said, Aswan) have no sign yet.
 - The distances are flavour text, not measured from the map scale.
+
+## v367: feluccas on the Cairo Nile (Phase D)
+
+Five feluccas now sit on the Nile beside Cairo: a wooden hull, a deck, a mast, a white sail and a boom, each one built from boxes and merged with the rest into a single mesh with vertex colours, so all five together cost one draw call. They are moored along about 750 units of river from z -320 to z 430, on both sides of the centre line, each turned a little differently.
+
+Placement was checked against the river rather than guessed: the boats span x -755 to -715, and the Cairo water plane runs from -774 to -694, so every boat is inside the water and none is on the bank. Aswan already had feluccas and cruise boats from an earlier version, so this version only touches Cairo.
+
+Tests: build.py and --check pass. A scene probe finds the mesh, reports its bounds and 300 triangles, and confirms the placement above. Draw calls in one seeded session: 334 with the feluccas visible and 334 with them hidden, because the starting camera does not look at the river; on screen they are one draw call. The fare-ride gate probe still passes.
+
+Honest limits:
+- The boats are static and moored. They do not move, sail or bob.
+- They are merged geometry rather than instanced, which is one draw call either way for five boats.
