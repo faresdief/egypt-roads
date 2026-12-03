@@ -770,6 +770,7 @@ Honest limits:
 - Only Alexandria has them; Cairo's blocks leave no pavement wide enough for a shelter without touching a building.
 - One merged mesh, not instanced.
 
+- Deployment note: the v369 merge (ea74265) did not trigger a Pages build, so the site kept serving v368. This line was committed to main to trigger one.
 ## Decisions for Fares
 - (none yet)
 
