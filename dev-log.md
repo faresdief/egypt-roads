@@ -771,6 +771,20 @@ Honest limits:
 - One merged mesh, not instanced.
 
 - Deployment note: the v369 merge (ea74265) did not trigger a Pages build, so the site kept serving v368. This line was committed to main to trigger one.
+## v370: the game now picks up new versions instead of serving an old cached copy
+
+Bug fixed: sw.js had cached the game shell under a fixed cache name since v355 and served index.html cache-first. The file had not changed a byte since v355, so no browser ever installed a new service worker, and anyone who had loaded the game kept getting the v355 shell from the cache however many versions shipped after it. That is the most likely reason a returning player would see an old build.
+
+The fix: the shell (index.html and the root path) is now network-first, so the next load takes the current build from the server and refreshes the cache with it; the cache is still the offline fallback when the network fails. Everything else, including the three.js file on the CDN, stays cache-first as before. The cache name moved to er-v370, which also drops the old caches on activate.
+
+Proof, with a control: a fixture server serves a tiny page, a service worker and an index.html reading "V1". With the new file the worker takes control, the first fetch reads V1, the file is rewritten to V2, and the next fetch reads V2. With the old file, the same steps read V1 both times, which is the bug reproduced. The fixture keeps the real fetch handler and only trims the pre-cache list to local files, because the real list includes a CDN file that a sandboxed worker cannot always fetch.
+
+Tests: node --check on sw.js passes, build.py and --check pass, and the fare-ride gate probe passes.
+
+Honest limits:
+- The offline fallback path was not exercised end to end; the probe covers the online path and the fallback is a single catch that returns the cached copy.
+- Players who already have the old worker installed get the new one on their next visit, which is when the browser re-checks sw.js; it is not instant while a tab stays open.
+
 ## Decisions for Fares
 - (none yet)
 
