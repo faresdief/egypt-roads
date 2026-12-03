@@ -1105,3 +1105,19 @@ Tests: build.py and --check pass. probe498 (two identical delivery jobs, one fin
 
 ## Decisions for Fares
 - I skipped the planned "second mission chain in Cairo" item and did timed deliveries instead. The reason: more story chapters are on the retired list you gave me, and a second chain of chapters is close enough to that to be risky. If you want a side chain of jobs that is not story, say so and it comes back into the plan.
+
+## v361: achievements for the new jobs (Phase B)
+
+Three new achievements, which is what the plan asked for once the new job types existed:
+- "أول مشوار سفر بين المدن" (+250) for the first intercity travel ride.
+- "10 مشاوير سفر بين المدن" (+700) for ten of them.
+- "10 توصيلات في وقت المكافأة" (+400) for ten deliveries landed inside the early-bonus window added in v360.
+
+The game now counts travel rides and fast deliveries in the save file (`travelN`, `fastN`), the same way it already counts drifts, rings and clean streaks, and the achievement list is data driven so the three new rows appear in the achievements sheet and pop up when earned.
+
+Tests: build.py and --check pass. probe499 completes a travel ride: the counter goes to 1 and the first achievement pays 250. It then finishes fast deliveries, sets the counter to 9, finishes one more, and the tenth pays the 400 reward and the counter reaches 10. No new meshes, no draw-call cost.
+
+Honest limits: the counters only move when a job finishes, so an abandoned job never counts, which is intended.
+
+## Decisions for Fares
+- I skipped the planned "daily challenge" item: a daily mission list already exists, seeded from the date (`mkDay` + `dayList`) with per-mission rewards and a 300 bonus when the whole list is done, and the daily login streak exists too. Building a second daily system would have duplicated it. If you want one big daily challenge on top of the daily missions, that is a separate small item.
