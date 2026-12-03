@@ -779,3 +779,8 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 - Small line under the speed number in the HUD: "رحلة 0.0 كم", counts km driven since the page loaded. It adds the distance between hud() calls and skips jumps over 40 m (teleports). No new meshes, no draw call.
 - Limit: session only, not saved. Unit toggle (plan v301) still to do.
 - probe425: 60 m driven shows 0.1 km, a 5000 m teleport adds nothing. Headless screenshot was blank (no paint), so no screenshot.
+
+## v299 speed unit toggle (plan v301)
+- Tap the speed box in the roam HUD to switch km/h and mph. The choice is saved (localStorage er_mph). The trip meter switches to miles too. Speed colour thresholds still use km/h internally.
+- Limit: a tap on the HUD box, not a menu item (the menu would need new layout). Race mode HUD unchanged. No new meshes.
+- probe426: 100 km/h shows 62 mph, unit label and trip change, saved flag 1, second tap restores km/h.
