@@ -7,7 +7,7 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - `index.html` is generated. `python3 build.py` splices `styles.css` and the 10 module
   scripts (order is in `build.py`) into it; `python3 build.py --check` verifies it is in
   sync. Never edit `index.html` by hand.
-- Bump `CACHE` in `sw.js` on every release. Current: `er-v322`.
+- Bump `CACHE` in `sw.js` on every release. Current: `er-v323`.
 - Publish: upload `index.html` + any changed module + `sw.js` through the GitHub web
   uploader on a new branch, open the PR, merge, wait ~60 s for Pages, then verify the
   live `sw.js` cache name and that the live `index.html` matches the local build byte
@@ -921,3 +921,11 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 - Nothing else changed: same waveform, same length, same volume, and the reset is automatic so the game cannot get stuck on a high variant.
 - Limit: the combo is time-based (4 s), and in the taxi city rewards are usually minutes apart, so the higher variants mostly show up when two rewards land together, such as a mission finishing as a ride pays out.
 - Tested: probe454 (six coins in a row gave 988 / 1109 / 1245 / 1397 / 1397 / 1397 Hz, a coin after a 10 s gap went back to 988 Hz, and an explicit coin(4) gave 1397 Hz).
+
+## v323 — save backup and restore
+
+- New "نسخة احتياطية" section in the missions sheet with two rows: "حفظ تقدمك في نسخة" (انسخ) copies the whole save file as JSON to the clipboard, and "رجّع تقدمك من نسخة" (الصق) takes pasted JSON and restores it.
+- `exportSave()` returns the JSON and copies it (falling back to a hidden textarea with `execCommand('copy')` when the clipboard API is not available). `importSave(t)` parses the text, rejects anything that is not a JSON object, merges it over the defaults, saves, and refreshes the menu and the sheet. Invalid text and cancel both leave the save untouched.
+- Limit: it is local only (clipboard, no file and no server), and it replaces the whole save, so restoring an older copy rolls everything back.
+- Plan v343 (error screen when WebGL is missing) is skipped: engine.js already catches a failed renderer/world construction and shows the `#err` element with an Arabic message about 3D rendering, so that case is covered.
+- Tested: probe455 (both rows exist with their labels, the copy held the current save with rides 321, pasting {"rides":777,"lvl":3} changed the live save to 777/3, invalid text and cancel left the save unchanged, and the restored values survived a reload).
