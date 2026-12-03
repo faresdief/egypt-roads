@@ -7,7 +7,7 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - `index.html` is generated. `python3 build.py` splices `styles.css` and the 10 module
   scripts (order is in `build.py`) into it; `python3 build.py --check` verifies it is in
   sync. Never edit `index.html` by hand.
-- Bump `CACHE` in `sw.js` on every release. Current: `er-v318`.
+- Bump `CACHE` in `sw.js` on every release. Current: `er-v319`.
 - Publish: upload `index.html` + any changed module + `sw.js` through the GitHub web
   uploader on a new branch, open the PR, merge, wait ~60 s for Pages, then verify the
   live `sw.js` cache name and that the live `index.html` matches the local build byte
@@ -893,3 +893,10 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 - Respects the existing mute: the mute switch closes the master gain, so rain goes silent with everything else.
 - Limit: the rain has no separate volume slider, and the intensity is a fade rather than a changing rain amount, because the weather is still on/off only.
 - Tested: probe450 (rainGain is 0 when it is not raining, 0.02 / 0.06 / 0.10 at intensity 0 / 0.5 / 1, the live gain tracked the ramping intensity, the gain returned to 0 once the rain stopped, and the mute took the master gain to 0 and back to 0.55).
+
+## v319 — city ambience follows where you are
+
+- The city ambience loop now changes with where the car is instead of playing at a fixed level. `roam.areaCity()` returns a weight: 1 in the middle of the city, fading to 0.2 past about 1.6 km out, and capped at 0.15 on the two highways.
+- `audio.cityGain()` scales the city loop by that weight (0.3 + 0.7 x weight), so the middle of the city sounds exactly as before and the highways and the desert edge are quieter. The roam loop feeds `g.audio.cityK` every frame.
+- Limit: it is one weight by distance plus the highway check, not a per-district mix, and the crickets, wind and rain loops are unchanged.
+- Tested: probe451 (weight 1 at the city centre, 0.4 at 1.2 km, 0.2 at 2.5 km, 0.099 on the north-south highway; city gain 0.02 / 0.013 / 0.006 at weights 1 / 0.5 / 0; the live gain tracked the car's real position).
