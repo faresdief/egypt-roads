@@ -951,3 +951,11 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 - It is remembered in the save file as `ctlSeen`, so it appears once and never again. The full controls list stays where it was, in the menu, in both the keyboard and the touch versions.
 - Limit: it reuses the existing chapter card (`showDlg`), so it is a modal card like the chapter text, not a floating arrow pointing at each control. The touch wording was not seen end to end in headless: the mobile-viewport probe did not reach free roam inside its timeout, so only the keyboard wording was read on screen.
 - Tested: probe459 and probe459b (a fresh save showed the chapter card and then the controls card with the keyboard text, dismissing both left no card and `ctlSeen` 1, and a reload with the same save showed no controls card).
+
+## v327 — slow-frame timing log behind a debug flag
+
+- Added an opt-in frame timer. Opening the game with `?perf=1` in the URL shows a small monospace line in the bottom-left corner and prints a console line every 5 seconds: the average fps, how many frames took longer than 50 ms, and the worst frame in milliseconds. The same numbers are exposed as `SS.perf` (`{fps, slow, worst, frames}`) so the console or a probe can read them.
+- Without the flag nothing runs: no element is created, no timer, no console output, and play is unchanged.
+- Limit: it only reports. It keeps no history, writes no file, and does not touch the auto quality scaler (quality.js still tunes on its own). The 50 ms threshold and the 5 second window are fixed. Headless software rendering runs at about 1 fps here, so the probe proves the counter and the line work, not the numbers a real phone would show.
+- Tested: probe460 and probe461 (with `?perf=1` the `#perfLine` element exists and reads "fps 0.9 | slow 5 | worst 1169ms" with `SS.perf` matching it; without the flag there is no element, `SS.perf` stays unset and no perf line is printed).
+- Note for future edits: `engine.js` is a stale duplicate. `index.html` inlines `race.js` for the engine loop, not `engine.js`, so the first patch to this build changed nothing until it was applied to `race.js`. Both files now carry the same change; only `race.js` reaches players.
