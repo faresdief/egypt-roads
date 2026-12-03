@@ -826,3 +826,8 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 - The passenger now talks during a tour ride. When the ride chatter fires and the speed is normal, a tour picks a tour line instead of staying silent: with landmarks left it names the next one ("هو أعمدة الكرنك لسه بعيد؟"), and with none left it uses a generic tour line ("خد بالك من المطبات").
 - The existing fast/slow chatter still wins when the driver is speeding or crawling, and delivery and non-tour jobs are unchanged. Text only, no new meshes, no extra draw calls.
 - probe434: a tour with two landmarks says the first landmark name and leaves no unreplaced {n}; a tour with no landmarks left uses the generic lines; a normal fare ride says none of the tour lines.
+
+## v308 next-level reward preview (plan v321)
+- The level chip in the top bar (rank, level and the XP bar) now says what the next level pays. Tapping it pops "الترقية الجاية: مستوى N+1 | +X جنيه", and the same text sits on the chip as its title for desktop hover. X is (level+1) x 60, the exact amount finish() pays when that level is reached.
+- The chip had to take taps for that to work: it was inside a pointer-events:none HUD, so it now sets pointer-events:auto on itself only. Limit: a camera drag that starts exactly on the level chip no longer turns the view, everywhere else is unchanged. Size, colours and the XP bar are untouched and nothing new is drawn.
+- probe436: at 390px a real tap on the chip pops the line (level 3 says level 4 pays 240) and the chip title carries the same text; at level 1 it says level 2 pays 120. A tap only reaches the chip when no dialog sheet is open over the HUD, which is the normal playing state.
