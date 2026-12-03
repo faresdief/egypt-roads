@@ -271,3 +271,68 @@ Final (v350)
 - [done] v351 city draw calls measured per frame instead of once: 413 in one settled view (31 frames, 414,666 triangles) and 293 in another (15 frames), so the number is view-dependent and the worst view is about 83 over the 330 line; shadows do not account for the calls, material groups (47) are the multiplier (no code change)
 - [done] v352 the weekly goal pays 250 جنيه once when the counter reaches 20 rides in a week, once per week, saved with the counter
 - [done] v353 reset-progress row at the bottom of the missions sheet settings: two dialogs, the first naming exactly what is lost with live numbers, then every ss3d_/er_ save key is removed and the page reloads (no undo; the backup row sits right above it)
+
+## Plan v356 to v400 (written Dec 3 at Fares' request; nothing here starts until he approves)
+
+How this plan is written: it continues from v355 (the service-worker cache token bump). Every item was checked against what the game already has, so anything that exists (garage list, 9 upgrades, 33 achievements, 8 story chapters, backup/restore, steering and layout settings, mute and music volume, daily gift, weekly goal, reset progress, trip meter, speed unit, compass, minimap labels, rain sound, city ambience, crash sound scaling) is not repeated here. Rules that stay: free tools only, one visible change per version, no look change to an existing design beyond the item itself, taxi flow and free-roam stable, car never auto-steered, no walls on entrances or exits, no-stuck first, test at 390px, and draw calls under 330 in the worst city view.
+
+The performance budget is the real constraint. After v354 the taxi city is 287 draw calls per frame in the start view, and the scene already has 185 distinct materials, so the cheapest remaining wins are geometry merges and instancing, not new meshes. Any item below that adds objects is written to use instanced or merged geometry, and a version that pushes the worst view over 330 gets split or dropped. Anything that changes how the game looks is marked (look change) and needs Fares' OK before it is built.
+
+Phase A: finish the performance work (v356 to v360). No visible change in any of these.
+- v356 shadow pass only when the sun or a caster moves (look change: moving cars' shadows would update less often; needs a judgement call, so it is last in this phase and can be dropped)
+- v357 merge the remaining static props that are referenced by the game but never move (audit first, then merge, no look change)
+- v358 instance the repeated street props (lamps, palms, bollards, signs) that are still single meshes
+- v359 texture atlas for the six-material box props, so one material covers a box instead of six groups
+- v360 regression release with the per-frame number for every city view we can measure
+
+Phase B: jobs and story depth (v361 to v370). Logic and text, no new meshes, so no draw-call cost.
+- v361 a second mission chain in Cairo (3 linked jobs with a bonus, same shape as the Upper Egypt chain)
+- v362 the same for Port Said
+- v363 timed deliveries: a delivery job with a clock on the card and a small bonus when it lands early
+- v364 long-haul fares between cities (Cairo to Alexandria, Suez to Port Said) with a higher fare and a distance label
+- v365 passenger types with requests in text only: a nervous passenger who pays more for a clean ride, a hurried one who pays for speed
+- v366 tips on top of the fare when the ride ends clean and quick, shown as its own receipt row
+- v367 story chapter 9 and v368 chapter 10 (new chapters after the airport one, each two jobs)
+- v369 a daily challenge: one seeded job a day with a fixed reward, saved with the date so it cannot be farmed
+- v370 regression release for the jobs batch
+
+Phase C: economy and garage (v371 to v378)
+- v371 workshop repair: pay to bring damage down, priced by damage, in the existing shop sheet
+- v372 paint picker for owned cars (the colours already exist, this is a chooser)
+- v373 five new achievements for the new jobs (timed delivery, long-haul, clean streak)
+- v374 rank reward preview on the rank-up popup (text only)
+- v375 a car wash that makes the player car shine for a while (look change on the player car only, cheap)
+- v376 fuel price display on the minimap fuel markers (canvas text, no draw call)
+- v377 a coin sink that is not a punishment: a paid express lane at the Port Said toll plaza with a shorter queue
+- v378 regression release for the economy batch
+
+Phase D: places and traffic (v379 to v388). Every item here adds draw calls unless it is instanced, so each one is budgeted before it starts.
+- v379 a Sinai rest stop on the Suez highway: a canopy, a small shop and a fuel pump, about +4 draw calls (look: new place, nothing existing changes)
+- v380 feluccas on the Nile in Cairo and Aswan, instanced, +1 call
+- v381 microbuses as city traffic in Cairo, instanced, +1 call
+- v382 traffic lights at four Cairo intersections that never block a lane for long (logic plus small meshes; must not create a stuck case)
+- v383 a Cairo bridge landmark over the Nile (look: new structure, +3 to +6 calls)
+- v384 dust haze on the desert highways (look change: fog colour and distance, so it needs Fares' OK)
+- v385 Alexandria corniche props (instanced benches and kiosks)
+- v386 bus stops with waiting passengers (static, merged)
+- v387 city entry signs on the highway mouths (merged, +1 call each)
+- v388 regression release for the places batch, with a draw-call table for every city
+
+Phase E: sound, UI and settings (v389 to v395)
+- v389 two more radio stations, generated in WebAudio, no files and no download cost
+- v390 per-city ambience variants on top of the existing distance-based ambience
+- v391 a quick settings panel in the pause menu (the same settings as the missions sheet, one tap closer)
+- v392 a full map screen showing the cities and highways (canvas only, no draw calls)
+- v393 a colour-blind friendly HUD palette option (look change on the HUD only, opt-in)
+- v394 English interface toggle (large: every string, so it is one version of its own, and it is the riskiest item in this plan)
+- v395 regression release for the sound and UI batch
+
+Phase F: wrap-up (v396 to v400)
+- v396 full drive and touch-bot run in every city, fix whatever it finds (v397)
+- v398 draw-call, memory and load-time report across all cities
+- v399 dev-log cleanup, save migration check, and the notes for the whole v356-v400 run
+- v400 final release with a Fares-facing summary of what changed and what did not
+
+Not planned: multiplayer, cloud saves (they need a paid backend), real-map mode (cancelled), anything paid, and any change to the look of an existing design that is not an item above with (look change) next to it.
+
+If Fares wants a different order, the cheap rule is that Phase A and Phase B can swap freely; Phase D is the one that spends the draw-call budget, so it goes last if the budget gets tight.
