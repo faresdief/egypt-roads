@@ -755,6 +755,21 @@ Honest limits:
 - They are static merged geometry, not instanced, and they were not added to any other city.
 
 - I skipped the "microbuses as city traffic" item because it is already there: the Cairo traffic pool already includes the white microbus (CARS index 2, van shape), one slot in seven, since the traffic system was written. Nothing to add.
+## v369: Alexandria corniche bus stops with waiting passengers (Phase D)
+
+Five bus stops now stand along the Alexandria corniche at x -330, -210, -90, 30 and 150: a shelter with a roof, two posts, a glass back panel, a bench, a sign post with a blue board, and two waiting passengers each (legs, torso and head, colours cycling through four coats). Everything is one merged mesh with vertex colours, so the whole set costs one draw call.
+
+This item was pulled once before it shipped. The first build named the mesh busstop369 and the world's ring lift raised it 6 units above the ground, because that lift skips only meshes whose name starts with hwy. The placement probe caught it (world y 6 to 9), the build was reverted before any release, and the mesh was renamed hwybusstop369. It now reads y 0 to 3.
+
+Placement: the probe reads the world bounding box and the extreme vertices, and tests all five stop positions against the six Alexandria road rectangles and against the v368 benches. Shipped build: none inside a road rectangle, no bench within 4.5 units of a stop, 960 triangles. The world coordinates read a few units off the nominal ones because the whole scene is authored straight and bent by the world curve, the same as the buildings and the road rects beside them.
+
+Tests: build.py and --check pass. Draw calls: 362 in the Cairo start view and 362 on the corniche in one seeded session; the number moves between runs with traffic spawn (266 to 362 seen), so the honest claim is that the stops are one mesh and add one call when they are on screen. Teleporting onto the corniche gives no page errors. The fare-ride gate probe passes.
+
+Honest limits:
+- Static: no bus ever arrives, the passengers never board, and the stops are not sittable beyond the bench.
+- Only Alexandria has them; Cairo's blocks leave no pavement wide enough for a shelter without touching a building.
+- One merged mesh, not instanced.
+
 ## Decisions for Fares
 - (none yet)
 
