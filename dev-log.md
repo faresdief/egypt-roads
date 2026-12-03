@@ -914,6 +914,43 @@ Honest limits:
 - Only the start view of each city was measured, not a drive through the busiest streets.
 - The draw-call numbers move with traffic spawn between builds (see v378), so they compare cities within this run, not against older tables.
 
+## v399 and v400: notes for the v356 to v379 run, and the summary for Fares
+
+No game change. v375 does not exist as a game version: that number was a docs-only release for Fares' answer on Cairo traffic. The log is already ordered by version, so no cleanup was needed beyond this entry. Phase E (sound, UI and settings) was not approved and was not built. The summary below is what Fares gets.
+
+ملخص لفارس: من v356 لحد v379
+
+الجديد للاعب:
+- مشاوير سفر بين المدن (مثلاً "أستاذ سامي → الأقصر"): الأجرة كبيرة والوقت واسع لأن الطريق صحرا.
+- مكافأة توصيل سريع في الدليفري: الكارت بيعرض الوقت، ولو وصلت قبل ما يفضل 35% من الوقت بتاخد 15% زيادة.
+- 3 إنجازات جديدة للمشاوير الجديدة.
+- الورشة: صف تصليح (6 جنيه لكل 1% ضرر، أقل حاجة 40) وصف غسيل وتلميع بـ 120 جنيه، العربية بتلمع 60 ثانية.
+- شاشة الترقية بتقولك رتبتك وفاضل كام مستوى للرتبة الجاية.
+- أماكن جديدة (ديكور بس): استراحة سيناء على طريق السويس، فلايك في نيل القاهرة، كراسي وأكشاك على كورنيش إسكندرية، ومحطات أوتوبيس بركاب مستنيين.
+- لوحات مسافات خضرا قبل كارتة إسكندرية وبورسعيد، وقبل بوابة أسوان، وقبل كارتة السويس.
+- غبار خفيف على طرق الصحرا السريعة.
+
+إصلاحات:
+- كل مشوار كان بيوقع عند خط النهاية (من v352): اتصلح في v358.
+- اللعبة كانت بتفضل تفتح نسخة قديمة من الكاش: اتصلحت في v370.
+- مفيش حالة عربية تتعلق اتلاقت في 18 تشغيل بروبوت في المدن الستة.
+
+الأداء:
+- المدن 199 لـ 206 draw call، والمدن كلها بين 19 و21 ميجا ذاكرة JS.
+- القاهرة 338 (أعلى من الخط 330) بسبب 16 عربية ترافيك، وانت قلت نسيبها زي ما هي.
+
+حدود صادقة:
+- اللوحات والغبار والفلايك ديكور ثابت، والأرقام على اللوحات كلام شكلي مش مقاس من الخريطة.
+- الاختبار على متصفح من غير كارت شاشة، فمش بيعرض الصورة؛ الأماكن واتجاه اللوحات اتقاسوا بالأرقام مش بالعين.
+- زمن التحميل (حوالي 23 ثانية) من الاختبار على معالج برمجي، مش رقم تليفون.
+
+جرّب على التليفون:
+1. افتح اللعبة من جديد (لازم تاخد نسخة جديدة) وخد مشوار سفر من القاهرة لأي مدينة.
+2. اعمل دليفري ووصّل بسرعة وشوف سطر مكافأة التوصيل السريع في الإيصال.
+3. ادخل الورشة: صلّح عربية فيها ضرر وجرّب الغسيل والتلميع.
+4. اطلع على طريق إسكندرية وبورسعيد وأسوان وشوف لوحات المسافات، وعلى طريق السويس بالليل شوف الغبار.
+5. اتفرج على الفلايك في النيل وكورنيش إسكندرية ومحطات الأوتوبيس، وبلّغ لو أي حاجة شكلها مش حلو أو مش بتتحمل على التليفون.
+
 ## Decisions for Fares
 - Draw calls: Cairo's start view measured 362 in the per-city table, over the 330 line the plan set; the other five cities are 198 to 205. The cause is the 16 traffic agents in Cairo, each a merged car plus its glow sprites. Getting Cairo under 330 means showing fewer traffic cars, which makes the city feel emptier. I have not changed it: that is a taste call between a busy city and a number. If you want it under budget, say so and I will drop Cairo to 12 agents and re-measure.
 - DECIDED by Fares (relayed by main, 8:06 PM): leave Cairo traffic as is, no reduction in agent count. Cairo stays at 16 agents; the 362 draw calls in its start view are accepted.
