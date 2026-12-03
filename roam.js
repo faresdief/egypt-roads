@@ -512,6 +512,18 @@ class Roam{
      const ttx=new T.CanvasTexture(tc);ttx.encoding=T.sRGBEncoding;ttx.anisotropy=4;
      for(const fx of[1,-1]){const sg=new T.Mesh(new T.PlaneGeometry(16,4),new T.MeshBasicMaterial({map:ttx,fog:false}));sg.position.set(XT+fx*6.8,8.2,LZ);sg.rotation.y=fx>0?Math.PI/2:-Math.PI/2;sg.name='hwytollsign199';sc3.add(sg)}
      this.tollXs=XT;this.tollLz=LZ}
+    // v365: Sinai rest stop on the Suez highway: canopy, shop and a fuel pump, all merged into one mesh
+    {const SP2=[],SN3=[],SO2=[],RX2=2545,RZ2=104,BX=(w,hh,d,x,y,z,c)=>{const g=new T.BoxGeometry(w,hh,d).toNonIndexed();g.translate(x,y,z);const pa=g.attributes.position,na=g.attributes.normal;for(let q=0;q<pa.count;q++){SP2.push(pa.getX(q),pa.getY(q),pa.getZ(q));SN3.push(na.getX(q),na.getY(q),na.getZ(q));SO2.push(c[0],c[1],c[2])}};
+     const WH2=[.93,.93,.9],PO=[.62,.63,.66],SH=[.86,.83,.74],DK2=[.12,.14,.18],BL2=[.1,.3,.55],GY=[.55,.56,.58];
+     BX(30,.3,20,RX2,.15,RZ2,GY);
+     for(const dx of[-12,12])for(const dz of[-7,7])BX(.55,6,.55,RX2+dx,3.2,RZ2+dz,PO);
+     BX(28,.5,17,RX2,6.3,RZ2,WH2);BX(28.4,.22,17.4,RX2,6.66,RZ2,PO);
+     BX(9,3.6,6.4,RX2-8,1.9,RZ2+1.5,SH);BX(9.2,.35,6.6,RX2-8,3.75,RZ2+1.5,DK2);BX(7.6,1.1,.12,RX2-8,2.4,RZ2+4.72,DK2);
+     BX(1.4,2.4,1.4,RX2+7,1.35,RZ2-2,BL2);BX(1.7,.3,1.7,RX2+7,2.62,RZ2-2,WH2);
+     BX(3.2,.45,.9,RX2+1,.72,RZ2-5,PO);BX(.35,.9,.9,RX2-.4,.72,RZ2-5,PO);
+     const rg2=new T.BufferGeometry();rg2.setAttribute('position',new T.BufferAttribute(new Float32Array(SP2),3));rg2.setAttribute('normal',new T.BufferAttribute(new Float32Array(SN3),3));rg2.setAttribute('color',new T.BufferAttribute(new Float32Array(SO2),3));
+     const rm2=new T.Mesh(rg2,new T.MeshStandardMaterial({vertexColors:true,roughness:.72,metalness:.1}));rm2.name='sinaistop365';sc3.add(rm2);
+     this.restStopX=RX2;this.restStopZ=RZ2}
     // v204: sign for the Suez port dock
     {const pc=document.createElement('canvas');pc.width=512;pc.height=128;{const x=pc.getContext('2d');x.fillStyle='#14487a';x.fillRect(0,0,512,128);x.strokeStyle='#f4f8f4';x.lineWidth=8;x.strokeRect(6,6,500,116);x.fillStyle='#f4f8f4';x.textAlign='center';x.textBaseline='middle';x.font='700 62px Tahoma,Arial,sans-serif';x.fillText('ميناء السويس',256,46);x.font='700 34px Tahoma,Arial,sans-serif';x.fillText('Suez Port',256,96)}
      const pt=new T.CanvasTexture(pc);pt.encoding=T.sRGBEncoding;pt.anisotropy=4;const ps=new T.Mesh(new T.PlaneGeometry(14,3.5),new T.MeshBasicMaterial({map:pt,fog:false}));ps.position.set(3042.4,9.5,120);ps.rotation.y=-Math.PI/2;ps.name='hwyportsign204';sc3.add(ps);this.portSuez={x:3024,z:120}}
