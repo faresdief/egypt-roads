@@ -7,7 +7,7 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - `index.html` is generated. `python3 build.py` splices `styles.css` and the 10 module
   scripts (order is in `build.py`) into it; `python3 build.py --check` verifies it is in
   sync. Never edit `index.html` by hand.
-- Bump `CACHE` in `sw.js` on every release. Current: `er-v323`.
+- Bump `CACHE` in `sw.js` on every release. Current: `er-v324`.
 - Publish: upload `index.html` + any changed module + `sw.js` through the GitHub web
   uploader on a new branch, open the PR, merge, wait ~60 s for Pages, then verify the
   live `sw.js` cache name and that the live `index.html` matches the local build byte
@@ -929,3 +929,11 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 - Limit: it is local only (clipboard, no file and no server), and it replaces the whole save, so restoring an older copy rolls everything back.
 - Plan v343 (error screen when WebGL is missing) is skipped: engine.js already catches a failed renderer/world construction and shows the `#err` element with an Arabic message about 3D rendering, so that case is covered.
 - Tested: probe455 (both rows exist with their labels, the copy held the current save with rides 321, pasting {"rides":777,"lvl":3} changed the live save to 777/3, invalid text and cancel left the save unchanged, and the restored values survived a reload).
+
+## v324 — old saves are cleaned up on load
+
+- `loadD()` now repairs a save instead of trusting it. Missing keys still fall back to the defaults, and now a save with the wrong shapes is fixed: numbers that are not finite become the default (rides, km, earned, best, crashes, ch, cp, xp, lvl), out-of-range values are clamped (lvl at least 1, stv 0-2, mus 0-3), and `hist`, `ach`, `up` and `paint` are reset to their proper empty shapes if they are not objects or arrays. The save also gets a version marker `sv: 1`.
+- This protects players whose save came from an older build or was edited by hand: the game now boots to the menu and the missions sheet opens instead of reading NaN or crashing on a string where a list should be.
+- Limit: it repairs known keys only; it does not rename or migrate old keys that no longer exist, and it does not touch the separate coins/garage keys.
+- Decisions for Fares: plan v345 (reset-progress confirm dialog) is skipped for now. There is no reset-progress action anywhere in the game today, so there is nothing to confirm, and adding a button that wipes the save without his say-so could destroy his own progress with one mistap. If he wants a reset, it should be his call: the safe version is a two-step confirm that names what will be lost.
+- Tested: probe457 (an old save `{coins:5,lvl:2,rides:"x",km:null,hist:"oops",ach:[1,2],up:7,stv:9,mus:99}` loads as lvl 2, rides 0, km 0, hist [], ach {}, up {e,t,k}, stv 1, mus 2, sv 1, every default key present, the missions sheet opens, and the repaired save survives a reload with the game reaching ROAM).
