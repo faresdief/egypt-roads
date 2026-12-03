@@ -557,6 +557,13 @@ class Roam{
      for(const dz of[-9,9])PS(.6,9.6,.6,2400,4.8,104+dz,[.62,.63,.66]);
      const pg2=new T.BufferGeometry();pg2.setAttribute('position',new T.BufferAttribute(new Float32Array(PP2),3));pg2.setAttribute('normal',new T.BufferAttribute(new Float32Array(NN2),3));pg2.setAttribute('color',new T.BufferAttribute(new Float32Array(CC2),3));
      const pm2=new T.Mesh(pg2,new T.MeshStandardMaterial({vertexColors:true,roughness:.7,metalness:.15}));pm2.name='hwysign366posts';sc3.add(pm2)}
+    // v376: distance sign before the Alexandria toll plaza (toll z -2450), facing traffic that leaves Cairo, on the driver's right outside the road
+    {const cc=document.createElement('canvas');cc.width=512;cc.height=160;{const x=cc.getContext('2d');x.fillStyle='#1b5e20';x.fillRect(0,0,512,160);x.strokeStyle='#f4f8f4';x.lineWidth=8;x.strokeRect(6,6,500,148);x.fillStyle='#f4f8f4';x.textAlign='right';x.textBaseline='middle';x.font='700 44px Tahoma,Arial,sans-serif';x.fillText('الإسكندرية 60 كم',494,46);x.fillText('برج العرب 35 كم',494,92);x.fillText('القاهرة 160 كم',494,136)}
+     const ttx3=new T.CanvasTexture(cc);ttx3.encoding=T.sRGBEncoding;ttx3.anisotropy=4;
+     const sm3=new T.Mesh(new T.PlaneGeometry(22,7),new T.MeshBasicMaterial({map:ttx3,fog:false,side:T.DoubleSide}));sm3.position.set(-16,6.2,-2400);sm3.name='hwysign376';sc3.add(sm3);
+     const PP3=[],NN3=[],CC3=[];for(const dx of[-9,9]){const g=new T.BoxGeometry(.6,9.6,.6).toNonIndexed();g.translate(-16+dx,4.8,-2400-.6);const pa=g.attributes.position,na=g.attributes.normal;for(let q=0;q<pa.count;q++){PP3.push(pa.getX(q),pa.getY(q),pa.getZ(q));NN3.push(na.getX(q),na.getY(q),na.getZ(q));CC3.push(.62,.63,.66)}}
+     const pg3=new T.BufferGeometry();pg3.setAttribute('position',new T.BufferAttribute(new Float32Array(PP3),3));pg3.setAttribute('normal',new T.BufferAttribute(new Float32Array(NN3),3));pg3.setAttribute('color',new T.BufferAttribute(new Float32Array(CC3),3));
+     const pm3=new T.Mesh(pg3,new T.MeshStandardMaterial({vertexColors:true,roughness:.7,metalness:.15}));pm3.name='hwysign376posts';sc3.add(pm3)}
     // v204: sign for the Suez port dock
     {const pc=document.createElement('canvas');pc.width=512;pc.height=128;{const x=pc.getContext('2d');x.fillStyle='#14487a';x.fillRect(0,0,512,128);x.strokeStyle='#f4f8f4';x.lineWidth=8;x.strokeRect(6,6,500,116);x.fillStyle='#f4f8f4';x.textAlign='center';x.textBaseline='middle';x.font='700 62px Tahoma,Arial,sans-serif';x.fillText('ميناء السويس',256,46);x.font='700 34px Tahoma,Arial,sans-serif';x.fillText('Suez Port',256,96)}
      const pt=new T.CanvasTexture(pc);pt.encoding=T.sRGBEncoding;pt.anisotropy=4;const ps=new T.Mesh(new T.PlaneGeometry(14,3.5),new T.MeshBasicMaterial({map:pt,fog:false}));ps.position.set(3042.4,9.5,120);ps.rotation.y=-Math.PI/2;ps.name='hwyportsign204';sc3.add(ps);this.portSuez={x:3024,z:120}}
@@ -1066,7 +1073,7 @@ class Roam{
    if(g.morphAttributes&&Object.keys(g.morphAttributes).length)return;
    if(skip.has(o))return;
    let a=o.parent,bad=false;while(a&&a!==sc){if(skip.has(a)){bad=true;break}a=a.parent}if(bad)return;
-   if(!keepM.has(m.uuid)){const k=sig(m);const c=canon.get(k);if(c)o.material=c;else canon.set(k,m)}
+   if(!keepM.has(m.uuid)){const k=sig(m)+(m.isMeshBasicMaterial&&m.map?'|'+m.map.uuid:'');const c=canon.get(k);if(c)o.material=c;else canon.set(k,m)}
    const mm=o.material;const key=mm.uuid+'|'+(!!mm.vertexColors)+'|'+(o.castShadow?1:0)+'|'+(o.receiveShadow?1:0);
    let arr=bkt.get(key);if(!arr){arr=[];bkt.set(key,arr)}arr.push(o)});
   let made=0;
