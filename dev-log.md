@@ -7,7 +7,7 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - `index.html` is generated. `python3 build.py` splices `styles.css` and the 10 module
   scripts (order is in `build.py`) into it; `python3 build.py --check` verifies it is in
   sync. Never edit `index.html` by hand.
-- Bump `CACHE` in `sw.js` on every release. Current: `er-v315`.
+- Bump `CACHE` in `sw.js` on every release. Current: `er-v316`.
 - Publish: upload `index.html` + any changed module + `sw.js` through the GitHub web
   uploader on a new branch, open the PR, merge, wait ~60 s for Pages, then verify the
   live `sw.js` cache name and that the live `index.html` matches the local build byte
@@ -869,3 +869,11 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 - Applied in `sim()` before `p.step`, so it only filters the input, not the physics.
 - Limit: it changes how fast the steering reaches full lock, not the top speed of the steering itself; with tilt steering on, the tilt signal is filtered too.
 - Tested: probe447 (labels cycle, saved value survives a reload, ramp measured: عادي instant -1.0, تقيل -0.072 after one frame and -0.258 after four, خفيف -0.224 after one).
+
+## v316 — left-hand layout option
+
+- New row in the missions-sheet settings section: "وضع اليد اليسرى", مفعّل / مقفول, saved in the save file (`d.lefty`), default off (the layout is unchanged for everyone else).
+- When on, `document.body` gets a `lefty` class: `#touch` flips to `flex-direction:row-reverse`, so the steering wheel sits on the right and the pedals on the left, and the speed dash moves from the top-left to the top-right.
+- CSS only plus one class toggle (`applyLeft()` called from `uiFull()`); no new meshes, no change to driving physics.
+- Limit: it mirrors the driving controls and the speed dash, not the whole HUD (the top status bar and the tool buttons keep their places). Desktop layout is unaffected because the touch controls only show on touch devices.
+- Tested: probe448 (wheel left edge 14 -> 240 px and pedals 234 -> 14 px when the option turns on, computed flex-direction row-reverse, label flips, value survives a reload).
