@@ -7,7 +7,7 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - `index.html` is generated. `python3 build.py` splices `styles.css` and the 10 module
   scripts (order is in `build.py`) into it; `python3 build.py --check` verifies it is in
   sync. Never edit `index.html` by hand.
-- Bump `CACHE` in `sw.js` on every release. Current: `er-v324`.
+- Bump `CACHE` in `sw.js` on every release. Current: `er-v325`.
 - Publish: upload `index.html` + any changed module + `sw.js` through the GitHub web
   uploader on a new branch, open the PR, merge, wait ~60 s for Pages, then verify the
   live `sw.js` cache name and that the live `index.html` matches the local build byte
@@ -937,3 +937,10 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 - Limit: it repairs known keys only; it does not rename or migrate old keys that no longer exist, and it does not touch the separate coins/garage keys.
 - Decisions for Fares: plan v345 (reset-progress confirm dialog) is skipped for now. There is no reset-progress action anywhere in the game today, so there is nothing to confirm, and adding a button that wipes the save without his say-so could destroy his own progress with one mistap. If he wants a reset, it should be his call: the safe version is a two-step confirm that names what will be lost.
 - Tested: probe457 (an old save `{coins:5,lvl:2,rides:"x",km:null,hist:"oops",ach:[1,2],up:7,stv:9,mus:99}` loads as lvl 2, rides 0, km 0, hist [], ach {}, up {e,t,k}, stv 1, mus 2, sv 1, every default key present, the missions sheet opens, and the repaired save survives a reload with the game reaching ROAM).
+
+## v325 — hint when the car cannot move
+
+- The stuck detector already measured "throttle held but the car is not moving" in 1.6 second windows but did nothing with the result. It now counts those windows, and after four in a row (about 6.4 seconds) it shows one popup: "مش قادر تتحرك؟ اضغط \"إعادة للطريق\" فوق (أو حرف T)", pointing at the existing HUD button and the T key.
+- It never repeats while the car stays stuck, and it only comes back after the car has actually moved (3.5 m) and got stuck again. With the throttle released it never fires, so stopping at a light or waiting in traffic stays quiet.
+- Limit: it is a hint only. It does not move the car, change the recovery, or stop the countdown while the player is reversing out; the recovery button and the T key behave exactly as before.
+- Tested: probe458 (six stuck windows gave exactly one hint, moving 20 m reset the counter, getting stuck again gave a second hint, and eight windows with no throttle gave none).
