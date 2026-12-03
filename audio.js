@@ -38,9 +38,13 @@ class AudioEngine{
  const src=(type,fr,q)=>{const n=c.createBufferSource();n.buffer=b;n.loop=true;const f=c.createBiquadFilter();f.type=type;f.frequency.value=fr;f.Q.value=q;const g=c.createGain();g.gain.value=0;n.connect(f);f.connect(g);g.connect(this.m);n.start();return g};
  this.A={rain:src('highpass',3200,.5),wind:src('lowpass',500,.6),city:src('bandpass',140,.7)};
  const o=c.createOscillator();o.type='sine';o.frequency.value=4300;const l=c.createOscillator();l.frequency.value=13;const lg=c.createGain();lg.gain.value=.5;const cg=c.createGain();cg.gain.value=0;const lm=c.createGain();lm.gain.value=.5;
- l.connect(lg);lg.connect(lm.gain);o.connect(lm);lm.connect(cg);cg.connect(this.m);o.start();l.start();this.A.cri=cg}
+ l.connect(lg);lg.connect(lm.gain);o.connect(lm);lm.connect(cg);cg.connect(this.m);o.start();l.start();this.A.cri=cg;
+ // City zone layer: waves (sea cities) and a faint river breeze with soft chirps (Luxor, Aswan)
+ const sw=c.createBufferSource();sw.buffer=b;sw.loop=true;const sf=c.createBiquadFilter();sf.type='lowpass';sf.frequency.value=520;sf.Q.value=.4;const sg=c.createGain();sg.gain.value=0;const sl=c.createOscillator();sl.frequency.value=.13;const slg=c.createGain();slg.gain.value=.012;sl.connect(slg);slg.connect(sg.gain);sw.connect(sf);sf.connect(sg);sg.connect(this.m);sw.start();sl.start();this.zs=sg;
+ const nw=c.createBufferSource();nw.buffer=b;nw.loop=true;const nf=c.createBiquadFilter();nf.type='bandpass';nf.frequency.value=1400;nf.Q.value=.6;const ng2=c.createGain();ng2.gain.value=0;nw.connect(nf);nf.connect(ng2);ng2.connect(this.m);nw.start();this.zn=ng2}
+ zone(z,on){const c=this.ctx;if(!c||!this.zs)return;const t=c.currentTime;this.zs.gain.setTargetAtTime(on&&z==='sea'?.03:0,t,1.2);this.zn.gain.setTargetAtTime(on&&z==='nile'?.012:0,t,1.2);if(on&&z==='nile'&&Math.random()<.004)this.tone(3000+Math.random()*1500,.07,'sine',.012,0,2400+Math.random()*900)}
  amb(atm,on){const c=this.ctx;if(!c)return;this.ambInit();const t=c.currentTime,A=this.A,w=on?{rain:this.rainGain(),wind:atm==='fog'?.05:.018,city:this.cityGain(),cri:atm==='night'?.012:0}:{rain:0,wind:0,city:0,cri:0};
- for(const k in w)A[k].gain.setTargetAtTime(w[k],t,.6)}
+ for(const k in w)A[k].gain.setTargetAtTime(w[k],t,.6);this.zone(this.zn2,on)}
  update(pct,drift,on,thr){const c=this.ctx;if(!c)return;const t=c.currentTime;this.amb(this.atm,on);pct=Math.max(0,Math.min(1,pct||0));thr=thr||0;
  const P=PROF[this.prof]||PROF.verna;if(this._pk!==this.prof){this._pk=this.prof;for(let i=0;i<3;i++)this.eo[i].o.type=P.t[i]}
  const base=P.b+pct*P.s,load=on?(.35+thr*.65):0;

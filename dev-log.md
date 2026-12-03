@@ -1003,6 +1003,12 @@ No game change. v375 does not exist as a game version: that number was a docs-on
 - Limits: not audible in headless tests. Tested that it builds, follows the update call and never throws. Volume needs Fares's ears; one constant (0.06 multiplier, cap 0.045) in audio.js.
 - No UI or text changes.
 
+## v394 - per-city ambience (audio only)
+- Within 700 m of the Alexandria or Port Said centre: soft slow waves (low-passed noise swelling every ~8 s, gain 0.03). Within 700 m of Luxor or Aswan: a faint river breeze plus rare soft chirps (gain 0.012). Fades in and out over a couple of seconds. Cairo and Suez unchanged.
+- Goes through the master volume (mute silences it). The zone check is a few distance tests per frame.
+- Limits: not audible in headless. Tested zones by position (Cairo none, Alexandria and Port Said sea, Luxor and Aswan nile, between cities none), and that updates never throw. Volumes are constants in audio.js zone(); Suez has no layer because I did not have its centre.
+- No UI or text changes.
+
 ## Decisions for Fares
 - Draw calls: Cairo's start view measured 362 in the per-city table, over the 330 line the plan set; the other five cities are 198 to 205. The cause is the 16 traffic agents in Cairo, each a merged car plus its glow sprites. Getting Cairo under 330 means showing fewer traffic cars, which makes the city feel emptier. I have not changed it: that is a taste call between a busy city and a number. If you want it under budget, say so and I will drop Cairo to 12 agents and re-measure.
 - DECIDED by Fares (relayed by main, 8:06 PM): leave Cairo traffic as is, no reduction in agent count. Cairo stays at 16 agents; the 362 draw calls in its start view are accepted.
