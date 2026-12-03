@@ -838,7 +838,23 @@ Honest limits:
 - The sample per city is small (6 to 11 frames), so these are indicative, not tight.
 - Only the start view of each city was measured; a drive through the city centre with the ring road in frame would read higher.
 
+## v374: the jerky-bot drive run in all six cities (Phase F)
+
+Eighteen runs: three per city, 90 seconds of game time each, with a bot that holds the throttle and changes steering every half second to a second and a half, brakes at random, and starts from the city centre. The bot runs the game's own physics step, so this exercises the real collision and traffic code without rendering.
+
+Result: no stuck case. The longest time any run spent below walking pace after the first three seconds was 7.2 seconds, in Cairo on the boulevard near x -148 where the bot was holding the throttle into the median; every run recovered on its own and finished with the car moving. The other cities peaked between 2.6 and 6.6 seconds, all against kerbs, the quay wall in Alexandria, or a parked car, and all recovered.
+
+Distances covered in 90 seconds ranged from 456 to 1645 units, with Suez the fastest (straight highway) and Port Said the tightest. No page errors in any run.
+
+This is the Phase F item that was supposed to be "drive every city and fix what it finds". It found nothing to fix, so nothing was changed in this version; the log entry is the deliverable.
+
+Honest limits:
+- The bot is not a person: it never reverses out of a corner deliberately, and it does not try to park, so a human who wedges the car nose-first into a wall in a tight spot is not covered by this run.
+- Ninety seconds per run and three runs per city is a sample, not a proof for every corner of every city.
+
 ## Decisions for Fares
+- Draw calls: Cairo's start view measured 362 in the per-city table, over the 330 line the plan set; the other five cities are 198 to 205. The cause is the 16 traffic agents in Cairo, each a merged car plus its glow sprites. Getting Cairo under 330 means showing fewer traffic cars, which makes the city feel emptier. I have not changed it: that is a taste call between a busy city and a number. If you want it under budget, say so and I will drop Cairo to 12 agents and re-measure.
+
 - (none yet)
 
 ## v289 shop upgrade summary
