@@ -974,6 +974,12 @@ No game change. v375 does not exist as a game version: that number was a docs-on
 - Counters: csB (best challenge streak, added in v381), lxTour and travelN (already existed).
 - Tests: probe540 (each unlocks at its number, pays once, locked one below), fare ride passes.
 
+## v384 - login streak past day 7
+- The daily gift stops growing at day 7 (140). Now every 7th day after that (14, 21, 28...) adds 300 coins (DAILY_REW.loginWeek). Two new achievements: 14 days in a row (+900) and 30 days in a row (+2500).
+- Uses the existing dlS counter, so no new data. Amounts in DAILY_REW / ACH, easy to change.
+- Limits: phone clock decides the day, no server. Missing one day resets the streak (as before).
+- Tests: probe541 (save at day 13, next day gives day 14, achievement unlocked, payout sums match: 140 + 300 + 900 + earlier achievements + the old login bonus), fare ride passes.
+
 ## Decisions for Fares
 - Draw calls: Cairo's start view measured 362 in the per-city table, over the 330 line the plan set; the other five cities are 198 to 205. The cause is the 16 traffic agents in Cairo, each a merged car plus its glow sprites. Getting Cairo under 330 means showing fewer traffic cars, which makes the city feel emptier. I have not changed it: that is a taste call between a busy city and a number. If you want it under budget, say so and I will drop Cairo to 12 agents and re-measure.
 - DECIDED by Fares (relayed by main, 8:06 PM): leave Cairo traffic as is, no reduction in agent count. Cairo stays at 16 agents; the 362 draw calls in its start view are accepted.
