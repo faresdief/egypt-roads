@@ -834,6 +834,15 @@ class Roam{
    W(B.x0-1,(B.z0+B.z1)/2,1.2,d0);{let zc=B.z0-2;const gs=this.ringCon.map(c=>[c.z-c.hw,c.z+c.hw]);for(const g of gs.concat([[B.z1+3,B.z1+3]])){if(g[0]-zc>.5)W(B.x1+1,(zc+g[0])/2,1.2,g[0]-zc);zc=g[1]}}
    {const RX=this.ringX,RZ=this.ringZ;W(RX+15.8,(-RZ-1-115)/2,1.2,-115+RZ+1);W(RX+15.8,(235+RZ+1)/2,1.2,RZ+1-235);0}}
   {const wt2=new T.Mesh(new T.PlaneGeometry(80,NB*PITCH+300,2,18),new T.MeshStandardMaterial({color:col(0x0d2a44),roughness:.15,metalness:.4,emissive:col(0x0a2438),emissiveIntensity:.7}));wt2.rotation.x=-Math.PI/2;wt2.position.set(this.bounds.x0-52,-.01,0);sc3.add(wt2);this.nile={x:sc(0),z:sc(5)}}
+    // v367: feluccas moored on the Cairo Nile, merged into one mesh
+    {const FX=this.bounds.x0-52,SP3=[],SN4=[],SO3=[],FB=(w,hh,d,x,y,z,c,ry)=>{const g=new T.BoxGeometry(w,hh,d).toNonIndexed();if(ry)g.rotateY(ry);g.translate(x,y,z);const pa=g.attributes.position,na=g.attributes.normal;for(let q=0;q<pa.count;q++){SP3.push(pa.getX(q),pa.getY(q),pa.getZ(q));SN4.push(na.getX(q),na.getY(q),na.getZ(q));SO3.push(c[0],c[1],c[2])}};
+     const HULL=[.55,.36,.20],DECK=[.74,.62,.47],SAIL=[.95,.93,.88],MAST=[.42,.30,.20];
+     for(const[dx,z,ry]of[[-18,-320,.35],[16,-140,-.5],[-22,60,.15],[12,240,-.3],[-14,430,.6]]){const bx=FX+dx;
+      FB(3.2,.7,11,bx,.35,z,HULL,ry);FB(2.4,.25,8.4,bx,.78,z,DECK,ry);FB(.22,6.2,.22,bx,3.4,z,MAST,ry);
+      FB(.18,4.4,3.2,bx+.9,4.8,z,SAIL,ry);FB(3.6,.16,.16,bx,6.1,z,MAST,ry)}
+     const fg2=new T.BufferGeometry();fg2.setAttribute('position',new T.BufferAttribute(new Float32Array(SP3),3));fg2.setAttribute('normal',new T.BufferAttribute(new Float32Array(SN4),3));fg2.setAttribute('color',new T.BufferAttribute(new Float32Array(SO3),3));
+     const fm2=new T.Mesh(fg2,new T.MeshStandardMaterial({vertexColors:true,roughness:.75,metalness:.05}));fm2.name='nilefelucca367';sc3.add(fm2);this.felX=FX}
+
  // v53: Nile bridge over the river on the desert road, plus two footbridges over the boulevard (merged into 2 meshes)
  {const BR=new Geo(),LIT=new Geo(),ST=[.80,.80,.78],CN=[.74,.74,.72],AS=[.17,.18,.20],DK=[.26,.28,.32];
   const bar=(G,ax,ay,az,bx,by,bz,w,t)=>{const dx=bx-ax,dy=by-ay,L=Math.hypot(dx,dy)||1,px=-dy/L*w/2,py=dx/L*w/2,zz=w/2;
