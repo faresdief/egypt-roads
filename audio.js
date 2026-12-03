@@ -61,6 +61,8 @@ class AudioEngine{
  crashLevel(f){return Math.max(0,Math.min(1,((f===undefined?6:f)-2)/8))}
  thud(f){const L=this.crashLevel(f);this.tone(150-70*L,.18+.28*L,'sine',.1+.5*L,0,40-12*L)}
  coin(n){const now=(typeof performance!=='undefined'?performance.now():Date.now());this.cnT=this.cnT||0;this.cn=now-this.cnT<4000?Math.min(4,(this.cn||0)+1):1;this.cnT=now;const k=Math.min(4,Math.max(1,n||this.cn))-1,mu=Math.pow(2,k*2/12);this.tone(988*mu,.08,'square',.06);this.tone(1319*mu,.2,'square',.06,.08)}
+ ping(){this.tone(880,.12,'sine',.07);this.tone(1175,.22,'sine',.07,.11)}
+ fare(){this.tone(523,.14,'triangle',.07,.3);this.tone(659,.14,'triangle',.07,.42);this.tone(784,.14,'triangle',.07,.54);this.tone(1047,.4,'triangle',.08,.66)}
  flash(){this.tone(2200,.12,'triangle',.08)}
  unlock(){this.tone(660,.1,'square',.07);this.tone(880,.1,'square',.07,.1);this.tone(1320,.22,'square',.07,.2)}
  music(st){const c=this.ctx;if(!c)return;if(this.mtm){clearInterval(this.mtm);this.mtm=null}if(!st)return;let i=0;const sc=st===1?[0,3,5,7,10,12,10,7]:[0,4,7,12,7,4],base=st===1?220:262,tp=st===1?'triangle':'square';this.mtm=setInterval(()=>{if(this.muted)return;const n=sc[i%sc.length];i++;this.tone(base*Math.pow(2,n/12),.24,tp,.045,0,null,this.mg);if(i%2===0)this.tone(base/4,.32,'sine',.05,0,null,this.mg)},290)}
