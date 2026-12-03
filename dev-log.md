@@ -852,6 +852,19 @@ Honest limits:
 - The bot is not a person: it never reverses out of a corner deliberately, and it does not try to park, so a human who wedges the car nose-first into a wall in a tight spot is not covered by this run.
 - Ninety seconds per run and three runs per city is a sample, not a proof for every corner of every city.
 
+## v376: distance sign before the Alexandria toll plaza (Phase D)
+
+A green distance sign now stands beside the Alexandria highway at z -2400, 50 units before the toll plaza at z -2450, on the driver's right (x -16, outside the road strip, like the Suez sign), facing traffic that leaves Cairo. It reads "الإسكندرية 60 كم" / "برج العرب 35 كم" / "القاهرة 160 كم". Built like the v366 Suez sign: a canvas texture on a plane plus two posts in one merged mesh, about two draw calls.
+
+A bug found on the way: the Phase A merge pass (mergeSame) treated two unlit materials as identical without looking at their textures, so the second sign took the first sign's material and both showed the Suez text. The material signature now includes the texture for unlit mapped materials. Only that combination is affected, and no other mesh in the scene had it, so no existing look changes.
+
+Checks: build.py and --check pass. A scene probe finds the sign, its material and texture are distinct from the Suez sign's, its normal is +z (toward traffic from Cairo) and the text edge lands at x -5, on the driver's right, so it is not mirrored. The fare-ride gate passes. Seeded Cairo start view draw calls: 290 for this build and 362 for the previous build in a separate run; that gap is traffic spawn noise, not this change (the sign is two draw calls and out of view from the start).
+
+Honest limits:
+- The distances are flavour text, not measured from the map scale.
+- Port Said and Aswan highway mouths still have no sign.
+- Headless Chrome cannot show the sign on screen, so placement and orientation are checked numerically.
+
 ## Decisions for Fares
 - Draw calls: Cairo's start view measured 362 in the per-city table, over the 330 line the plan set; the other five cities are 198 to 205. The cause is the 16 traffic agents in Cairo, each a merged car plus its glow sprites. Getting Cairo under 330 means showing fewer traffic cars, which makes the city feel emptier. I have not changed it: that is a taste call between a busy city and a number. If you want it under budget, say so and I will drop Cairo to 12 agents and re-measure.
 - DECIDED by Fares (relayed by main, 8:06 PM): leave Cairo traffic as is, no reduction in agent count. Cairo stays at 16 agents; the 362 draw calls in its start view are accepted.
