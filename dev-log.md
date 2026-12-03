@@ -1020,3 +1020,11 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 - The fare-completion path now calls one small `wkTick()` instead of an inline block, which is also what the probe drives.
 - Limit: it is a fixed 250 for every week, with no scaling for a longer streak, and it counts rides only (deliveries and tour legs do not add to the weekly counter, same as before).
 - Tested: probe468 (19 ticks left the balance alone, the 20th paid exactly 250, set the flag and showed the popup, five more ticks paid nothing more, and a stale week bucket rolled over to the current week at n=1 with the bonus available again). The first probe run also caught a real bug: the flag was only in memory until the next fare save, so a reload between the bonus and that save could pay it twice. `wkTick()` now saves the moment the bonus pays, and the re-run shows the flag in the stored save.
+
+## v353 — reset progress, with a two-step confirm
+
+- The missions sheet has a new row at the bottom of the settings, after the backup rows: "مسح التقدم (مش هينفع ترجع)" with an "امسح" button. It is deliberately low-contrast and the last thing in the sheet, so it cannot be hit by accident.
+- Pressing it asks twice. The first dialog names exactly what will be lost, with the live numbers filled in: "مسح التقدم؟ هتخسر: {coins} جنيه، و{cars} عربية اشتريتها، و{up}/9 ترقيات، والمستوى {lvl}، والرتبة، والإنجازات، وإحصائيات المشاوير، وإعداداتك. مفيش رجوع." The second is the final check: "متأكد؟ ده المسح النهائي ومش هينفع ترجّع تقدمك." Saying no to either one changes nothing.
+- If both are accepted it removes every save key this game writes (`ss3d_*` and `er_*`) and reloads the page, so the game starts fresh. The removal is in `wipeSave()` and the dialogs are in `resetAll()`, which keeps the destructive part testable on its own.
+- Limit: it is a full wipe with no undo and no export first, so the honest advice on the screen is the backup row right above it. It does not touch anything outside this game's own keys.
+- Tested: probe469 (the row exists with its label, answering no to the first dialog returned 0 and left every key in place, answering yes then no to the second also returned 0 with every key still there, and calling `wipeSave()` directly removed all of the game's keys and reported how many).
