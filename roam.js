@@ -79,7 +79,7 @@ class Roam{
  rank(){return RANKS[Math.min(RANKS.length-1,Math.floor((this.d.lvl-1)/2))]}
  initMenu(){const m=document.querySelector('.modes-card');if(!m||$('roamCard'))return;const c=document.createElement('div');c.className='card';c.id='roamCard';
   c.innerHTML='<h2>مدينة التاكسي</h2><p class="foot" id="rmInfo" style="margin:0 0 10px"></p><button class="btn primary" id="rmGo">ابدأ الشغل في المدينة</button>';m.parentNode.insertBefore(c,m);
-  $('rmGo').onclick=()=>{this.g.audio.init();this.start()};this.menuUi()}
+  $('rmGo').onclick=()=>{const b=$('rmGo');if(b.dataset.ld)return;this.g.audio.init();const t0=b.textContent;b.dataset.ld=1;b.textContent='بيحمّل المدينة...';setTimeout(()=>{try{this.start()}finally{delete b.dataset.ld;b.textContent=t0}},60)};this.menuUi()}
  menuUi(){const e=$('rmInfo');if(!e)return;const d=this.d;e.textContent='ليل القاهرة المفتوح: خد ركّاب ووصّلهم، واكسب فلوس وخبرة. '+this.rank()+' - مستوى '+d.lvl+' | مشاوير: '+d.rides+' | أرباح: '+d.earned+' جنيه'+(d.rateN?' | تقييمك: ★'+d.rate:'')+(d.rides?' | مسافة: '+d.km.toFixed(1)+' كم | أحسن مشوار: '+d.best+' جنيه':'')+(d.ch<CH.length?' | الفصل '+(d.ch+1)+': '+CH[d.ch].t:' | خلّصت كل الفصول')+(d.day&&d.day.list?' | مهام النهاردة: '+d.day.list.filter(m=>m.p>=m.n).length+'/'+d.day.list.length:'')}
  initHud(){if($('rhud'))return;const st=document.createElement('style');st.textContent=
   '#rhud{position:fixed;inset:0;z-index:2;pointer-events:none;direction:rtl}#rhud .rtop{position:absolute;top:calc(var(--sat) + 10px);left:calc(var(--sal) + 12px);right:calc(var(--sar) + 64px);display:flex;gap:6px;flex-wrap:wrap}'+
