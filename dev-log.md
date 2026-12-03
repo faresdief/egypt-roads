@@ -7,7 +7,7 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - `index.html` is generated. `python3 build.py` splices `styles.css` and the 10 module
   scripts (order is in `build.py`) into it; `python3 build.py --check` verifies it is in
   sync. Never edit `index.html` by hand.
-- Bump `CACHE` in `sw.js` on every release. Current: `er-v316`.
+- Bump `CACHE` in `sw.js` on every release. Current: `er-v317`.
 - Publish: upload `index.html` + any changed module + `sw.js` through the GitHub web
   uploader on a new branch, open the PR, merge, wait ~60 s for Pages, then verify the
   live `sw.js` cache name and that the live `index.html` matches the local build byte
@@ -877,3 +877,11 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 - CSS only plus one class toggle (`applyLeft()` called from `uiFull()`); no new meshes, no change to driving physics.
 - Limit: it mirrors the driving controls and the speed dash, not the whole HUD (the top status bar and the tool buttons keep their places). Desktop layout is unaffected because the touch controls only show on touch devices.
 - Tested: probe448 (wheel left edge 14 -> 240 px and pedals 234 -> 14 px when the option turns on, computed flex-direction row-reverse, label flips, value survives a reload).
+
+## v317 — lifetime stats in the missions sheet
+
+- New block at the top of the missions sheet: "إحصائياتك", a 2-column grid of eight values read from the save file — level, rank, rides, distance, earnings, best ride, crashes, achievements count.
+- Read-only: nothing is written and no gameplay value changes. Built in `openMis()` as `#rmiStats`, so it refreshes every time the sheet opens.
+- Plan v315 (profile card in the menu with rank and totals) is skipped: the taxi card in the menu already prints rank, level, rides, earnings, distance and best ride in one line, so a card there would only duplicate it. This block puts the same totals where the other stats live.
+- Limit: it shows the totals only, with no per-day or per-city breakdown.
+- Tested: probe449 (8 cells, values match the save: level 7, rank أسطى الشارع, 42 rides, 123.5 km, 9876 جنيه, best 310, 5 crashes, 0/33 achievements; the rides cell shows 99 after the save changes; the same values survive a reload).
