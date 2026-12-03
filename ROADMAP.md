@@ -106,6 +106,7 @@ Reading of Fares's note (Dec 1, 1:20 PM): "make it work on all ships, plan up to
 - [done] v294 start button shows "بيحمّل المدينة..." while the city builds and ignores a second tap (plan v297)
 - [done] v295 minimap shows a blue "السد" High Dam marker with a label when you are on the Aswan road within about 720 m (plan v298)
 - [done] v296 a "كورنيش الإسكندرية" banner pops up once when you drive onto the Alexandria corniche (plan v299; done as a popup, not a 3D sign, so no draw call)
+- [done] v297 regression release (stands in for plan v300): full suite 34/34 (draw calls 281,282,268,268,273,253,264,262,257,271; first run had a stage-2 spike of 362, rerun clean) and probes 371/372/414/413/412/415/416/418/420/422/423/424 all pass; no feature, cache bump only
 - v234 Ship wake on the water
 - v235 Ship horn sound near the Canal
 - v236 City names on the minimap

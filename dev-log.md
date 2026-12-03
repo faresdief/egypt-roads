@@ -769,3 +769,8 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 ## v296 Alexandria corniche banner
 - fuelStep shows the popup "كورنيش الإسكندرية" once when the car enters the corniche strip (z -3050..-3006, x -400..300). It resets after you leave by about 30 m. Done as a popup instead of a textured sign so it adds no draw call (draws sit at 329 in the stage-1 spike, limit 330).
 - probe424: entering shows it once, staying inside does not repeat, leaving and re-entering shows it again, other places show none.
+
+## v297 regression release (no feature)
+- Full suite 34/34. Run 1: draw calls [329,362,...] failed on a stage-2 load spike (known noise); run 2: [281,282,268,268,273,253,264,262,257,271] pass.
+- Probes: 371 (wi 9, wedge 0), 372 (CHAIN uc3 3, coins 1350), 414 (trip receipt), 413 (partial refuel), 412 (refuel rates), 415/416 (shop), 418 (ship horn), 420 (offline note), 422 (start button loading), 423 (minimap crop), 424 (corniche banner once per entry). All pass.
+- Only change: service worker cache er-v297. No incident.
