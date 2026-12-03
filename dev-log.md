@@ -969,6 +969,11 @@ No game change. v375 does not exist as a game version: that number was a docs-on
 - Skipped: nothing faked. Batch 2 (v383) uses the challenge streak counter added in v381 and the Luxor tour counter.
 - Tests: probe539 (all four unlock at their number, pay once, stay locked one below), fare ride passes.
 
+## v383 - achievements batch 2
+- 4 more achievements from real counters: daily challenge streak of 3 days (+300) and 7 days (+800), 3 Luxor tour landmarks (+400), 25 city-to-city rides (+1000). Pay once, listed with the others.
+- Counters: csB (best challenge streak, added in v381), lxTour and travelN (already existed).
+- Tests: probe540 (each unlocks at its number, pays once, locked one below), fare ride passes.
+
 ## Decisions for Fares
 - Draw calls: Cairo's start view measured 362 in the per-city table, over the 330 line the plan set; the other five cities are 198 to 205. The cause is the 16 traffic agents in Cairo, each a merged car plus its glow sprites. Getting Cairo under 330 means showing fewer traffic cars, which makes the city feel emptier. I have not changed it: that is a taste call between a busy city and a number. If you want it under budget, say so and I will drop Cairo to 12 agents and re-measure.
 - DECIDED by Fares (relayed by main, 8:06 PM): leave Cairo traffic as is, no reduction in agent count. Cairo stays at 16 agents; the 362 draw calls in its start view are accepted.
