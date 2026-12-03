@@ -524,6 +524,14 @@ class Roam{
      const rg2=new T.BufferGeometry();rg2.setAttribute('position',new T.BufferAttribute(new Float32Array(SP2),3));rg2.setAttribute('normal',new T.BufferAttribute(new Float32Array(SN3),3));rg2.setAttribute('color',new T.BufferAttribute(new Float32Array(SO2),3));
      const rm2=new T.Mesh(rg2,new T.MeshStandardMaterial({vertexColors:true,roughness:.72,metalness:.1}));rm2.name='sinaistop365';sc3.add(rm2);
      this.restStopX=RX2;this.restStopZ=RZ2}
+    // v366: distance sign before the Suez toll plaza, facing traffic that comes from the Cairo side
+    {const cc=document.createElement('canvas');cc.width=512;cc.height=160;{const x=cc.getContext('2d');x.fillStyle='#1b5e20';x.fillRect(0,0,512,160);x.strokeStyle='#f4f8f4';x.lineWidth=8;x.strokeRect(6,6,500,148);x.fillStyle='#f4f8f4';x.textAlign='right';x.textBaseline='middle';x.font='700 44px Tahoma,Arial,sans-serif';x.fillText('السويس 40 كم',494,46);x.fillText('بورسعيد 95 كم',494,92);x.fillText('القاهرة 120 كم',494,136)}
+     const ttx2=new T.CanvasTexture(cc);ttx2.encoding=T.sRGBEncoding;ttx2.anisotropy=4;
+     const sm2=new T.Mesh(new T.PlaneGeometry(22,7),new T.MeshBasicMaterial({map:ttx2,fog:false,side:T.DoubleSide}));sm2.position.set(2400,6.2,104);sm2.rotation.y=-Math.PI/2;sm2.name='hwysign366';sc3.add(sm2);
+     const PP2=[],NN2=[],CC2=[],PS=(w,hh,d,x,y,z,c)=>{const g=new T.BoxGeometry(w,hh,d).toNonIndexed();g.translate(x,y,z);const pa=g.attributes.position,na=g.attributes.normal;for(let q=0;q<pa.count;q++){PP2.push(pa.getX(q),pa.getY(q),pa.getZ(q));NN2.push(na.getX(q),na.getY(q),na.getZ(q));CC2.push(c[0],c[1],c[2])}};
+     for(const dz of[-9,9])PS(.6,9.6,.6,2400,4.8,104+dz,[.62,.63,.66]);
+     const pg2=new T.BufferGeometry();pg2.setAttribute('position',new T.BufferAttribute(new Float32Array(PP2),3));pg2.setAttribute('normal',new T.BufferAttribute(new Float32Array(NN2),3));pg2.setAttribute('color',new T.BufferAttribute(new Float32Array(CC2),3));
+     const pm2=new T.Mesh(pg2,new T.MeshStandardMaterial({vertexColors:true,roughness:.7,metalness:.15}));pm2.name='hwysign366posts';sc3.add(pm2)}
     // v204: sign for the Suez port dock
     {const pc=document.createElement('canvas');pc.width=512;pc.height=128;{const x=pc.getContext('2d');x.fillStyle='#14487a';x.fillRect(0,0,512,128);x.strokeStyle='#f4f8f4';x.lineWidth=8;x.strokeRect(6,6,500,116);x.fillStyle='#f4f8f4';x.textAlign='center';x.textBaseline='middle';x.font='700 62px Tahoma,Arial,sans-serif';x.fillText('ميناء السويس',256,46);x.font='700 34px Tahoma,Arial,sans-serif';x.fillText('Suez Port',256,96)}
      const pt=new T.CanvasTexture(pc);pt.encoding=T.sRGBEncoding;pt.anisotropy=4;const ps=new T.Mesh(new T.PlaneGeometry(14,3.5),new T.MeshBasicMaterial({map:pt,fog:false}));ps.position.set(3042.4,9.5,120);ps.rotation.y=-Math.PI/2;ps.name='hwyportsign204';sc3.add(ps);this.portSuez={x:3024,z:120}}
