@@ -789,3 +789,8 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 - A small red "N" is drawn on the rim of the round minimap, at the direction of world north (toward Alexandria, -z). The map turns with the car, so the N moves around the rim. Canvas only, no meshes, no draw call.
 - Limit: a letter on the minimap, not a separate compass widget.
 - probe427: facing north (h=pi) the N sits at the top of the minimap, facing south (h=0) at the bottom, east/west at the sides.
+
+## v301 handbrake tip (plan v304)
+- First time the car slips (slip over .22) above 9 m/s, a popup says to press Space for the handbrake and drift. Shown once ever (localStorage er_hb), not on touch screens (no handbrake button there). Popup only, no draw call.
+- Skipped as already existing: plan v305 auto headlights (headlights are on by default, button toggles), v306 rain popup (rain start/stop popups exist), v307 speed colours (orange over 115, red over 150 km/h).
+- probe428: no tip at low slip, tip once at high slip, saved flag 1, no repeat.
