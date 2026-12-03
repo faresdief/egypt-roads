@@ -963,6 +963,35 @@ class Roam{
    this.pcar&&0;}
   try{this.mergeSame()}catch(e){console.warn('mergeSame',e)}
   this.built=true}
+ // v357: merge a car's own detail meshes by material, inside the body group, leaving the wheels and the first two children alone
+ carMerge(car){try{const g=car&&car.g;if(!g)return 0;const bd=g.children[0];if(!bd)return 0;
+  const keep=new Set();if(car.wheels)for(const w of car.wheels){if(w&&w.sp)keep.add(w.sp);if(w&&w.piv)keep.add(w.piv)}
+  const bkt=new Map();
+  bd.children.forEach((o,i)=>{if(i<2)return;if(!o.isMesh||o.isInstancedMesh||!o.visible)return;
+   const m=o.material;if(!m||Array.isArray(m)||m.transparent||m.opacity<1)return;
+   if(!o.geometry||!o.geometry.attributes||!o.geometry.attributes.position||!o.geometry.attributes.normal)return;
+   let a=o.parent,bad=false;while(a){if(keep.has(a)){bad=true;break}a=a.parent}if(bad||keep.has(o))return;
+   let arr=bkt.get(m.uuid);if(!arr){arr=[];bkt.set(m.uuid,arr)}arr.push(o)});
+  let made=0;
+  for(const arr of bkt.values()){if(arr.length<2)continue;
+   const m=arr[0].material;const hasUV=arr.every(o=>!!o.geometry.attributes.uv);const hasC=arr.every(o=>!!o.geometry.attributes.color)&&!!m.vertexColors;
+   const P=[],N=[],U=hasUV?[]:null,C=hasC?[]:null,I=[];let off=0;
+   const v=new T.Vector3(),n=new T.Vector3(),nm=new T.Matrix3();
+   for(const o of arr){o.updateMatrix();const g2=o.geometry,mw=o.matrix,pos=g2.attributes.position,nor=g2.attributes.normal,uv=g2.attributes.uv,col=g2.attributes.color;
+    nm.getNormalMatrix(mw);
+    for(let i=0;i<pos.count;i++){v.fromBufferAttribute(pos,i).applyMatrix4(mw);P.push(v.x,v.y,v.z);
+     n.fromBufferAttribute(nor,i).applyNormalMatrix(nm).normalize();N.push(n.x,n.y,n.z);
+     if(U)U.push(uv.getX(i),uv.getY(i));if(C)C.push(col.getX(i),col.getY(i),col.getZ(i))}
+    if(g2.index){const ix=g2.index.array;for(let i=0;i<ix.length;i++)I.push(ix[i]+off)}else{for(let i=0;i<pos.count;i++)I.push(i+off)}
+    off+=pos.count}
+   const ng=new T.BufferGeometry();
+   ng.setAttribute('position',new T.Float32BufferAttribute(P,3));ng.setAttribute('normal',new T.Float32BufferAttribute(N,3));
+   if(U)ng.setAttribute('uv',new T.Float32BufferAttribute(U,2));if(C)ng.setAttribute('color',new T.Float32BufferAttribute(C,3));
+   ng.setIndex(I);ng.computeBoundingSphere();
+   const mo=new T.Mesh(ng,m);mo.castShadow=arr[0].castShadow;mo.receiveShadow=arr[0].receiveShadow;mo.name='cm'+arr.length;
+   for(const o of arr){if(o.parent)o.parent.remove(o)}
+   bd.add(mo);made++}
+  return made}catch(e){console.warn('carMerge',e);return 0}}
  // v354: draw-call cleanup - meshes that share a material and shadow flags become one mesh (same material, same world-space triangles, no visible change)
  mergeSame(){const sc=this.scene;if(!sc)return 0;
   const skip=new Set();for(const k in this){const v=this[k];if(v&&v.isObject3D)skip.add(v)}
@@ -1041,7 +1070,7 @@ class Roam{
   if(this.prevAtm){g.atm=this.prevAtm;g.world.atm(g.atm)}g.setAtm(0);document.body.classList.toggle('low',!!g.opt.low);this.menuUi()}
  mkCar(first){const g=this.g,d=CARS[g.sel],keep=this.pl&&!first?this.pl:null;if(this.pcar)this.scene.remove(this.pcar.g);
   const p=this.pl=new Vehicle(g.tuned(d));p.opt=g.opt;const tu=this.d.up||(this.d.up={e:0,t:0,k:0});if(tu.e)p.d.T*=1+.08*tu.e;if(tu.t)p.d.mu*=1+.04*tu.t;if(keep){p.reset(keep.x,keep.z,keep.h);p.dmg=0}else{const n=this.nearNode(0,sc(BLV)+9);p.reset(sc(5),sc(BLV)+6,Math.PI/2)}
-  this.pcar=S.makeCar(d,true);this.scene.add(this.pcar.g);this.pc=0;this.ch=p.h;this.bump=0;this.mf=0;this.ft=16;this.fc=0;this.stuckT=0}
+  this.pcar=S.makeCar(d,true);this.carMerge(this.pcar);this.scene.add(this.pcar.g);this.pc=0;this.ch=p.h;this.bump=0;this.mf=0;this.ft=16;this.fc=0;this.stuckT=0}
  restart(){const p=this.pl;p.reset(sc(5),sc(BLV)+6,Math.PI/2);this.clearJob();this.jobWait=1;this.g.resume();this.g.popup('رجعنا من الأول')}
  sailShow(n,from){this.sailT=5;if(document.getElementById('sailOv'))return;const o=document.createElement('div');o.id='sailOv';o.style.cssText='position:fixed;inset:0;z-index:99;background:linear-gradient(#0b2a4a,#1d6fa5);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 22px sans-serif;text-align:center;pointer-events:auto';o.innerHTML='<div>السفينة تبحر إلى '+(n||'القاهرة')+'...</div><div style="font-size:15px;opacity:.8;margin-top:6px">'+(n==='الإسكندرية'?'Sailing to Alexandria':n==='الأقصر'?'Sailing the Nile to Luxor':n==='أسوان'?'Sailing the Nile to Aswan':'Sailing to Cairo')+'</div><div style="font-size:16px;margin-top:14px;background:rgba(255,255,255,.15);padding:8px 14px;border-radius:10px">تذكرة: '+(from?from+' ← ':'')+(n||'القاهرة')+' • 50 جنيه • 5 ثواني</div>';document.body.appendChild(o)}
  openShop(){const g=this.g,u=this.d.up||(this.d.up={e:0,t:0,k:0}),nm={e:'محرك أقوى',t:'كاوتش أمسك',k:'تنك أكبر'},cs=[150,300,500],rows=$('rshRows');rows.innerHTML='<div style="opacity:.75;font-size:13px;margin-bottom:2px">الترقيات: '+((u.e|0)+(u.t|0)+(u.k|0))+'/9</div>'+'<div style="opacity:.75;font-size:12px;line-height:1.7;margin-bottom:4px">'+CARS.map(c=>'<span style="display:inline-block;margin:0 0 0 10px">'+(g.own[c.id]?'✓ '+c.name:'مقفولة: '+c.name+' '+(S.PRICE[c.id]|0)+' ج')+'</span>').join('')+'</div>';for(const k of['e','t','k']){const lv=u[k]||0,row=document.createElement('div');row.style.cssText='display:flex;justify-content:space-between;align-items:center;margin:8px 0;gap:8px';row.innerHTML='<span>'+nm[k]+' '+('★'.repeat(lv)+'☆'.repeat(3-lv))+'</span>'+(lv>=3?'<b>ماكس</b>':'<button class="btn primary" data-k="'+k+'">'+cs[lv]+' ج</button>');rows.appendChild(row)}rows.querySelectorAll('button[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,lv2=(this.d.up[k]||0),c=cs[lv2];if(g.coins<c){g.popup('محتاج '+c+' جنيه');return}g.coins-=c;this.d.up[k]=lv2+1;this.save();g.saveCoins();g.garage();g.audio.coin();this.mkCar(false);g.popup('ركّبت '+nm[k]+'!');this.openShop()});
@@ -1073,7 +1102,7 @@ class Roam{
  ytClose(){if(this.ytp&&this.ytp.destroy){try{this.ytp.destroy()}catch(e){}}this.ytp=null;const d=$('ryt');if(d)d.remove()}
  fuelRate(x,z){return (z>2190&&z<6000&&x>-65&&x<185)?.45:(z<-2290||x>2600)?.55:.6}
  repair(){const p=this.pl;if(!p||p.dmg<8||p.speed>2.5)return;const atSh2=this.shop&&Math.hypot(p.x-this.shop.x,p.z-this.shop.z)<12,cost=Math.round(p.dmg*(atSh2?1:1.5));if(this.g.coins<cost){this.g.popup('محتاج '+cost+' جنيه للورشة');return}this.g.coins-=cost;this.g.saveCoins();this.g.garage();const dm0=this.job?this.job.dmg0:0;this.mkCar(false);if(this.job)this.job.dmg0=0;this.g.popup('اتصلحت العربية: -'+cost+' جنيه')}
- paintCar(){if(!this.pcar)return;this.scene.remove(this.pcar.g);this.pcar=S.makeCar(CARS[this.g.sel],true);this.scene.add(this.pcar.g)}
+ paintCar(){if(!this.pcar)return;this.scene.remove(this.pcar.g);this.pcar=S.makeCar(CARS[this.g.sel],true);this.carMerge(this.pcar);this.scene.add(this.pcar.g)}
  mkDay(){const ds=new Date().toLocaleDateString('en-CA');if(this.d.day&&this.d.day.d===ds&&this.d.day.list)return;this.d.day={d:ds,list:dayList(ds)};this.save()}
  wkTick(){const d=this.d,wk=Math.floor(Date.now()/604800000);if(!d.wk||d.wk.w!==wk)d.wk={w:wk,n:0};d.wk.n++;if(d.wk.n===20&&!d.wk.b){d.wk.b=1;this.save();const g=this.g,rw=250;g.coins+=rw;g.saveCoins();g.garage();g.audio.coin();setTimeout(()=>g.popup('هدف الأسبوع: 20 مشوار خلصوا! +'+rw+' جنيه'),1600)}}
  misProg(k,v){const D=this.d.day;if(!D||!D.list)return;for(const m of D.list){if(m.k!==k||m.p>=m.n)continue;m.p=Math.min(m.n,m.p+v);if(m.p>=m.n){this.g.coins+=m.rw;this.g.saveCoins();this.g.garage();this.g.audio.coin();this.g.popup('مهمة النهاردة خلصت: '+m.t+' +'+m.rw+' جنيه');if(!D.all&&D.list.every(x=>x.p>=x.n)){D.all=1;this.g.coins+=300;this.g.saveCoins();this.g.garage();setTimeout(()=>this.g.popup('كل المهام خلصت! +300 ج'),1800)}}else if(k==='rides'||k==='clean'||k==='stars5'||k==='deliv'){const mm=m;setTimeout(()=>this.g.popup('مهمة النهاردة '+mm.p+'/'+mm.n),1500)}}this.save()}
@@ -1102,7 +1131,7 @@ class Roam{
  // ---------- traffic ----------
  spawnTraffic(){const n=this.low?6:this.coarse?10:16;this.ag=[];for(let k=0;k<n;k++)this.newAgent()}
  newAgent(a){const pl=this.pl,base=CARS[[0,1,1,2,3,1,4][Math.floor(Math.random()*7)]],def=Object.assign({},base);if(base.id!=='taxi')def.col=pick([0x9da1a6,0xeeeeee,0x2a3140,0x7a1f1f,0x244a6a,0x6b6b60,0xb8b2a0,0x1a1a1c]);
-  let ag=a;if(!ag){ag={def,car:S.makeCar(def,false),veh:{x:0,z:0,h:0,ax:0,ay:0,vx:0,dl:0,brk:0}};ag.car.g.traverse(o=>{if(o.isMesh)o.castShadow=false});this.scene.add(ag.car.g);this.ag.push(ag)}
+  let ag=a;if(!ag){ag={def,car:S.makeCar(def,false),veh:{x:0,z:0,h:0,ax:0,ay:0,vx:0,dl:0,brk:0}};ag.car.g.traverse(o=>{if(o.isMesh)o.castShadow=false});this.carMerge(ag.car);this.scene.add(ag.car.g);this.ag.push(ag)}
   for(let t=0;t<30;t++){const ax=Math.random()<.5,dir=Math.random()<.5?1:-1,px=ax?pl.x:pl.z,off=(Math.random()<.5?-1:1)*rnd(80,250);let pos=cl(px+off,sc(0)+12,sc(NB)-12);let line=Math.round(((ax?pl.z:pl.x)/PITCH)+NB/2+Math.floor(rnd(-2.5,2.5)));line=cl(line,0,NB);if(!this.low&&Math.random()<.4)line=BLV;
    const x=ax?pos:sc(line),z=ax?sc(line):pos;if(Math.hypot(x-pl.x,z-pl.z)<70)continue;let ok=true;for(const o of this.ag)if(o!==ag&&Math.hypot(o.veh.x-x,o.veh.z-z)<14){ok=false;break}if(!ok)continue;
    ag.ax=ax;ag.dir=dir;ag.line=line;ag.pos=pos;const idx=pos/PITCH+NB/2;ag.nk=dir>0?Math.floor(idx+1e-6)+1:Math.ceil(idx-1e-6)-1;ag.nk=cl(ag.nk,0,NB);
