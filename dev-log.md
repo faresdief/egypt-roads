@@ -985,6 +985,12 @@ No game change. v375 does not exist as a game version: that number was a docs-on
 - All reward amounts live in DAILY_REW (loginWeek, chal, streakStep, streakCap, day7) and in the ACH list in roam.js. Fares can raise them later after playing.
 - Checks on the live build (code = v384): old-save migration ok, fare ride paid 97, jerky bot over 4 cities: longest stuck 5.8 s with no wedge, draw calls Cairo 338, Alexandria 207, Luxor 199, Aswan 200. Same as v378.
 
+## v386 - performance measure (no code change)
+- Method: Cairo start view at 390px, wrapped roam.update, roam.draw and the renderer, plus a Chrome CPU profile over 12 s. Headless software GL, so absolute ms are for comparison only.
+- Result: roam.update 0.01 ms, roam.draw 25 ms, of which renderer.render 18 ms (this is the GL submit, driven by draw calls). So about 7 ms is JS inside draw, and the CPU profile shows all JS functions together at under 2% of the time; the rest is native GL work.
+- Conclusion: per-frame JS is already small. The cost that matters is draw calls, which batch A left flat (Cairo 338, other cities about 200). v387 (per-frame JS) and v388 (skip updates outside view) would not give a measurable gain, so they are skipped rather than shipped unproven.
+- Decision for Fares: none needed. If a phone still feels slow, the lever is draw calls (look or traffic), which he has said to leave alone.
+
 ## Decisions for Fares
 - Draw calls: Cairo's start view measured 362 in the per-city table, over the 330 line the plan set; the other five cities are 198 to 205. The cause is the 16 traffic agents in Cairo, each a merged car plus its glow sprites. Getting Cairo under 330 means showing fewer traffic cars, which makes the city feel emptier. I have not changed it: that is a taste call between a busy city and a number. If you want it under budget, say so and I will drop Cairo to 12 agents and re-measure.
 - DECIDED by Fares (relayed by main, 8:06 PM): leave Cairo traffic as is, no reduction in agent count. Cairo stays at 16 agents; the 362 draw calls in its start view are accepted.
