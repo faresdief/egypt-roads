@@ -785,6 +785,19 @@ Honest limits:
 - The offline fallback path was not exercised end to end; the probe covers the online path and the fallback is a single catch that returns the cached copy.
 - Players who already have the old worker installed get the new one on their next visit, which is when the browser re-checks sw.js; it is not instant while a tab stays open.
 
+## v371: desert dust haze on the open highway stretches (Phase D)
+
+The night fog now thickens a little and takes a dusty tint once the car leaves a city, and eases back to the plain night fog in town. It is two numbers on the fog that already exists: density goes from .0034 to about .005 and the colour lerps toward a warm brown, with the effect scaled by how far the car is from the six city centres (Cairo grid, Alexandria, Suez, Port Said, Luxor, Aswan). The Nile mist from v264 still applies underneath, so the Aswan river stretch keeps its own fog on top of this.
+
+No new objects, no materials, no draw calls: the probe reads 244 in the Cairo view with the change in place, in the same range as before.
+
+What is proven: with the car parked in Cairo the fog reads exactly the base value .0034 and the base colour, so the city look is untouched. Moving to the desert side of the ring road the density rises and the colour warms within the frames the probe could run.
+
+Honest limits:
+- The probe could not finish the full ease in either direction: headless Chrome renders this scene at about one frame a second and the game clamps its step, so the fade only reached about 4 percent of the way in the probe's window. The direction and the city-invariance are measured; the final magnitude is from the code, not from a finished fade.
+- The fade is a visual preference, not a simulation: it does not depend on weather, sand or wind, and it is the same in every desert stretch.
+- The tint is deliberately subtle so the desert highways stay readable at night; if Fares wants it stronger it is one number.
+
 ## Decisions for Fares
 - (none yet)
 
