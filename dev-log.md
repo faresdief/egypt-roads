@@ -809,3 +809,11 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 ## v304 achievements count (plan v318)
 - The missions sheet heading is now "الإنجازات (x/N)" with the unlocked count and the total. Text only.
 - probe431: 0 unlocked shows 0/33, two unlocked shows 2/33.
+
+## v305 weekly rides line (plan v316)
+- finish() counts rides per week in d.wk ({w: week number since epoch, n}). The menu info line adds "مشاوير الأسبوع: x/20" once there is a ride this week. New week resets the count. Display only, no reward (a reward would change the economy; a decision for Fares if wanted).
+- Skipped: plan v315 profile card and v319 lifetime stats, since the menu info line already shows rank, level, rides, earnings, km, best ride, rating.
+- probe432: hidden before any ride, 3/20 after 3 rides, hidden when the stored week is old, restarts at 1 after a new week ride.
+
+### Decisions for Fares
+- Weekly ride goal (20 rides) has no reward. Say if you want a coin bonus when it is reached. Default: none.
