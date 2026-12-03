@@ -784,3 +784,8 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 - Tap the speed box in the roam HUD to switch km/h and mph. The choice is saved (localStorage er_mph). The trip meter switches to miles too. Speed colour thresholds still use km/h internally.
 - Limit: a tap on the HUD box, not a menu item (the menu would need new layout). Race mode HUD unchanged. No new meshes.
 - probe426: 100 km/h shows 62 mph, unit label and trip change, saved flag 1, second tap restores km/h.
+
+## v300 minimap north marker (plan v303)
+- A small red "N" is drawn on the rim of the round minimap, at the direction of world north (toward Alexandria, -z). The map turns with the car, so the N moves around the rim. Canvas only, no meshes, no draw call.
+- Limit: a letter on the minimap, not a separate compass widget.
+- probe427: facing north (h=pi) the N sits at the top of the minimap, facing south (h=0) at the bottom, east/west at the sides.
