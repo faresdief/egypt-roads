@@ -270,3 +270,4 @@ Final (v350)
 - [done] v350 final release: release notes, the Fares-facing Arabic summary at the top of dev-log.md, and the open city draw-call item carried into the notes (plan v350; no gameplay change)
 - [done] v351 city draw calls measured per frame instead of once: 413 in one settled view (31 frames, 414,666 triangles) and 293 in another (15 frames), so the number is view-dependent and the worst view is about 83 over the 330 line; shadows do not account for the calls, material groups (47) are the multiplier (no code change)
 - [done] v352 the weekly goal pays 250 جنيه once when the counter reaches 20 rides in a week, once per week, saved with the counter
+- [done] v353 reset-progress row at the bottom of the missions sheet settings: two dialogs, the first naming exactly what is lost with live numbers, then every ss3d_/er_ save key is removed and the page reloads (no undo; the backup row sits right above it)
