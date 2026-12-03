@@ -1009,8 +1009,11 @@ No game change. v375 does not exist as a game version: that number was a docs-on
 - Limits: not audible in headless. Tested zones by position (Cairo none, Alexandria and Port Said sea, Luxor and Aswan nile, between cities none), and that updates never throw. Volumes are constants in audio.js zone(); Suez has no layer because I did not have its centre.
 - No UI or text changes.
 
-## v395 - skipped (needs a text change)
-- Two more music tracks would need the radio button's cycle to show two new station names in its popup. That is new UI text, which Fares did not approve for batch C (audio only). Tracks without a way to reach them would be a fake feature, so v395 is skipped.
+## v395 - two more light radio tracks
+- The radio button now cycles five states: off, شرقي, فيرنا FM, and two new ones, "راديو: نيل FM" (slow soft sine melody) and "راديو: سهرة" (slower, warm triangle). Same button, same popup style, only the two names are new. Approved by Fares through main (sound effects and light music).
+- Synth only, same quiet level as the old tracks, silenced by mute, stops when the radio is turned off or the session ends.
+- Tests: probe547 (button cycles 1,2,3,4,0 with the right popup names, each track plays notes, off stops the timer).
+- Limits: melodies cannot be heard in headless tests. Taste needs Fares's ears.
 
 ## v396 - audio safety
 - Sound now pauses when the tab or app goes to the background and resumes when it comes back (before, the engine drone kept playing in a hidden tab).
@@ -1020,7 +1023,7 @@ No game change. v375 does not exist as a game version: that number was a docs-on
 - Limits: the limiter cannot be heard in headless tests. Needs Fares's ears.
 
 ## Decisions for Fares
-- Extra music tracks (planned v395): I did not add them because showing new station names in the radio popup is a text change you did not approve for the audio batch. Say yes and I will add two light tracks and two names to the existing radio button cycle.
+- Extra music tracks: done in v395 after approval via main (two names: نيل FM, سهرة). Tell me if you want different names.
 - Draw calls: Cairo's start view measured 362 in the per-city table, over the 330 line the plan set; the other five cities are 198 to 205. The cause is the 16 traffic agents in Cairo, each a merged car plus its glow sprites. Getting Cairo under 330 means showing fewer traffic cars, which makes the city feel emptier. I have not changed it: that is a taste call between a busy city and a number. If you want it under budget, say so and I will drop Cairo to 12 agents and re-measure.
 - DECIDED by Fares (relayed by main, 8:06 PM): leave Cairo traffic as is, no reduction in agent count. Cairo stays at 16 agents; the 362 draw calls in its start view are accepted.
 
