@@ -7,7 +7,7 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - `index.html` is generated. `python3 build.py` splices `styles.css` and the 10 module
   scripts (order is in `build.py`) into it; `python3 build.py --check` verifies it is in
   sync. Never edit `index.html` by hand.
-- Bump `CACHE` in `sw.js` on every release. Current: `er-v317`.
+- Bump `CACHE` in `sw.js` on every release. Current: `er-v318`.
 - Publish: upload `index.html` + any changed module + `sw.js` through the GitHub web
   uploader on a new branch, open the PR, merge, wait ~60 s for Pages, then verify the
   live `sw.js` cache name and that the live `index.html` matches the local build byte
@@ -885,3 +885,11 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 - Plan v315 (profile card in the menu with rank and totals) is skipped: the taxi card in the menu already prints rank, level, rides, earnings, distance and best ride in one line, so a card there would only duplicate it. This block puts the same totals where the other stats live.
 - Limit: it shows the totals only, with no per-day or per-city breakdown.
 - Tested: probe449 (8 cells, values match the save: level 7, rank أسطى الشارع, 42 rides, 123.5 km, 9876 جنيه, best 310, 5 crashes, 0/33 achievements; the rides cell shows 99 after the save changes; the same values survive a reload).
+
+## v318 — rain sound follows the rain
+
+- The taxi city now has a rain sound. When the rain starts, the night crickets fade out and a rain loop fades in, and its level follows how heavy the rain is: `audio.rainGain()` returns 0.02 + 0.08 × intensity, so it climbs from 0.02 as the rain builds to 0.10 at full strength.
+- The intensity (`this.rain.k`) ramps toward 1 over a couple of seconds when the rain starts and back to 0 when it stops, so the sound fades in and out instead of clicking on. In `sim()` the roam loop now sets `g.audio.atm` to 'rain' while it rains and `g.audio.rainK` to the current intensity.
+- Respects the existing mute: the mute switch closes the master gain, so rain goes silent with everything else.
+- Limit: the rain has no separate volume slider, and the intensity is a fade rather than a changing rain amount, because the weather is still on/off only.
+- Tested: probe450 (rainGain is 0 when it is not raining, 0.02 / 0.06 / 0.10 at intensity 0 / 0.5 / 1, the live gain tracked the ramping intensity, the gain returned to 0 once the rain stopped, and the mute took the master gain to 0 and back to 0.55).
