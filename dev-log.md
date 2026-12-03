@@ -841,3 +841,8 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 - A hard hit now buzzes the phone. In hit(), a crash of 3.5 or more vibrates once for 45 ms, and a very hard one (8 or more) buzzes a short [70,50,70] pattern. Small knocks stay silent, and if the browser has no vibration support nothing happens and nothing throws.
 - Skipped from the world-detail block, grepped first: plan v323 benches on the Nile corniche already exist (v257 Luxor promenade with lamp posts and benches), plan v324 kiosk lights has no kiosks to light and would need new meshes, and plan v325 Aswan gate flag colours already exist (v81 Cairo Tower flag plus the v82 merged landmark flags use the same Egyptian tricolour). Plans v326-328 are cosmetic tuning and stay open.
 - probe441: a crash of 9 vibrates [70,50,70], a crash of 5 vibrates 45, crashes of 2 and 1 do not vibrate, and with navigator.vibrate removed the same crash stays silent and throws nothing.
+
+## v311 mute remembered between sessions (plan v341)
+- The sound button now stays off across reloads. audio.mute() writes er_mute to localStorage and the audio constructor reads it back, so a player who muted the game does not get sound back on the next visit. The gain starts at 0 when the saved state is muted.
+- Chosen ahead of the remaining world-detail items (plan v326-328 palm sway, bridge lamp glow, sunset sky): those are colour and timing tweaks I cannot judge from a headless run, where screenshots paint blank, so I would be shipping a change I never saw. They stay open for a run that can look at them.
+- probe442: a fresh profile starts unmuted, mute() saves er_mute=1, after a reload the audio comes up muted, unmute() saves er_mute=0 and after another reload it comes up unmuted.
