@@ -846,3 +846,8 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 - The sound button now stays off across reloads. audio.mute() writes er_mute to localStorage and the audio constructor reads it back, so a player who muted the game does not get sound back on the next visit. The gain starts at 0 when the saved state is muted.
 - Chosen ahead of the remaining world-detail items (plan v326-328 palm sway, bridge lamp glow, sunset sky): those are colour and timing tweaks I cannot judge from a headless run, where screenshots paint blank, so I would be shipping a change I never saw. They stay open for a run that can look at them.
 - probe442: a fresh profile starts unmuted, mute() saves er_mute=1, after a reload the audio comes up muted, unmute() saves er_mute=0 and after another reload it comes up unmuted.
+
+## v312 reduced motion follows the phone setting (plan v332)
+- When the device asks for reduced motion (the OS accessibility setting, prefers-reduced-motion: reduce), the camera stops shaking. The shake amount is now shakeK() and it returns 0 in that mode, so the bump and speed wobble on the camera is gone; everything else in the view is untouched.
+- No new buttons or layout: the option is the system setting the player already has, read once when a roam starts. Limit: there is no in-game switch, so a player on a phone without that setting keeps the shake, and changing the OS setting mid-session takes effect on the next roam start.
+- probe444: with the setting off, a 1.5 bump gives shake 0.36 (0.387 at speed) and the camera shakes as before; with prefers-reduced-motion: reduce emulated, the same bump gives 0 at both speeds.
