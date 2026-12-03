@@ -485,7 +485,7 @@ const src=(type,fr,q)=>{const n=c.createBufferSource();n.buffer=b;n.loop=true;co
 this.A={rain:src('highpass',3200,.5),wind:src('lowpass',500,.6),city:src('bandpass',140,.7)};
 const o=c.createOscillator();o.type='sine';o.frequency.value=4300;const l=c.createOscillator();l.frequency.value=13;const lg=c.createGain();lg.gain.value=.5;const cg=c.createGain();cg.gain.value=0;const lm=c.createGain();lm.gain.value=.5;
 l.connect(lg);lg.connect(lm.gain);o.connect(lm);lm.connect(cg);cg.connect(this.m);o.start();l.start();this.A.cri=cg}
-amb(atm,on){const c=this.ctx;if(!c)return;this.ambInit();const t=c.currentTime,A=this.A,w=on?{rain:this.rainGain(),wind:atm==='fog'?.05:.018,city:atm==='night'?.02:.035,cri:atm==='night'?.012:0}:{rain:0,wind:0,city:0,cri:0};
+amb(atm,on){const c=this.ctx;if(!c)return;this.ambInit();const t=c.currentTime,A=this.A,w=on?{rain:this.rainGain(),wind:atm==='fog'?.05:.018,city:this.cityGain(),cri:atm==='night'?.012:0}:{rain:0,wind:0,city:0,cri:0};
 for(const k in w)A[k].gain.setTargetAtTime(w[k],t,.6)}
 update(pct,drift,on,thr){const c=this.ctx;if(!c)return;const t=c.currentTime;this.amb(this.atm,on);pct=Math.max(0,Math.min(1,pct||0));thr=thr||0;
 const P=PROF[this.prof]||PROF.verna;if(this._pk!==this.prof){this._pk=this.prof;for(let i=0;i<3;i++)this.eo[i].o.type=P.t[i]}
@@ -509,6 +509,7 @@ coin(){this.tone(988,.08,'square',.06);this.tone(1319,.2,'square',.06,.08)}
 flash(){this.tone(2200,.12,'triangle',.08)}
 unlock(){this.tone(660,.1,'square',.07);this.tone(880,.1,'square',.07,.1);this.tone(1320,.22,'square',.07,.2)}
 music(st){const c=this.ctx;if(!c)return;if(this.mtm){clearInterval(this.mtm);this.mtm=null}if(!st)return;let i=0;const sc=st===1?[0,3,5,7,10,12,10,7]:[0,4,7,12,7,4],base=st===1?220:262,tp=st===1?'triangle':'square';this.mtm=setInterval(()=>{if(this.muted)return;const n=sc[i%sc.length];i++;this.tone(base*Math.pow(2,n/12),.24,tp,.045);if(i%2===0)this.tone(base/4,.32,'sine',.05)},290)}
+cityGain(){if(!this.ctx)return 0;const b=this.atm==='night'?.02:.035;return b*(.3+.7*(this.cityK===undefined?1:this.cityK))}
 rainGain(){if(!this.ctx||this.atm!=='rain')return 0;return .02+.08*(this.rainK||0)}
 mute(){this.muted=!this.muted;if(this.m)this.m.gain.value=this.muted?0:.55;try{localStorage.setItem('er_mute',this.muted?'1':'0')}catch(e){}return this.muted}
 }
@@ -2146,7 +2147,8 @@ else{px=p.x+Math.sin(p.h)*.3;pz=p.z+Math.cos(p.h)*.3;py=1.2;lx=p.x+Math.sin(p.h)
 const mw=WR(p.x+40,p.z+30),mt=WR(p.x,p.z);this.moon.position.set(mw[0],120,mw[1]);this.moon.target.position.set(mt[0],0,mt[1]);this.moon.target.updateMatrixWorld();
 const r=w.r;r.shadowMap.needsUpdate=true;r.clear();r.render(this.scene,c);if(this.shot){this.shot=0;try{w.r.domElement.toBlob(bl=>{if(!bl){g.popup('التصوير مش شغال على الجهاز ده');return}const fn='egypt-roads-'+Date.now()+'.png',f=window.File?new File([bl],fn,{type:'image/png'}):null;if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(()=>{})}else{const u=URL.createObjectURL(bl),a2=document.createElement('a');a2.href=u;a2.download=fn;document.body.appendChild(a2);a2.click();a2.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);g.popup('اتحفظت الصورة')}},'image/png')}catch(e){g.popup('التصوير مش شغال على الجهاز ده')}}
 this.ft=this.ft*.95+dt*1000*.05;if(++this.fc>90){this.fc=0;if(this.ft>24&&w.pr>.7)w.setPR(Math.max(.7,w.pr-.25));else if(this.ft>26&&this.pf<2){this.pf++;this.perfApply()}else if(this.ft<13.5&&w.pr<w.prMax)w.setPR(Math.min(w.prMax,w.pr+.25))}
-this.hud();g.audio.prof=d.id;g.audio.rainK=this.rain?(this.rain.k||0):0;g.audio.atm=this.rain&&this.rain.on?'rain':'night';if(!g.paused)g.audio.update(p.rpm/d.rl,p.slip>.14&&sp>4,true,p.thr)}
+this.hud();g.audio.prof=d.id;g.audio.rainK=this.rain?(this.rain.k||0):0;g.audio.cityK=this.areaCity();g.audio.atm=this.rain&&this.rain.on?'rain':'night';if(!g.paused)g.audio.update(p.rpm/d.rl,p.slip>.14&&sp>4,true,p.thr)}
+areaCity(){const p=this.pl;if(!p)return .5;const d=Math.hypot(p.x,p.z);let w=d<600?1:d<1600?1-(d-600)/1000:.2;const H=this.hwy;if(H)for(const h of H){const on=h.ax==='z'?(Math.abs(p.x-h.lc)<h.w+9&&p.z>h.lo&&p.z<h.hi):(Math.abs(p.z-h.lc)<h.w+9&&p.x>h.lo&&p.x<h.hi);if(on)w=Math.min(w,.15)}return cl(w,0,1)}
 steerRate(){const v=this.d.stv|0;return v===0?14:v===2?4.5:0}
 applyLeft(){const on=!!this.d.lefty;if(this._lfOn!==on){this._lfOn=on;document.body.classList.toggle('lefty',on)}}
 applyBig(){const h=$('rhud');if(!h)return;const on=!!this.d.btnBig;if(this._bigOn!==on){this._bigOn=on;h.classList.toggle('big',on)}const tx=!!this.d.txtBig;if(this._txtOn!==tx){this._txtOn=tx;h.classList.toggle('bigtxt',tx)}}
