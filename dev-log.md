@@ -944,3 +944,10 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 - It never repeats while the car stays stuck, and it only comes back after the car has actually moved (3.5 m) and got stuck again. With the throttle released it never fires, so stopping at a light or waiting in traffic stays quiet.
 - Limit: it is a hint only. It does not move the car, change the recovery, or stop the countdown while the player is reversing out; the recovery button and the T key behave exactly as before.
 - Tested: probe458 (six stuck windows gave exactly one hint, moving 20 m reset the counter, getting stuck again gave a second hint, and eight windows with no throttle gave none).
+
+## v326 — controls card on the first play
+
+- The first time the game is played, after the opening chapter card, a card titled "التحكم في اللعبة" explains the controls. On a phone it says the wheel turns the car and the gas and brake sit on the right, to ease off before turns, and to press "إعادة للطريق" if the car gets stuck. With a keyboard it lists the arrows or W A S D, Space for the handbrake and T for the stuck reset, and points at the "التحكم" section in the menu.
+- It is remembered in the save file as `ctlSeen`, so it appears once and never again. The full controls list stays where it was, in the menu, in both the keyboard and the touch versions.
+- Limit: it reuses the existing chapter card (`showDlg`), so it is a modal card like the chapter text, not a floating arrow pointing at each control. The touch wording was not seen end to end in headless: the mobile-viewport probe did not reach free roam inside its timeout, so only the keyboard wording was read on screen.
+- Tested: probe459 and probe459b (a fresh save showed the chapter card and then the controls card with the keyboard text, dismissing both left no card and `ctlSeen` 1, and a reload with the same save showed no controls card).
