@@ -1170,3 +1170,15 @@ Honest limits:
 
 ## Decisions for Fares
 - I skipped the paid express lane at the Port Said toll plaza. The toll plazas in the game are visual only: there is no queue and no gate logic, so there was nothing to make shorter, and adding a queue would have risked cars stuck at a gate, which is the one thing that must not happen. If you want tolls to actually charge, that is a small separate item with no queue involved.
+
+## v366: highway distance sign before the Suez toll plaza (Phase D)
+
+A green distance sign now stands at the side of the Suez highway 50 units before the toll plaza, facing the traffic that comes from the Cairo side. It reads "السويس 40 كم" / "بورسعيد 95 كم" / "القاهرة 120 كم". The sign is a canvas texture on a plane with two posts behind it; the posts are one merged mesh, so the whole thing costs two draw calls.
+
+Orientation is the part that goes wrong quietly, so it was checked numerically rather than by eye: a probe reads the sign's world normal and confirms it points at the incoming traffic (-1,0,0), and reads the world position of the texture edge where the Arabic text starts and confirms it lands on the driver's right, so the sign is not mirrored. The first build was in fact mirrored (the text edge landed on the driver's left) and was fixed before release.
+
+Tests: build.py and --check pass. The sign probe above passes on the shipped build. The fare-ride gate probe still passes.
+
+Honest limits:
+- One sign, not a set: the other highway mouths (Alexandria, Port Said, Aswan) have no sign yet.
+- The distances are flavour text, not measured from the map scale.
