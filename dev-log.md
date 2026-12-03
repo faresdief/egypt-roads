@@ -865,6 +865,18 @@ Honest limits:
 - Port Said and Aswan highway mouths still have no sign.
 - Headless Chrome cannot show the sign on screen, so placement and orientation are checked numerically.
 
+## v377: distance sign before the Port Said toll plaza (Phase D)
+
+A green distance sign now stands beside the Port Said road at z -1150, 50 units before the toll plaza at z -1200, on the driver's right (x 1540, outside the road strip that spans x 1490 to 1520), facing traffic heading north. It reads "بورسعيد 55 كم" / "السويس 80 كم" / "القاهرة 200 كم". Same build as the Suez and Alexandria signs: a canvas texture on a plane plus two posts in one merged mesh, about two draw calls.
+
+Checks: build.py and --check pass. A scene probe finds the sign after load, its material and texture differ from the Alexandria sign's, its normal is +z (toward northbound traffic) and the text edge lands at x 1551, on the driver's right, so it is not mirrored. The fare-ride gate passes. Seeded Cairo start view: 290 draw calls, the same as v376.
+
+Honest limits:
+- The distances are flavour text, not measured from the map scale.
+- Aswan has no highway sign yet.
+- The sign is outside the Cairo start view, so the draw-call table cannot show its cost; it is about two calls when in view.
+- Headless Chrome cannot show the sign on screen, so placement and orientation are checked numerically.
+
 ## Decisions for Fares
 - Draw calls: Cairo's start view measured 362 in the per-city table, over the 330 line the plan set; the other five cities are 198 to 205. The cause is the 16 traffic agents in Cairo, each a merged car plus its glow sprites. Getting Cairo under 330 means showing fewer traffic cars, which makes the city feel emptier. I have not changed it: that is a taste call between a busy city and a number. If you want it under budget, say so and I will drop Cairo to 12 agents and re-measure.
 - DECIDED by Fares (relayed by main, 8:06 PM): leave Cairo traffic as is, no reduction in agent count. Cairo stays at 16 agents; the 362 draw calls in its start view are accepted.
