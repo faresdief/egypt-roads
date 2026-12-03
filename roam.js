@@ -961,7 +961,49 @@ class Roam{
     for(let i=0;i<pa.count;i++){v.fromBufferAttribute(pa,i).applyMatrix4(m4);const w=WR(v.x,v.z);v.x=w[0];v.z=w[1];v.applyMatrix4(inv);pa.setXYZ(i,v.x,v.y,v.z)}
     pa.needsUpdate=true;o.geometry.computeBoundingSphere()});
    this.pcar&&0;}
+  try{this.mergeSame()}catch(e){console.warn('mergeSame',e)}
   this.built=true}
+ // v354: draw-call cleanup - meshes that share a material and shadow flags become one mesh (same material, same world-space triangles, no visible change)
+ mergeSame(){const sc=this.scene;if(!sc)return 0;
+  const skip=new Set();for(const k in this){const v=this[k];if(v&&v.isObject3D)skip.add(v)}
+  sc.updateMatrixWorld(true);
+  const bkt=new Map();
+  sc.traverse(o=>{
+   if(!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh||!o.visible)return;
+   const m=o.material;if(!m||Array.isArray(m)||m.transparent||m.opacity<1||m.aoMap||m.lightMap||m.displacementMap)return;
+   const g=o.geometry;if(!g||!g.attributes||!g.attributes.position||!g.attributes.normal)return;
+   if(g.morphAttributes&&Object.keys(g.morphAttributes).length)return;
+   if(skip.has(o))return;
+   let a=o.parent,bad=false;while(a&&a!==sc){if(skip.has(a)){bad=true;break}a=a.parent}if(bad)return;
+   const key=m.uuid+'|'+(!!m.vertexColors)+'|'+(o.castShadow?1:0)+'|'+(o.receiveShadow?1:0);
+   let arr=bkt.get(key);if(!arr){arr=[];bkt.set(key,arr)}arr.push(o)});
+  let made=0;
+  for(const arr of bkt.values()){if(arr.length<2)continue;
+   const m=arr[0].material,vc=!!m.vertexColors;
+   const hasUV=arr.every(o=>!!o.geometry.attributes.uv),hasC=arr.every(o=>!!o.geometry.attributes.color);
+   if(vc&&!hasC)continue;
+   let tris=0;for(const o of arr){const g=o.geometry;tris+=(g.index?g.index.count:g.attributes.position.count)/3}
+   if(tris>200000)continue;
+   const P=[],N=[],U=hasUV?[]:null,C=(vc&&hasC)?[]:null,I=[];let off=0;
+   const nm=new T.Matrix3(),v=new T.Vector3(),n=new T.Vector3();
+   for(const o of arr){const g=o.geometry,mw=o.matrixWorld,pos=g.attributes.position,nor=g.attributes.normal,uv=g.attributes.uv,col=g.attributes.color;
+    nm.getNormalMatrix(mw);
+    for(let i=0;i<pos.count;i++){v.fromBufferAttribute(pos,i).applyMatrix4(mw);P.push(v.x,v.y,v.z);
+     n.fromBufferAttribute(nor,i).applyNormalMatrix(nm).normalize();N.push(n.x,n.y,n.z);
+     if(U)U.push(uv.getX(i),uv.getY(i));
+     if(C)C.push(col.getX(i),col.getY(i),col.getZ(i))}
+    if(g.index){const ix=g.index.array;for(let i=0;i<ix.length;i++)I.push(ix[i]+off)}else{for(let i=0;i<pos.count;i++)I.push(i+off)}
+    off+=pos.count}
+   const ng=new T.BufferGeometry();
+   ng.setAttribute('position',new T.Float32BufferAttribute(P,3));
+   ng.setAttribute('normal',new T.Float32BufferAttribute(N,3));
+   if(U)ng.setAttribute('uv',new T.Float32BufferAttribute(U,2));
+   if(C)ng.setAttribute('color',new T.Float32BufferAttribute(C,3));
+   ng.setIndex(I);ng.computeBoundingSphere();
+   const mo=new T.Mesh(ng,m);mo.castShadow=arr[0].castShadow;mo.receiveShadow=arr[0].receiveShadow;mo.name='mg'+arr.length;
+   for(const o of arr){if(o.parent)o.parent.remove(o)}
+   sc.add(mo);made++}
+  return made}
  mkCops(sc3){const cs=[];for(const i of[3,8]){const c={x:sc(i)+13,z:sc(BLV)-hwEW(BLV)-2,cd:0};
    const bm2=new T.Mesh(new T.BoxGeometry(7,.55,.35),new T.MeshStandardMaterial({color:col(0xd8d8d0),emissive:col(0xc03028),emissiveIntensity:.7,roughness:.6}));bm2.position.set(c.x,.55,c.z);sc3.add(bm2);
    const bx2=new T.Mesh(new T.BoxGeometry(2.2,2.6,2.2),new T.MeshStandardMaterial({color:col(0x2a3a55),roughness:.8}));bx2.position.set(c.x+4.5,1.3,c.z-1);sc3.add(bx2);
