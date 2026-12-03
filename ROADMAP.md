@@ -110,6 +110,7 @@ Reading of Fares's note (Dec 1, 1:20 PM): "make it work on all ships, plan up to
 - [done] v298 trip meter under the speedometer ("رحلة x.x كم", km driven this session; plan v302; teleports over 40 m per frame are ignored)
 - [done] v299 tap the speed box to switch km/h and mph (plan v301; done as a tap on the HUD speed box, saved in localStorage, not a menu item; trip meter follows the unit)
 - [done] v300 red "N" on the minimap rim always points north (plan v303; the minimap rotates with the car, so the N moves around the rim; no draw call)
+- [done] v301 one-time tip "اضغط المسافة (Space) للفرملة اليدوية والدرفت" the first time you slide at speed (plan v304; keyboard only, hidden on touch; plan v305 headlights default on, v306 rain popup and v307 speed colours already exist, so skipped)
 - v234 Ship wake on the water
 - v235 Ship horn sound near the Canal
 - v236 City names on the minimap
