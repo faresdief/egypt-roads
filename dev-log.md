@@ -1155,3 +1155,18 @@ Tests: build.py and --check pass. probe502 opens the workshop, reads the row, pa
 Honest limits:
 - The shine is a material change, not a new effect: no extra specular highlights or water drops.
 - It does not survive a repaint or a car change, because both rebuild the car from the spec.
+
+## v365: Sinai rest stop on the Suez highway (Phase D, first item)
+
+A rest stop now sits beside the Suez highway just past the toll plaza: a canopy on four posts, a small shop with a dark window band, a fuel pump and a bench. Everything is built into one merged mesh with vertex colours, the same technique the toll plaza already uses, so the whole place is one draw call instead of the four the plan budgeted.
+
+Placement: the block spans x 2533 to 2564 and z 95 to 116, while the highway centre line is at z 60 and its outermost lane edge is about z 77. That leaves 18 units of clearance, so no lane is narrowed and nothing can block the road. The stop is on the desert side, so nothing existing changed and no look of an existing design was touched.
+
+Tests: build.py and --check pass. A scene probe finds the mesh, reports its bounds and 168 triangles, and confirms the clearance above. Draw calls: in one seeded session the Cairo view measures 266 with the rest stop visible and 266 with it hidden, so it costs nothing in the city view; on screen it is one draw call. The fare-ride gate probe still passes.
+
+Honest limits:
+- It is scenery: no shop menu, no refuelling at the pump. The plan item was a place, not a service.
+- Draw-call numbers between separate runs vary with traffic spawn (338 in one earlier run, 266 in these), so the only honest comparison is inside one session, which is what the 266/266 pair is.
+
+## Decisions for Fares
+- I skipped the paid express lane at the Port Said toll plaza. The toll plazas in the game are visual only: there is no queue and no gate logic, so there was nothing to make shorter, and adding a queue would have risked cars stuck at a gate, which is the one thing that must not happen. If you want tolls to actually charge, that is a small separate item with no queue involved.
