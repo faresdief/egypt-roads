@@ -34,7 +34,7 @@ const L_TOUR=['هو {n} لسه بعيد؟','أول مرة أشوف {n} من قر
 const L_TOUR0=['الجو النهاردة حلو للجولة','خد بالك من المطبات','أنا مبسوط بالرحلة، كمّل'];
 const L_ARR=['تسلم ايدك، ده حسابك','شكرًا يا كابتن، وصلنا بالسلامة','برافو عليك، خد الباقي'];
 const L_LATE=['اتأخرنا كتير، مش هدفع كل الأجرة','كان ممكن نوصل أسرع'];
-const KIND={fare:['مشوار','نوصّل الراكب'],rush:['مستعجل!','زبون مستعجل: الوقت ضيق والأجرة أكتر'],gentle:['راكب حساس','من غير خبطات خالص والأجرة أكتر'],tour:['جولة سياحية','مرّ على المعالم بالترتيب ثم وصّل'],delivery:['توصيل طلب','وصّل الطلب سخن وبسرعة'],rescue:['عطلان','راكب عربيته بايظة: وصّله والأجرة كويسة'],vip:['زبون VIP','راكب مهم: أجرة كبيرة والوقت ضيق'],airport:['مشوار مطار','وصّل الراكب لصالة السفر: مشوار طويل وأجرة كبيرة']};
+const KIND={fare:['مشوار','نوصّل الراكب'],rush:['مستعجل!','زبون مستعجل: الوقت ضيق والأجرة أكتر'],gentle:['راكب حساس','من غير خبطات خالص والأجرة أكتر'],tour:['جولة سياحية','مرّ على المعالم بالترتيب ثم وصّل'],delivery:['توصيل طلب','وصّل الطلب سخن وبسرعة'],rescue:['عطلان','راكب عربيته بايظة: وصّله والأجرة كويسة'],travel:['مشوار سفر','سفرة لمدينة تانية: المسافة طويلة والأجرة كبيرة'],vip:['زبون VIP','راكب مهم: أجرة كبيرة والوقت ضيق'],airport:['مشوار مطار','وصّل الراكب لصالة السفر: مشوار طويل وأجرة كبيرة']};
 
 const CH=[
 {t:'أول وردية',k:'fare',n:2,rw:150,txt:'الأسطى بدر صاحب الجراج بيتصل: "أهلاً يا صلاح! العربية جاهزة. خد أول راكبين وورّيني بتسوق ازاي."',done:'الأسطى بدر: "عاش! الوردية الأولى عدّت زي الفل."'},
@@ -1280,7 +1280,7 @@ class Roam{
   const b=new T.Mesh(new T.CylinderGeometry(.3,.36,1.1,8),mt);b.position.y=.95;const hd=new T.Mesh(new T.SphereGeometry(.22,10,8),sk);hd.position.y=1.7;const ar=new T.Mesh(new T.BoxGeometry(.12,.7,.12),mt);ar.position.set(.35,1.55,0);g.add(b,hd,ar);g.userData.arm=ar;
   const lg=new T.Mesh(new T.BoxGeometry(.4,.8,.25),new T.MeshStandardMaterial({color:col(0x2a2f3a)}));lg.position.y=.4;g.add(lg);return g}
  clearJob(){const j=this.job;if(j){if(j.mk)this.scene.remove(j.mk);if(j.mk2)this.scene.remove(j.mk2);if(j.pp)this.scene.remove(j.pp);if(j.bc)this.scene.remove(j.bc.g)}this.job=null}
-pickKind(){const d=this.d;if(d.ch<CH.length&&CH[d.ch].k!=='any')return CH[d.ch].k;const x=Math.random();if(x<.36)return'fare';if(x<.51)return'rush';if(x<.63)return'gentle';if(x<.73)return'tour';if(x<.85)return'delivery';if(x<.92)return'rescue';if(x<.96)return d.lvl>=2?'vip':'fare';return d.lvl>=3?'airport':'fare'}
+pickKind(){const d=this.d;if(d.ch<CH.length&&CH[d.ch].k!=='any')return CH[d.ch].k;const x=Math.random();if(x<.36)return'fare';if(x<.51)return'rush';if(x<.63)return'gentle';if(x<.73)return'tour';if(x<.80)return'delivery';if(x<.87)return'travel';if(x<.93)return'rescue';if(x<.97)return d.lvl>=2?'vip':'fare';return d.lvl>=3?'airport':'fare'}
  lmarks(){const o=[];for(const[l,n]of[[this.tower,'برج القاهرة'],[this.opera,'دار الأوبرا'],[this.gez,'نادي الجزيرة'],[this.mosque,'الجامع'],[this.hub,'موقف التاكسي'],...(this.sts||[]).map(q=>[q,'بنزينة']),[this.shop,'الورشة'],[this.airpt,'المطار'],[this.pyr,'الأهرامات'],[this.nile,'كورنيش النيل']]){if(!l)continue;const q=this.nearNode(l.x,l.z);o.push({x:sc(q.i),z:sc(q.j),n})}return o}
  setMk(c,pos,r){if(this.job.mk)this.scene.remove(this.job.mk);const m=this.mkMarker(c,r||9),w=WR(pos.x,pos.z);m.position.set(w[0],0,w[1]);this.scene.add(m);this.job.mk=m}
  alexPts(){return[{x:-200,z:-3028,ew:1,sd:1},{x:0,z:-3028,ew:1,sd:1},{x:250,z:-3028,ew:1,sd:1},{x:-250,z:-2900,ew:0,sd:1},{x:130,z:-2900,ew:0,sd:1},{x:-300,z:-2800,ew:1,sd:1},{x:200,z:-2800,ew:1,sd:1},{x:200,z:-3100,ew:1,sd:1}]}
@@ -1292,11 +1292,16 @@ pickKind(){const d=this.d;if(d.ch<CH.length&&CH[d.ch].k!=='any')return CH[d.ch].
   if(inAlex||inSuez||inPS||inLX||inAS){if(k!=='fare'&&k!=='rush'&&k!=='gentle'&&k!=='tour')k='fare';const A=(inAS?this.asPts():inLX?this.luxPts():inPS?this.psPts():inSuez?this.suezPts():this.alexPts()).sort(()=>Math.random()-.5);pu=A.find(q=>Math.hypot(q.x-p.x,q.z-p.z)>60)||A[0];dr=A.find(q=>q!==pu&&Math.hypot(q.x-pu.x,q.z-pu.z)>150)||A.find(q=>q!==pu)}
   else{pu=this.randPoint(p.x,p.z,140,420);dr=this.randPoint(pu.x,pu.z,320,880)}
   let dist=Math.abs(pu.x-dr.x)+Math.abs(pu.z-dr.z),name=k==='delivery'?'طلب مطعم':pick(NAMES);
+  if(k==='travel'){const T=[{n:'الإسكندرية',f:()=>this.alexPts()},{n:'السويس',f:()=>this.suezPts()},{n:'بورسعيد',f:()=>this.psPts()},{n:'الأقصر',f:()=>this.luxPts()},{n:'أسوان',f:()=>this.asPts()}];
+   let bt=null,bp=null,bd=1e9;
+   for(const t of T){let A=null;try{A=t.f()}catch(e){A=null}if(!A||!A.length)continue;
+    const q=A[0],dd=Math.hypot(q.x-p.x,q.z-p.z);if(dd>1200&&dd<bd){bd=dd;bt=t;bp=A}}
+   if(bt&&bp){const q=bp[(Math.random()*bp.length)|0];dr={x:q.x,z:q.z,sd:q.sd||1,ew:!!q.ew};dist=Math.abs(pu.x-dr.x)+Math.abs(pu.z-dr.z);name=pick(NAMES)+' → '+bt.n}}
   if(k==='vip')name=pick(VIPS);
   if(k==='airport'&&this.airpt){const q=this.nearNode(this.airpt.x,this.airpt.z);dr.x=sc(q.i);dr.z=sc(q.j);dist=Math.abs(pu.x-dr.x)+Math.abs(pu.z-dr.z)}
   const j={kind:k,stage:'pickup',pu,dr,dist,name,crash:0,dmg0:0,fail:0,wps:[],wi:0};
   if(k==='tour'){const L=(inAS?[{x:60,z:5940,n:'السد العالي'},{x:60,z:5040,n:'بوابة أسوان'}]:inLX?[{x:171,z:2470,n:'أعمدة الكرنك'},{x:60,z:2196,n:'بوابة الأقصر'}]:inPS?[{x:1740,z:-2680,n:'فنار بورسعيد'},{x:1300,z:-2680,n:'هيئة قناة السويس'}]:inSuez?[{x:3024,z:330,n:'نصب بورتوفيق'},{x:2910,z:240,n:'مسجد الأربعين'}]:inAlex?[{x:200,z:-3100,n:'قلعة قايتباي'},{x:-300,z:-3028,n:'مكتبة الإسكندرية'}]:this.lmarks()).sort(()=>Math.random()-.5).slice(0,2);let q=pu,s=0;for(const w of L){s+=Math.abs(q.x-w.x)+Math.abs(q.z-w.z);q=w}s+=Math.abs(q.x-dr.x)+Math.abs(q.z-dr.z);j.wps=L;dist=s;j.dist=s}
-  j.tmax=k==='rush'?dist/11+12:k==='tour'?dist/8+35:k==='delivery'?dist/9.5+16:k==='rescue'?dist/9.5+18:k==='vip'?dist/11+14:k==='airport'?dist/8+35:dist/9+20;
+  j.tmax=k==='travel'?dist/11+150:k==='rush'?dist/11+12:k==='tour'?dist/8+35:k==='delivery'?dist/9.5+16:k==='rescue'?dist/9.5+18:k==='vip'?dist/11+14:k==='airport'?dist/8+35:dist/9+20;
   j.mk=this.mkMarker(k==='rescue'?0xffc040:0x30ff80,8);j.mk.position.set(pu.x,0,pu.z);this.scene.add(j.mk);
   if(k!=='delivery'){const pp=this.mkPerson(k==='vip'?0xf2b705:pick([0x3a6ea5,0xa5483a,0x4a8a4a,0x8a6ab0,0xd0a030]));const side=pu.sd,px2=pu.x+(pu.ew?0:side*3.3),pz2=pu.z+(pu.ew?side*3.3:0),pw=WR(px2,pz2);pp.position.set(pw[0],0,pw[1]);pp.rotation.y=pu.ew?(pu.sd>0?Math.PI:0):(pu.sd>0?-Math.PI/2:Math.PI/2);j.pp=pp;this.scene.add(pp)}
   if(k==='rescue'){const bd2=Object.assign({},CARS[pick([0,2,3])]);bd2.col=pick([0x9da1a6,0x7a1f1f,0x244a6a,0x6b6b60]);const bc=S.makeCar(bd2,false);bc.g.traverse(o2=>{if(o2.isMesh)o2.castShadow=false});bc.g.position.set(pu.x+(pu.ew?0:-pu.sd*2.6),0,pu.z+(pu.ew?-pu.sd*2.6:0));bc.g.rotation.y=(pu.ew?Math.PI/2:0)+(pu.sd>0?Math.PI:0)+rnd(-.3,.3);this.scene.add(bc.g);j.bc=bc}
@@ -1315,7 +1320,7 @@ pickKind(){const d=this.d;if(d.ch<CH.length&&CH[d.ch].k!=='any')return CH[d.ch].
  board(){const j=this.job;j.stage='ride';j.t=0;j.left=j.tmax;j.f0=this.fuel;j.dmg0=this.pl.dmg;if(j.pp){this.scene.remove(j.pp);j.pp=null}if(j.bc){this.scene.remove(j.bc.g);j.bc=null}
   if(j.wps.length)this.setMk(0x40a0ff,j.wps[0],14);else this.setMk(0xff9a1f,j.dr,9);this.chat=rnd(8,12);this.g.audio.unlock();this.g.popup(j.kind==='delivery'?'استلمت الطلب':j.name+': '+pick(L_BOARD));
   if(j.kind==='tour')this.g.popup('الجولة: '+j.wps.map(w=>w.n).join(' ثم '))}
- finish(){const j=this.job,p=this.pl,d=this.d,g=this.g,taxi=CARS[g.sel].id==='taxi',k=j.kind,mult=(this.surge?1.5:1)*(k==='rush'?1.6:k==='gentle'?(j.fail?.55:1.5):k==='tour'?1.8:k==='delivery'?1.4:k==='rescue'?1.7:k==='vip'?2.2:k==='airport'?2:1),base=Math.round((25+j.dist*.085)*mult),tipMax=Math.round(base*.3);
+ finish(){const j=this.job,p=this.pl,d=this.d,g=this.g,taxi=CARS[g.sel].id==='taxi',k=j.kind,mult=(this.surge?1.5:1)*(k==='rush'?1.6:k==='gentle'?(j.fail?.55:1.5):k==='tour'?1.8:k==='delivery'?1.4:k==='rescue'?1.7:k==='travel'?1.9:k==='vip'?2.2:k==='airport'?2:1),base=Math.round((25+j.dist*.085)*mult),tipMax=Math.round(base*.3);
   const left=j.left,late=left<0,dm=cl((p.dmg-j.dmg0)/100*1.8,0,.5),stars=k==='delivery'?(late?3:5):cl(5-(late?2:0)-(j.crash>=3?2:j.crash>0?1:0)-(dm>.25?1:0),1,5);d.rateS=(d.rateS||0)+stars;d.rateN=(d.rateN||0)+1;d.rate=Math.round(10*d.rateS/d.rateN)/10;
   const tip=late?0:Math.round(tipMax*cl(left/j.tmax,0,1)*(1+(d.rate>=4.5?.15:0))),dmgCut=Math.round((base+tip)*dm),lateCut=late?Math.round(base*cl(-left/45,0,.45)):0,bonus=taxi?Math.round((base+tip)*.15):0;
   const sk0=stars>=5?(d.cs||0)+1:0,skB=sk0>=2?Math.round(base*Math.min(.3,(sk0-1)*.1)):0;d.cs=sk0;const total=Math.max(10,base+tip-dmgCut-lateCut+bonus+skB),xp=Math.round(total*.6+10),ok=!(k==='gentle'&&j.fail);
@@ -1404,7 +1409,7 @@ pickKind(){const d=this.d;if(d.ch<CH.length&&CH[d.ch].k!=='any')return CH[d.ch].
   if(this.lastCoins!==g.coins){this.lastCoins=g.coins;this.uiFull()}
   const J=$('rJobT'),S1=$('rJobS'),D=$('rJobD'),ar=$('rArr');
   if(!j){J.textContent='دوّر على راكب...';S1.textContent=this.d.ch<CH.length?'الفصل '+(this.d.ch+1)+': '+CH[this.d.ch].t+' ('+this.d.cp+'/'+CH[this.d.ch].n+')':'';const m0=this.d.day&&this.d.day.list?this.d.day.list.find(m=>m.p<m.n):null;D.textContent=m0?'مهمة: '+m0.t+' ('+Math.min(m0.p,m0.n)+'/'+m0.n+')':(this.d.day&&this.d.day.list&&this.d.day.list.length?'مهام النهاردة خلصت ✓':'');ar.style.opacity=.2}
-  else{const d=Math.hypot(t.x-p.x,t.z-p.z);const em=(this.surge?1.5:1)*(j.kind==='rush'?1.6:j.kind==='gentle'?1.5:j.kind==='tour'?1.8:j.kind==='delivery'?1.4:j.kind==='rescue'?1.7:j.kind==='vip'?2.2:j.kind==='airport'?2:1),est=Math.round((25+j.dist*.085)*em);ar.style.opacity=1;const rel=wrap(Math.atan2(t.x-p.x,t.z-p.z)-p.h);ar.style.transform='rotate('+(-rel*57.3).toFixed(0)+'deg)';
+  else{const d=Math.hypot(t.x-p.x,t.z-p.z);const em=(this.surge?1.5:1)*(j.kind==='rush'?1.6:j.kind==='gentle'?1.5:j.kind==='tour'?1.8:j.kind==='delivery'?1.4:j.kind==='rescue'?1.7:j.kind==='vip'?2.2:j.kind==='travel'?1.7:j.kind==='airport'?2:1),est=Math.round((25+j.dist*.085)*em);ar.style.opacity=1;const rel=wrap(Math.atan2(t.x-p.x,t.z-p.z)-p.h);ar.style.transform='rotate('+(-rel*57.3).toFixed(0)+'deg)';
    if(j.stage==='pickup'){S1.textContent=KIND[j.kind][0]+(j.dist>=1500&&j.kind!=='airport'?' (طويل)':'')+' ~'+est+' ج'+(j.kind==='delivery'?'':' | '+j.name);J.textContent='روح للدايرة الخضرا ووقف';D.textContent=Math.round(d)+' م'+(this.boardT>0?'  |  ركوب...':'')}
    else{const l=Math.ceil(j.left);S1.textContent=KIND[j.kind][0]+(j.dist>=1500&&j.kind!=='airport'?' (طويل)':'')+' ~'+est+' ج'+(j.fail?' | الراكب اتخض':'');J.textContent=l>=0?'الوقت: '+l+' ث':'متأخر '+(-l)+' ث';D.textContent=Math.round(d)+' م  |  '+(j.wi<j.wps.length?'المعلم: '+j.wps[j.wi].n:'وقف في الدايرة البرتقالي')}}
   this.drawMap(t)}
