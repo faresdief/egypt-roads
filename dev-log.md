@@ -1011,3 +1011,12 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 - The race stages are separate and fine: the v350 suite measured [278,282,268,268,273,253,264,262,258,271], worst 282.
 - This release changes no code. It replaces the misleading range in the v328 section with the measured number, because a note that says "341-505" invites a wrong conclusion either way.
 - What the cleanup has to beat, in order: the city has 22 meshes (7 instanced) and 47 material groups in total, and the shadow map is 2048. Turning the shadow map off, and separately turning the sun's `castShadow` off, did not move the per-frame count at all (293 before, 293 after each), so the shadow pass is not part of this number and cannot be traded away for calls. Material groups are the multiplier to attack, not object count. Nothing is changed until Fares or main picks it.
+
+## v352 — weekly goal pays a coin bonus
+
+- The weekly counter ("مشاوير الأسبوع: N/20") has always been a display only. Reaching 20 rides in the week now pays **250 جنيه** once, with a popup: "هدف الأسبوع: 20 مشوار خلصوا! +250 جنيه".
+- The amount sits between a daily mission (40-100) and the bigger achievements (400-800): 20 fares already pay a lot in fares, so this is a bonus, not a main income.
+- It pays exactly once per week: the week bucket carries a `b` flag, and a new week (`Math.floor(Date.now()/604800000)` changes) starts a fresh counter with no flag, so the bonus can be earned again the next week. The counter lives in the save file, so it survives a reload.
+- The fare-completion path now calls one small `wkTick()` instead of an inline block, which is also what the probe drives.
+- Limit: it is a fixed 250 for every week, with no scaling for a longer streak, and it counts rides only (deliveries and tour legs do not add to the weekly counter, same as before).
+- Tested: probe468 (19 ticks left the balance alone, the 20th paid exactly 250, set the flag and showed the popup, five more ticks paid nothing more, and a stale week bucket rolled over to the current week at n=1 with the bonus available again). The first probe run also caught a real bug: the flag was only in memory until the next fare save, so a reload between the bonus and that save could pay it twice. `wkTick()` now saves the moment the bonus pays, and the re-run shows the flag in the stored save.
