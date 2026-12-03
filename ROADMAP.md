@@ -117,6 +117,7 @@ Reading of Fares's note (Dec 1, 1:20 PM): "make it work on all ships, plan up to
 - [done] v305 menu info line shows "مشاوير الأسبوع: x/20" (rides this week, resets each week; plan v316; display only, no reward; plan v315 profile card and v319 lifetime stats already exist as the menu info line)
 - [done] v306 menu info line shows the daily-gift streak, "دخول ورا بعض: N يوم" (plan v320; text, no flame icon; shown only when the streak is 2+ days and still alive)
 - [done] v307 tour passenger chatter names the next landmark during a tour (plan v310; text only)
+- [done] v308 level chip tooltip and tap show the next level reward, "الترقية الجاية: مستوى N+1 | +X جنيه" (plan v321; text only)
 - v234 Ship wake on the water
 - v235 Ship horn sound near the Canal
 - v236 City names on the minimap
