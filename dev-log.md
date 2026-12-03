@@ -7,7 +7,7 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - `index.html` is generated. `python3 build.py` splices `styles.css` and the 10 module
   scripts (order is in `build.py`) into it; `python3 build.py --check` verifies it is in
   sync. Never edit `index.html` by hand.
-- Bump `CACHE` in `sw.js` on every release. Current: `er-v321`.
+- Bump `CACHE` in `sw.js` on every release. Current: `er-v322`.
 - Publish: upload `index.html` + any changed module + `sw.js` through the GitHub web
   uploader on a new branch, open the PR, merge, wait ~60 s for Pages, then verify the
   live `sw.js` cache name and that the live `index.html` matches the local build byte
@@ -914,3 +914,10 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 - The radio music now plays through its own bus gain (`audio.mg`) instead of straight into the master, so the row sets that bus to 0 / 0.25 / 0.5 / 1 without touching the engine, horn, coins or the ambience. The master mute is unchanged and still silences everything.
 - Limit: it only sets the level of the radio music (the three stations); the engine, effects and ambience keep their own levels.
 - Tested: probe453 (the row cycles through the four labels with bus gains 1 / 0 / 0.25 / 0.5 in order, setting it to مقفول gives 0 and عالي gives 1, mute still takes the master to 0 and back to 0.55, and the choice survives a reload).
+
+## v322 — coin sound rises with quick pickups
+
+- The coin chime now has four variants. `audio.coin()` tracks how fast rewards land: the first one plays the old two-tone chime unchanged (988 / 1319 Hz), and each further coin within 4 seconds of the last one plays two semitones higher, up to four steps (988 → 1109 → 1245 → 1397 Hz). A gap of more than 4 seconds resets it to the base chime.
+- Nothing else changed: same waveform, same length, same volume, and the reset is automatic so the game cannot get stuck on a high variant.
+- Limit: the combo is time-based (4 s), and in the taxi city rewards are usually minutes apart, so the higher variants mostly show up when two rewards land together, such as a mission finishing as a ride pays out.
+- Tested: probe454 (six coins in a row gave 988 / 1109 / 1245 / 1397 / 1397 / 1397 Hz, a coin after a 10 s gap went back to 988 Hz, and an explicit coin(4) gave 1397 Hz).
