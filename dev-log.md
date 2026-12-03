@@ -959,3 +959,16 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 - Limit: it only reports. It keeps no history, writes no file, and does not touch the auto quality scaler (quality.js still tunes on its own). The 50 ms threshold and the 5 second window are fixed. Headless software rendering runs at about 1 fps here, so the probe proves the counter and the line work, not the numbers a real phone would show.
 - Tested: probe460 and probe461 (with `?perf=1` the `#perfLine` element exists and reads "fps 0.9 | slow 5 | worst 1169ms" with `SS.perf` matching it; without the flag there is no element, `SS.perf` stays unset and no perf line is printed).
 - Note for future edits: `engine.js` is a stale duplicate. `index.html` inlines `race.js` for the engine loop, not `engine.js`, so the first patch to this build changed nothing until it was applied to `race.js`. Both files now carry the same change; only `race.js` reaches players.
+
+## v328 — draw-call audit and cleanup list
+
+- This release changes no gameplay. It is the draw-call audit from the plan (v349): what the city costs at 390 px today, and what a cleanup would have to touch.
+- City (taxi/free roam, 390x844, headless software GL, quality step 0): a spot read of `renderer.info.render.calls` gave 341 in one run and 505 in another on the same build, with 403,878 and 425,766 triangles, 497 geometries, 72 textures, 73 scene children (22 meshes, 7 of them instanced). The menu preview reads 1 call and 12 triangles.
+- Race track: the last complete suite run (suite93, Dec 1) measured the ten track stages at [313,263,250,249,264,246,253,251,252,264], worst 313, all under the 330 line. The suite has not completed a draw-call stage since then (it dies at its screenshot step), so that is the newest full measurement I have.
+- Caveat on today's numbers: headless renders at about 1 fps here, so a single `info.render.calls` read can land in the middle of a frame and under-count. The 341 vs 505 spread on the same build is most likely that, not a real change; the honest reading is "the city sits at or above the 330 line at 390 px and needs a proper suite measure before any claim". This is logged rather than dressed up.
+- Cleanup list for the next cleanup pass, none of it done yet because each one risks changing the look:
+  1. Boxes built with material arrays cost one draw call per face group; single-material boxes would merge several calls into one but need the per-face colours baked into a texture or vertex colours first.
+  2. Only 22 meshes produce hundreds of calls, so multi-material groups (not object count) are the main multiplier; merging by material is the biggest single win.
+  3. Traffic and parked cars are separate meshes; batching them into the existing instanced pools would cut calls without touching the look.
+  4. Shadow map is 2048 with type 2 (PCF soft) and three shadow casters; turning it off in a probe did not change the call count within two frames, so shadow cost could not be separated this way and needs a cleaner measurement.
+- Tested: probe463 and probe464 (the numbers above), plus the `?perf=1` timer from v327 which is the tool to watch this on a real phone.
