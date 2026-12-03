@@ -794,3 +794,8 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 - First time the car slips (slip over .22) above 9 m/s, a popup says to press Space for the handbrake and drift. Shown once ever (localStorage er_hb), not on touch screens (no handbrake button there). Popup only, no draw call.
 - Skipped as already existing: plan v305 auto headlights (headlights are on by default, button toggles), v306 rain popup (rain start/stop popups exist), v307 speed colours (orange over 115, red over 150 km/h).
 - probe428: no tip at low slip, tip once at high slip, saved flag 1, no repeat.
+
+## v302 long-ride label (plan v311)
+- The job card title adds " (طويل)" after the job type when the ride distance is 1500 m or more (city rides are up to about 2600 m). Airport jobs are excluded because their label already says long. Text only.
+- Limit: the plan said "between cities"; jobs are generated inside one city, so this marks long rides in a city.
+- probe429: 900 m shows no label, 1800 m shows it, airport unchanged.
