@@ -760,3 +760,8 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 ## v294 loading text on the start button
 - No loading text existed. rmGo now shows "بيحمّل المدينة..." and waits 60 ms so the text paints before start() blocks, then restores the old label. A second tap during that time is ignored.
 - probe422: label changes on click, second click ignored, state reaches ROAM, label restored. A screenshot of the loading text could not be taken because start() blocks the page, so none is attached.
+
+## v295 minimap High Dam label
+- drawMap draws a blue marker and the word "السد" at the High Dam (x60, z5940) when z>5000 and the dam is within 3R (720 m). The marker clamps to 0.8R like the pyramid marker. Canvas 2D only, no scene objects, no draw calls.
+- The text is counter-rotated so it stays upright on the rotating map. First try put the label above the marker and the circle clipped it, so it sits below.
+- probe423: teleport to z5700 and call drawMap, crop of the minimap at 4x shows marker and label. At real size (100px) the label is small.
