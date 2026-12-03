@@ -972,3 +972,13 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
   3. Traffic and parked cars are separate meshes; batching them into the existing instanced pools would cut calls without touching the look.
   4. Shadow map is 2048 with type 2 (PCF soft) and three shadow casters; turning it off in a probe did not change the call count within two frames, so shadow cost could not be separated this way and needs a cleaner measurement.
 - Tested: probe463 and probe464 (the numbers above), plus the `?perf=1` timer from v327 which is the tool to watch this on a real phone.
+
+## v329 — backup and restore made safe
+
+- The v323 backup code came back from review with four problems, all fixed here.
+- The backup now carries the coin balance and the owned cars, not only the stats/settings file. It exports `{v:2, d, coins, own}`; older backups (a bare stats object) still import, and a backup without coins leaves the balance alone.
+- Restore validates before it writes. The merged object goes through the same repair the game runs on load (`loadD` was split into `loadD` + `fixD`), so a wrong-typed field falls back to its default instead of being stored: `rides:"x"` becomes 0, `lvl:"9"` becomes 1, `hist:"oops"` becomes [], `km:null` becomes 0. Coins must be a finite number of at least 0, and owned cars are reduced to true/false keys. Nothing is written until that passes.
+- Restoring now asks first ("الاسترجاع بيستبدل تقدمك الحالي. تكمل؟"), and both rows say what they do: "حفظ تقدمك في نسخة (تقدم + فلوس + عربيات)" and "رجّع تقدمك من نسخة (بيستبدل تقدمك الحالي)". The paste prompt says the same.
+- Copy no longer claims success before it knows: the success message appears only after the clipboard promise resolves. If the clipboard API rejects, it falls back to the textarea copy, and only if that also fails does it show the "copy it by hand" message.
+- Limits: the backup is still local (clipboard, no file, no server); restoring still replaces the whole save instead of merging into what is there; a numeric string such as `lvl:"9"` is reset to the default rather than converted to 9; the cloud-save path is untouched.
+- Tested: probe465. The export contains v:2, the stats object, coins 60 and the owned cars. With the clipboard forced to reject, the copy fell back and only then reported success. Pasting `{v:2,d:{rides:"x",lvl:"9",km:null,hist:"oops"},coins:1234,own:{verna:true,taxi:"yes"}}` left rides 0, lvl 1, km 0, hist [], coins 1234, verna and taxi owned, and the stored save and `ss3d_coins` were both written repaired. A plain old-style backup `{rides:777,lvl:"3"}` restored rides 777 and lvl 1. Answering "no" to the confirmation left the save and the coins untouched.
