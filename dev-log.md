@@ -799,3 +799,9 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 - The job card title adds " (طويل)" after the job type when the ride distance is 1500 m or more (city rides are up to about 2600 m). Airport jobs are excluded because their label already says long. Text only.
 - Limit: the plan said "between cities"; jobs are generated inside one city, so this marks long rides in a city.
 - probe429: 900 m shows no label, 1800 m shows it, airport unchanged.
+
+## v303 ride history (plan v312)
+- finish() stores [name, fare, kind] in d.hist (newest first, max 5, saved in the normal save). The missions sheet shows a section "آخر مشاويرك" above the achievements. Text rows only.
+- Skipped: plan v308 night-shift label (roam jobs have no night bonus, adding one would change fares), v313 best ride line (the receipt already shows "أحسن مشوار"), v314 delivery items count (deliveries have no item list; a fake count would be dishonest).
+- Old saves have no hist, so the section appears after the first ride.
+- probe430: 7 rides give 5 rows, newest first, with the right type and name.
