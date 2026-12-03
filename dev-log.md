@@ -774,3 +774,8 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 - Full suite 34/34. Run 1: draw calls [329,362,...] failed on a stage-2 load spike (known noise); run 2: [281,282,268,268,273,253,264,262,257,271] pass.
 - Probes: 371 (wi 9, wedge 0), 372 (CHAIN uc3 3, coins 1350), 414 (trip receipt), 413 (partial refuel), 412 (refuel rates), 415/416 (shop), 418 (ship horn), 420 (offline note), 422 (start button loading), 423 (minimap crop), 424 (corniche banner once per entry). All pass.
 - Only change: service worker cache er-v297. No incident.
+
+## v298 trip meter (plan v302)
+- Small line under the speed number in the HUD: "رحلة 0.0 كم", counts km driven since the page loaded. It adds the distance between hud() calls and skips jumps over 40 m (teleports). No new meshes, no draw call.
+- Limit: session only, not saved. Unit toggle (plan v301) still to do.
+- probe425: 60 m driven shows 0.1 km, a 5000 m teleport adds nothing. Headless screenshot was blank (no paint), so no screenshot.
