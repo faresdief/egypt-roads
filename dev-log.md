@@ -9,7 +9,7 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - الحفظ بقى أأمن: الحفظ القديم بيتصلح لوحده، فيه نسخة احتياطية بالنسخ واللصق (بتشمل الفلوس والعربيات)، والاسترجاع بيسأل قبل ما يستبدل تقدمك.
 - لو العربية اتحشرت، بعد ثواني بتظهرلك رسالة تقولك اضغط "إعادة للطريق". وأول مرة تلعب بيظهر كارت صغير بيشرح التحكم.
 - فيه مفتاح تشخيص اختياري `?perf=1` بيوري fps والفريمات البطيئة على الشاشة، عشان تعرف لو الأداء تعب على موبايل معين.
-- الحاجة المفتوحة: في المدينة الرسم بيعمل 341-505 نداء رسم (draw calls) على 390px، يعني حوالين حد الـ330 أو فوقه، والقياس مش دقيق لأن المتصفح في السيرفر بيشتغل بطيء. فيه لستة تنظيف مكتوبة في قسم v328 ومحتاجة قياس نضيف قبل أي تعديل.
+- الحاجة المفتوحة: على مسارات السباق الرسم تحت الحد بأمان (آخر تشغيل كامل لـ v350: أقصى 282 من حد 330، والاختبارات كلها نجحت 34 من 34). لكن في المدينة الرسم بيعمل 341-505 نداء رسم على 390px، يعني حوالين الحد أو فوقه، والقياس ده مش دقيق لأن المتصفح في السيرفر بيشتغل بطيء. فيه لستة تنظيف مكتوبة في قسم v328.
 - قرارات مستنية رأيك: مكافأة "هدف الرحلات الأسبوعي" بتدي فلوس بس من غير بونص عملات، وزرار "مسح التقدم" مش موجود في اللعبة فمسألتك عنهوش.
 
 ## Build and publish
@@ -1000,6 +1000,6 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 - Sound and weather: v318 rain sound follows the rain, v319 city ambience by area, v320 crash sound by speed, v322 coin sound combo.
 - Save and safety: v323 backup by copy/paste, v324 old saves repaired on load, v329 backup and restore hardened after review (coins and cars included, repaired before writing, confirmation, honest copy result), v325 stuck hint, v326 controls card on the first play, v327 `?perf=1` slow-frame log.
 - Audit: v328 draw-call audit at 390 px, with a four-item cleanup list.
-- Open item: the city sits at or above the 330 draw-call line at 390 px. The reads were 341 and 505 on the same build with a mid-frame sampling caveat, and the last full suite run measured the race stages at 250-313. Needs a clean suite measure before any cleanup change.
+- Open item: the race stages are safely under the line. The v350 suite run passed 34/34 and measured the ten stages at [278,282,268,268,273,253,264,262,258,271], worst 282. The city is the open one: spot reads gave 341 and 505 on the same build at 390 px, with a mid-frame sampling caveat because headless renders at about 1 fps, so a city number needs a cleaner measure before any cleanup change. The four-item cleanup list is in the v328 section.
 - Decisions for Fares: the weekly ride goal pays no coin bonus; the reset-progress confirm was skipped because no reset action exists.
 - Not shipped, on purpose: tyre skid marks, tyre smoke, more story chapters and brake lights (retired list), and the look-only tuning items (palm sway, bridge lamp glow, sunset colour) which cannot be judged without eyes on a real screen.
