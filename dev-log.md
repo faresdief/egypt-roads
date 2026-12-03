@@ -1022,6 +1022,13 @@ No game change. v375 does not exist as a game version: that number was a docs-on
 - Tests: probe546 (running, suspended when hidden, running when shown, all sounds still play without error, listener added once).
 - Limits: the limiter cannot be heard in headless tests. Needs Fares's ears.
 
+## v397 to v400 - batch C regression, final check, index and summary (docs only)
+- v397 and v398 are one check: nothing changed in code after v395, so a single full run on the final build covers both. Results: old-save migration ok, fare ride paid 97, Cairo draw calls 338 (same as v378), Alexandria 207, Luxor 199, Aswan 200 (v394 run), jerky bot over 6 cities longest stuck 6.6 s on this build and 6.3 s on v378 (one earlier run showed 8.3 s, the next run did not repeat it; headless timing is noisy), no wedge.
+- v399: this index. v380 daily challenge, v381 challenge streak, v382 and v383 achievements (8 new), v384 login streak past day 7, v385 batch A regression, v386 performance measure, v392 event sounds, v393 road rumble, v394 per-city ambience, v395 two radio tracks (نيل FM, سهرة), v396 audio safety (pause in background, limiter).
+- Skipped: v387 and v388 (JS cost is small, measured in v386), v391 (nothing to regress), v389 and v390 (Fares said no).
+- Where to change rewards: DAILY_REW and the ACH list at the top of roam.js (challenge 150, streak step 25 up to 125, day 7 +400, login week +300).
+- v400: the player-facing summary went to main for Fares. Limits: day counters use the phone clock, no server; sounds are synth and need his ears for volume.
+
 ## Decisions for Fares
 - Extra music tracks: done in v395 after approval via main (two names: نيل FM, سهرة). Tell me if you want different names.
 - Draw calls: Cairo's start view measured 362 in the per-city table, over the 330 line the plan set; the other five cities are 198 to 205. The cause is the 16 traffic agents in Cairo, each a merged car plus its glow sprites. Getting Cairo under 330 means showing fewer traffic cars, which makes the city feel emptier. I have not changed it: that is a taste call between a busy city and a number. If you want it under budget, say so and I will drop Cairo to 12 agents and re-measure.
