@@ -798,6 +798,25 @@ Honest limits:
 - The fade is a visual preference, not a simulation: it does not depend on weather, sand or wind, and it is the same in every desert stretch.
 - The tint is deliberately subtle so the desert highways stay readable at night; if Fares wants it stronger it is one number.
 
+## v372: save migration check, and what is left in Phase D
+
+Old saves still load. A probe writes a deliberately broken save into localStorage: xp as a word, level 0, coins as a word, history null, day as a string, settings out of range, plus a field that no longer exists, then reloads the game. It comes up with level 1, xp 0, settings back to their defaults, history an empty list and no day entry, while the valid numbers it found (rides 12, earned 900) are kept, coins is a real number, and the game reaches the driving state with no page errors. So the normaliser at load time does its job, and a save from an older version is not a trap.
+
+Phase D items that already exist, checked before building them:
+- Traffic lights: already in the game, with a signal state machine, per-signal materials and the approach readout (tlState, tlUpd).
+- City entry signs: welcome gates and signs already stand at Alexandria, Suez, Luxor, Aswan and Port Said.
+- A bridge landmark over the Nile: the arch bridge with its lit parapet and lamp posts has been there since v53, plus the footbridges over the boulevard.
+- Microbuses as city traffic: the white microbus is already in the traffic pool, one slot in seven.
+None of these were rebuilt, and none were touched.
+
+What could not be measured this session: a per-city draw-call table. The measurement needs one page per city and the headless browser dies part way through a second page in this sandbox (connection closed, or a detached frame). Single-city probes work, and from those: Cairo start view 244 to 362 across runs, Alexandria corniche 266 to 362. The spread is traffic spawn, not the cities.
+
+Tests: build.py and --check pass, and the fare-ride gate probe passes on this build.
+
+Honest limits:
+- The save check covers the fields the normaliser knows; it does not prove an old save keeps every cosmetic preference.
+- The per-city table is still missing for Suez, Port Said, Luxor and Aswan.
+
 ## Decisions for Fares
 - (none yet)
 
