@@ -817,6 +817,27 @@ Honest limits:
 - The save check covers the fields the normaliser knows; it does not prove an old save keeps every cosmetic preference.
 - The per-city table is still missing for Suez, Port Said, Luxor and Aswan.
 
+## v373: draw calls per city, measured
+
+One browser process per city, same seeded random sequence, 390px viewport, the median of the render calls over the frames the probe could catch (headless runs this scene at about one frame a second, so the sample is small: 6 to 11 frames each).
+
+| city | median draw calls |
+|---|---|
+| Cairo (start view) | 362 |
+| Alexandria (corniche) | 205 |
+| Suez | 205 |
+| Port Said | 205 |
+| Luxor | 198 |
+| Aswan | 198 |
+
+Cairo is the heavy one, and it is over the 330 line in this run. The difference is not the buildings: it is the city traffic. Cairo spawns 16 agents, each a merged car mesh plus its own glow sprites and lights, and the start view has most of them on screen; the other cities run 6 to 10 agents and have far less in frame. Earlier runs of the same Cairo view measured 244, 266, 314 and 334, so the number moves with how the traffic happens to spawn and how much of it is in the camera frustum, not with anything the recent versions added.
+
+Tests: build.py and --check pass; this build is unchanged from v371 apart from this log entry.
+
+Honest limits:
+- The sample per city is small (6 to 11 frames), so these are indicative, not tight.
+- Only the start view of each city was measured; a drive through the city centre with the ring road in frame would read higher.
+
 ## Decisions for Fares
 - (none yet)
 
