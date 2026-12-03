@@ -2,12 +2,22 @@
 
 Notes kept so a restart loses nothing. Update this file with every shipped version.
 
+## ملخص لصالح (v288 → v350)
+
+- الإعدادات بقت في ورقة "المهام": حساسية الدركسيون (خفيف / عادي / تقيل)، وضع اليد الشمال، أزرار أكبر، خط HUD أكبر، مستوى الموسيقى، والكتم بيتفضل محفوظ بين الجلسات.
+- الصوت بقى حي: صوت مطر بيخف مع الجو، دوشة المدينة بتقل بره البلد وعلى الطرق السريعة، صوت الخبطة بيكبر مع السرعة، وصوت العملة بيطلع نغمة أعلى مع الكومبو.
+- الحفظ بقى أأمن: الحفظ القديم بيتصلح لوحده، فيه نسخة احتياطية بالنسخ واللصق (بتشمل الفلوس والعربيات)، والاسترجاع بيسأل قبل ما يستبدل تقدمك.
+- لو العربية اتحشرت، بعد ثواني بتظهرلك رسالة تقولك اضغط "إعادة للطريق". وأول مرة تلعب بيظهر كارت صغير بيشرح التحكم.
+- فيه مفتاح تشخيص اختياري `?perf=1` بيوري fps والفريمات البطيئة على الشاشة، عشان تعرف لو الأداء تعب على موبايل معين.
+- الحاجة المفتوحة: على مسارات السباق الرسم تحت الحد بأمان (آخر تشغيل كامل لـ v350: أقصى 282 من حد 330، والاختبارات كلها نجحت 34 من 34). لكن في المدينة الرسم بيعمل 341-505 نداء رسم على 390px، يعني حوالين الحد أو فوقه، والقياس ده مش دقيق لأن المتصفح في السيرفر بيشتغل بطيء. فيه لستة تنظيف مكتوبة في قسم v328.
+- قرارات مستنية رأيك: مكافأة "هدف الرحلات الأسبوعي" بتدي فلوس بس من غير بونص عملات، وزرار "مسح التقدم" مش موجود في اللعبة فمسألتك عنهوش.
+
 ## Build and publish
 
 - `index.html` is generated. `python3 build.py` splices `styles.css` and the 10 module
   scripts (order is in `build.py`) into it; `python3 build.py --check` verifies it is in
   sync. Never edit `index.html` by hand.
-- Bump `CACHE` in `sw.js` on every release. Current: `er-v325`.
+- Bump `CACHE` in `sw.js` on every release. Current: `er-v350`.
 - Publish: upload `index.html` + any changed module + `sw.js` through the GitHub web
   uploader on a new branch, open the PR, merge, wait ~60 s for Pages, then verify the
   live `sw.js` cache name and that the live `index.html` matches the local build byte
@@ -982,3 +992,14 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 - Copy no longer claims success before it knows: the success message appears only after the clipboard promise resolves. If the clipboard API rejects, it falls back to the textarea copy, and only if that also fails does it show the "copy it by hand" message.
 - Limits: the backup is still local (clipboard, no file, no server); restoring still replaces the whole save instead of merging into what is there; a numeric string such as `lvl:"9"` is reset to the default rather than converted to 9; the cloud-save path is untouched.
 - Tested: probe465. The export contains v:2, the stats object, coins 60 and the owned cars. With the clipboard forced to reject, the copy fell back and only then reported success. Pasting `{v:2,d:{rides:"x",lvl:"9",km:null,hist:"oops"},coins:1234,own:{verna:true,taxi:"yes"}}` left rides 0, lvl 1, km 0, hist [], coins 1234, verna and taxi owned, and the stored save and `ss3d_coins` were both written repaired. A plain old-style backup `{rides:777,lvl:"3"}` restored rides 777 and lvl 1. Answering "no" to the confirmation left the save and the coins untouched.
+
+## Release notes v350
+
+- v288 → v350 shipped one small stable version at a time, each through the same release rule: branch, fresh-clone compare of every changed file before the PR, one merge, then the live shell, assets and cache checked.
+- Settings: v315 steering sensitivity, v316 left-hand layout, v313 bigger buttons, v314 bigger HUD text, v321 music volume, v311 mute remembered between sessions.
+- Sound and weather: v318 rain sound follows the rain, v319 city ambience by area, v320 crash sound by speed, v322 coin sound combo.
+- Save and safety: v323 backup by copy/paste, v324 old saves repaired on load, v329 backup and restore hardened after review (coins and cars included, repaired before writing, confirmation, honest copy result), v325 stuck hint, v326 controls card on the first play, v327 `?perf=1` slow-frame log.
+- Audit: v328 draw-call audit at 390 px, with a four-item cleanup list.
+- Open item: the race stages are safely under the line. The v350 suite run passed 34/34 and measured the ten stages at [278,282,268,268,273,253,264,262,258,271], worst 282. The city is the open one: spot reads gave 341 and 505 on the same build at 390 px, with a mid-frame sampling caveat because headless renders at about 1 fps, so a city number needs a cleaner measure before any cleanup change. The four-item cleanup list is in the v328 section.
+- Decisions for Fares: the weekly ride goal pays no coin bonus; the reset-progress confirm was skipped because no reset action exists.
+- Not shipped, on purpose: tyre skid marks, tyre smoke, more story chapters and brake lights (retired list), and the look-only tuning items (palm sway, bridge lamp glow, sunset colour) which cannot be judged without eyes on a real screen.
