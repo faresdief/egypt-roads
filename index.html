@@ -875,6 +875,8 @@ const L_BOARD=['يلا يا اسطى، مستعجل شوية','السلام عل
 const L_FAST=['هو في حد بيجري وراك؟','براحة يا اسطى، دي مش حلبة','يا نهار! خفف شوية'];
 const L_HIT=['حرام عليك يا اسطى!','العربية دي مش بتاعتك!','اتحمّل مسؤولية يا كابتن'];
 const L_SLOW=['ما تدوس شوية يا اسطى','هنوصل بكرة كده؟','الوقت بيجري'];
+const L_TOUR=['هو {n} لسه بعيد؟','أول مرة أشوف {n} من قريب','هتقف عند {n} شوية أصور؟','{n} أحلى حاجة في الرحلة دي'];
+const L_TOUR0=['الجو النهاردة حلو للجولة','خد بالك من المطبات','أنا مبسوط بالرحلة، كمّل'];
 const L_ARR=['تسلم ايدك، ده حسابك','شكرًا يا كابتن، وصلنا بالسلامة','برافو عليك، خد الباقي'];
 const L_LATE=['اتأخرنا كتير، مش هدفع كل الأجرة','كان ممكن نوصل أسرع'];
 const KIND={fare:['مشوار','نوصّل الراكب'],rush:['مستعجل!','زبون مستعجل: الوقت ضيق والأجرة أكتر'],gentle:['راكب حساس','من غير خبطات خالص والأجرة أكتر'],tour:['جولة سياحية','مرّ على المعالم بالترتيب ثم وصّل'],delivery:['توصيل طلب','وصّل الطلب سخن وبسرعة'],rescue:['عطلان','راكب عربيته بايظة: وصّله والأجرة كويسة'],vip:['زبون VIP','راكب مهم: أجرة كبيرة والوقت ضيق'],airport:['مشوار مطار','وصّل الراكب لصالة السفر: مشوار طويل وأجرة كبيرة']};
@@ -2059,7 +2061,7 @@ else if(j.stage==='ride'){j.t+=dt;j.left=j.tmax-j.t;const wp=j.wi<j.wps.length?j
 if(wp){if(Math.hypot(p.x-wp.x,p.z-wp.z)<16){j.wi++;if(wp.n==='أعمدة الكرنك'||wp.n==='بوابة الأقصر'){this.d.lxTour=(this.d.lxTour|0)+1;this.achCheck()}if(wp.n==='السد العالي'||wp.n==='بوابة أسوان'){this.d.aswTour=(this.d.aswTour|0)+1;if(wp.n==='السد العالي')this.d.damN=(this.d.damN|0)+1;this.achCheck()}this.g.audio.coin();this.g.popup('معلم: '+wp.n);this.setMk(j.wi<j.wps.length?0x40a0ff:0xff9a1f,j.wi<j.wps.length?j.wps[j.wi]:j.dr,j.wi<j.wps.length?14:9)}}
 else{const d=Math.hypot(p.x-j.dr.x,p.z-j.dr.z);j.arrT=(d<10&&p.speed<3.6)?(j.arrT||0)+dt:0;if(j.arrT>.7)this.finish()}
 if(j.kind==='gentle'&&!j.fail&&(j.crash>0||p.dmg-j.dmg0>6)){j.fail=1;this.say('خلاص، اتخضيت! الأجرة هتقل');this.g.popup('الراكب اتخض: الأجرة هتقل')}
-this.chat-=dt;if(this.chat<=0&&j.kind!=='delivery'){this.chat=rnd(13,22);const sk=p.speed*3.6;if(sk>115)this.say(pick(L_FAST));else if(sk<25&&j.left<j.tmax*.5&&j.left>0)this.say(pick(L_SLOW))}}
+this.chat-=dt;if(this.chat<=0&&j.kind!=='delivery'){this.chat=rnd(13,22);const sk=p.speed*3.6;if(sk>115)this.say(pick(L_FAST));else if(sk<25&&j.left<j.tmax*.5&&j.left>0)this.say(pick(L_SLOW));else if(j.kind==='tour'){const nw=j.wi<j.wps.length?j.wps[j.wi].n:'';this.say(nw?pick(L_TOUR).replace('{n}',nw):pick(L_TOUR0))}}}
 if(j.mk&&j.mk.userData.rg){const s=1+.06*Math.sin(this.g.t*5);j.mk.userData.rg.scale.set(s,s,1)}
 if(j.pp&&j.pp.userData.arm)j.pp.userData.arm.rotation.z=2.4+Math.sin(this.g.t*7)*.5}
 board(){const j=this.job;j.stage='ride';j.t=0;j.left=j.tmax;j.f0=this.fuel;j.dmg0=this.pl.dmg;if(j.pp){this.scene.remove(j.pp);j.pp=null}if(j.bc){this.scene.remove(j.bc.g);j.bc=null}

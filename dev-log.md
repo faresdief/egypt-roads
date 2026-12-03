@@ -821,3 +821,8 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 ## v306 login streak line (plan v320)
 - The menu info line adds "دخول ورا بعض: N يوم" from the existing daily gift streak (d.dlS). Shown when the streak is 2 or more days and the last gift day is today or yesterday, so a broken streak is not shown. Text only, no flame icon (emoji can render as a box).
 - probe433: 3-day streak shows today and yesterday, hidden when last day is 3 days old, hidden at 1 day.
+
+## v307 tour chatter lines (plan v310)
+- The passenger now talks during a tour ride. When the ride chatter fires and the speed is normal, a tour picks a tour line instead of staying silent: with landmarks left it names the next one ("هو أعمدة الكرنك لسه بعيد؟"), and with none left it uses a generic tour line ("خد بالك من المطبات").
+- The existing fast/slow chatter still wins when the driver is speeding or crawling, and delivery and non-tour jobs are unchanged. Text only, no new meshes, no extra draw calls.
+- probe434: a tour with two landmarks says the first landmark name and leaves no unreplaced {n}; a tour with no landmarks left uses the generic lines; a normal fare ride says none of the tour lines.
