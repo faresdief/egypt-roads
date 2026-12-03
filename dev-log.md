@@ -7,7 +7,7 @@ Notes kept so a restart loses nothing. Update this file with every shipped versi
 - `index.html` is generated. `python3 build.py` splices `styles.css` and the 10 module
   scripts (order is in `build.py`) into it; `python3 build.py --check` verifies it is in
   sync. Never edit `index.html` by hand.
-- Bump `CACHE` in `sw.js` on every release. Current: `er-v320`.
+- Bump `CACHE` in `sw.js` on every release. Current: `er-v321`.
 - Publish: upload `index.html` + any changed module + `sw.js` through the GitHub web
   uploader on a new branch, open the PR, merge, wait ~60 s for Pages, then verify the
   live `sw.js` cache name and that the live `index.html` matches the local build byte
@@ -907,3 +907,10 @@ The game now remembers your top speed (saved with the other roam stats). Below 6
 - A bump under f=2 still makes no sound, as before, so kerbs and slow scrapes stay quiet.
 - Limit: only the car-to-car and car-to-wall impact in `hit()` scales; the other two thud calls keep the old medium level.
 - Tested: probe452 (crashLevel 0 / 0.5 / 1 at f 2 / 6 / 10 and capped at 1; three hits at f 2.5 / 6 / 9.5 produced 146 Hz at volume 0.13, 115 Hz at 0.35 and 84 Hz at 0.57).
+
+## v321 — music volume setting
+
+- New row in the missions-sheet settings section: "صوت الموسيقى", cycling مقفول / واطي / عادي / عالي, saved in the save file (`d.mus`, default عادي), applied live by `applyMus()` from `uiFull()`.
+- The radio music now plays through its own bus gain (`audio.mg`) instead of straight into the master, so the row sets that bus to 0 / 0.25 / 0.5 / 1 without touching the engine, horn, coins or the ambience. The master mute is unchanged and still silences everything.
+- Limit: it only sets the level of the radio music (the three stations); the engine, effects and ambience keep their own levels.
+- Tested: probe453 (the row cycles through the four labels with bus gains 1 / 0 / 0.25 / 0.5 in order, setting it to مقفول gives 0 and عالي gives 1, mute still takes the master to 0 and back to 0.55, and the choice survives a reload).
