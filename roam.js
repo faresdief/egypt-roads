@@ -274,7 +274,7 @@ class Roam{
    const cim=new T.Mesh(mg,cm);cim.name='ringcon143';sc3.add(cim);
    // guard rails (instanced 10 m boxes), median both sides and outer edges
    const rails=[];for(let z=-RZ+5;z<RZ;z+=10)for(const rx of[RX-2.1,RX+2.1,RX-RW/2-.2,RX+RW/2+.2]){if(rx<RX+10&&Math.abs(z)>RZ)continue;if(Math.abs(rx-RX)<3&&GE.some(g=>z>g[0]-5&&z<g[1]+5))continue;if(rx<RX-10&&this.ringCon.some(c=>Math.abs(z-c.z)<c.hw+6))continue;if(rx>RX+10&&Math.abs(z-60)<28)continue;rails.push([rx,z])}
-   const rim=new T.InstancedMesh(new T.BoxGeometry(.22,.7,10),new T.MeshStandardMaterial({color:col(0xb8bcc2),metalness:.5,roughness:.5}),rails.length);
+   (this.railRuns||(this.railRuns=[])).push({n:'ringrail143',p:rails,mode:'z'});const rim=new T.InstancedMesh(new T.BoxGeometry(.22,.7,10),new T.MeshStandardMaterial({color:col(0xb8bcc2),metalness:.5,roughness:.5}),rails.length);
    rails.forEach((p,n)=>{o3.position.set(p[0],.75,p[1]);o3.rotation.set(0,0,0);o3.scale.set(1,1,1);o3.updateMatrix();rim.setMatrixAt(n,o3.matrix)});rim.name='ringrail143';sc3.add(rim);
    // light poles in the median with two lamp heads
    const pz=[];for(let z=-RZ+25;z<RZ;z+=50)if(Math.abs(z)<RZ)pz.push(z);
@@ -324,7 +324,7 @@ class Roam{
   const mg2=new T.BufferGeometry();mg2.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));mg2.setAttribute('uv',new T.BufferAttribute(new Float32Array(U),2));mg2.setIndex(I);mg2.computeVertexNormals();const cn2=new T.Mesh(mg2,cm);cn2.name='ringconNS145';sc3.add(cn2)}
     // arm rails
     const R2=[];for(const zc of AZ)for(let x=AX0+5;x<AX1;x+=10)for(const dz of[-2.1,2.1,-15.2,15.2]){if(zc<0&&dz<-10&&Math.abs(x+60)<28)continue;if(zc>0&&dz>10&&Math.abs(x-60)<28)continue;if(Math.abs(dz)<3&&this.gapA.some(g=>x>g[0]-5&&x<g[1]+5))continue;const city=zc<0?dz>0:dz<0;if(Math.abs(dz)>10&&city&&AI.some(i=>Math.abs(x-sc(i))<HWN+6))continue;R2.push([x,zc+dz])}
-    const ri2=new T.InstancedMesh(new T.BoxGeometry(10,.7,.22),new T.MeshStandardMaterial({color:col(0xb8bcc2),metalness:.5,roughness:.5}),R2.length);R2.forEach((p,n)=>{o3.position.set(p[0],.75,p[1]);o3.rotation.set(0,0,0);o3.updateMatrix();ri2.setMatrixAt(n,o3.matrix)});ri2.name='ringarmrail145';sc3.add(ri2);
+    (this.railRuns||(this.railRuns=[])).push({n:'ringarmrail145',p:R2,mode:'x'});const ri2=new T.InstancedMesh(new T.BoxGeometry(10,.7,.22),new T.MeshStandardMaterial({color:col(0xb8bcc2),metalness:.5,roughness:.5}),R2.length);R2.forEach((p,n)=>{o3.position.set(p[0],.75,p[1]);o3.rotation.set(0,0,0);o3.updateMatrix();ri2.setMatrixAt(n,o3.matrix)});ri2.name='ringarmrail145';sc3.add(ri2);
     // exit signs (one sign texture, instanced) on single posts
     const eg=document.createElement('canvas');eg.width=512;eg.height=128;{const x=eg.getContext('2d');x.fillStyle='#0f5a3a';x.fillRect(0,0,512,128);x.strokeStyle='#e8efe8';x.lineWidth=8;x.strokeRect(6,6,500,116);x.fillStyle='#f4f8f4';x.textAlign='center';x.textBaseline='middle';x.font='700 62px Tahoma,Arial,sans-serif';x.fillText('مخرج  نزلة',256,44);x.font='700 36px Tahoma,Arial,sans-serif';x.fillText('Exit  \u2197  1 km',256,98)}
     const etx=new T.CanvasTexture(eg);etx.encoding=T.sRGBEncoding;etx.anisotropy=4;
@@ -758,7 +758,7 @@ class Roam{
     at.wrapS=at.wrapT=T.RepeatWrapping;at.repeat.set(1,(Z1-Z0)/20);
     const rd=new T.Mesh(new T.PlaneGeometry(PW,Z1-Z0),new T.MeshStandardMaterial({map:at,roughness:.9,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}));rd.rotation.x=-Math.PI/2;rd.position.set(PX,.31,(Z0+Z1)/2);rd.name='hwyps213road';sc3.add(rd);
     this.ringD2.push([PX-PW/2,PX+PW/2,Z0,Z1]);this.psRoad=[PX-PW/2,PX+PW/2,Z0,Z1];
-    const rn=[];for(let z=Z0+5;z<Z1-40;z+=10)for(const sx of[-1,1])rn.push([PX+sx*(PW/2+.2),z]);const ri=new T.InstancedMesh(new T.BoxGeometry(.22,.7,10),new T.MeshStandardMaterial({color:col(0xb8bcc2),metalness:.5,roughness:.5}),rn.length),oo=new T.Object3D();rn.forEach((p,n)=>{oo.position.set(p[0],.75,p[1]);oo.updateMatrix();ri.setMatrixAt(n,oo.matrix)});ri.name='hwyps213rail';sc3.add(ri);
+    const rn=[];for(let z=Z0+5;z<Z1-40;z+=10)for(const sx of[-1,1])rn.push([PX+sx*(PW/2+.2),z]);(this.railRuns||(this.railRuns=[])).push({n:'hwyps213rail',p:rn,mode:'z'});const ri=new T.InstancedMesh(new T.BoxGeometry(.22,.7,10),new T.MeshStandardMaterial({color:col(0xb8bcc2),metalness:.5,roughness:.5}),rn.length),oo=new T.Object3D();rn.forEach((p,n)=>{oo.position.set(p[0],.75,p[1]);oo.updateMatrix();ri.setMatrixAt(n,oo.matrix)});ri.name='hwyps213rail';sc3.add(ri);
     const mergeP=gs=>{const P=[],N=[],U=[],I=[];for(const g of gs){const b=P.length/3,pa=g.attributes.position,na=g.attributes.normal,ua=g.attributes.uv;for(let q=0;q<pa.count;q++){P.push(pa.getX(q),pa.getY(q),pa.getZ(q));N.push(na.getX(q),na.getY(q),na.getZ(q));U.push(ua.getX(q),ua.getY(q))}for(const ix of g.index.array)I.push(ix+b)}const m=new T.BufferGeometry();m.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));m.setAttribute('normal',new T.BufferAttribute(new Float32Array(N),3));m.setAttribute('uv',new T.BufferAttribute(new Float32Array(U),2));m.setIndex(I);return m};const bg=[],bx=(w,h,d,x,y,z)=>{const g=new T.BoxGeometry(w,h,d);g.translate(x,y,z);bg.push(g)};
     for(const sx of[-1,1]){bx(1.6,9,1.6,PX+sx*18,4.5,Z0+10)}bx(38,1.6,1.6,PX,9.6,Z0+10);
     for(const sx of[-6,6])bx(.3,6,.3,1300+sx,3,31);
@@ -842,7 +842,7 @@ class Roam{
     const pr=[];for(let z=-640;z<=640;z+=40)for(const dx of[-11,11])pr.push([WX+dx,z]);
     const pim2=new T.InstancedMesh(new T.BoxGeometry(3,RH+6.45,3),new T.MeshStandardMaterial({color:col(0x5a5d62),roughness:.9}),pr.length);pr.forEach((p,n)=>{o4.position.set(p[0],(RH-6.95)/2,p[1]);o4.updateMatrix();pim2.setMatrixAt(n,o4.matrix)});pim2.name='ringwestpier146';sc3.add(pim2);
     const rl=[];for(let z=-Z+5;z<Z;z+=10)for(const dx of[-2.1,2.1,-15.2,15.2]){if(Math.abs(dx)<10&&Math.abs(z)>Z)continue;if(Math.abs(dx)<3&&this.gapW.some(g=>z>g[0]-5&&z<g[1]+5))continue;if(dx>10&&(Math.abs(z)>Z-31||Math.abs(z-sc(1))<13))continue;if(dx<-10&&Math.abs(z-sc(1))<13)continue;rl.push([WX+dx,z])}
-    const rim3=new T.InstancedMesh(new T.BoxGeometry(.22,.7,10),new T.MeshStandardMaterial({color:col(0xb8bcc2),metalness:.5,roughness:.5}),rl.length);rl.forEach((p,n)=>{o4.position.set(p[0],.75,p[1]);o4.rotation.set(0,0,0);o4.updateMatrix();rim3.setMatrixAt(n,o4.matrix)});rim3.name='ringwestrail146';sc3.add(rim3);
+    (this.railRuns||(this.railRuns=[])).push({n:'ringwestrail146',p:rl,mode:'z'});const rim3=new T.InstancedMesh(new T.BoxGeometry(.22,.7,10),new T.MeshStandardMaterial({color:col(0xb8bcc2),metalness:.5,roughness:.5}),rl.length);rl.forEach((p,n)=>{o4.position.set(p[0],.75,p[1]);o4.rotation.set(0,0,0);o4.updateMatrix();rim3.setMatrixAt(n,o4.matrix)});rim3.name='ringwestrail146';sc3.add(rim3);
     const wz=[];for(let z=-Z+25;z<Z;z+=50)if(Math.abs(z)<Z)wz.push(z);
     const wp=new T.InstancedMesh(new T.CylinderGeometry(.14,.2,9,6),new T.MeshStandardMaterial({color:col(0x6c7075),metalness:.5,roughness:.6}),wz.length),wl=new T.InstancedMesh(new T.BoxGeometry(2.4,.25,.7),new T.MeshBasicMaterial({color:col(0xffe2b4)}),wz.length);
     wz.forEach((z,n)=>{o4.position.set(WX,4.8,z);o4.updateMatrix();wp.setMatrixAt(n,o4.matrix);o4.position.set(WX,9.1,z);o4.updateMatrix();wl.setMatrixAt(n,o4.matrix)});wp.name='ringwestpole146';wl.name='ringwestlamp146';sc3.add(wp,wl);
@@ -856,7 +856,7 @@ class Roam{
     const mL=[];for(const a of ARC){mL.push([a,AR-2,AR+2,.525,.525],[a,AR-2,AR-2,.175,.525],[a,AR+2,AR+2,.175,.525])}
     const mmat=new T.MeshStandardMaterial({color:col(0x6a6d70),roughness:.9,side:T.DoubleSide});const cm2=new T.Mesh(bandG(mL),mmat);cm2.name='ringcornermed152';cm2.frustumCulled=false;sc3.add(cm2);
     const NR=24,rl2=[];for(const a of ARC)for(const off of[-2.1,2.1,-15.2,15.2])for(let i=0;i<NR;i++){const f=a[2]+(i+.5)/NR*AP;rl2.push([a[0]+(AR+off)*Math.cos(f),a[1]+(AR+off)*Math.sin(f),-f])}
-    const rim4=new T.InstancedMesh(new T.BoxGeometry(.22,.7,10),new T.MeshStandardMaterial({color:col(0xb8bcc2),metalness:.5,roughness:.5}),rl2.length);rl2.forEach((p,n)=>{o5.position.set(p[0],.75,p[1]);o5.rotation.set(0,p[2],0);o5.scale.set(1,1,1);o5.updateMatrix();rim4.setMatrixAt(n,o5.matrix)});rim4.name='ringcornerrail152';sc3.add(rim4);
+    (this.railRuns||(this.railRuns=[])).push({n:'ringcornerrail152',p:rl2,mode:'arc'});const rim4=new T.InstancedMesh(new T.BoxGeometry(.22,.7,10),new T.MeshStandardMaterial({color:col(0xb8bcc2),metalness:.5,roughness:.5}),rl2.length);rl2.forEach((p,n)=>{o5.position.set(p[0],.75,p[1]);o5.rotation.set(0,p[2],0);o5.scale.set(1,1,1);o5.updateMatrix();rim4.setMatrixAt(n,o5.matrix)});rim4.name='ringcornerrail152';sc3.add(rim4);
     const pl2=[];for(const a of ARC)for(let i=0;i<5;i++){const f=a[2]+(i+.5)/5*AP;pl2.push([a[0]+AR*Math.cos(f),a[1]+AR*Math.sin(f),-f])}
     const cpm=new T.InstancedMesh(new T.CylinderGeometry(.14,.2,9,6),new T.MeshStandardMaterial({color:col(0x6c7075),metalness:.5,roughness:.6}),pl2.length),clm=new T.InstancedMesh(new T.BoxGeometry(2.4,.25,.7),new T.MeshBasicMaterial({color:col(0xffe2b4)}),pl2.length);
     pl2.forEach((p,n)=>{o5.rotation.set(0,0,0);o5.position.set(p[0],4.8,p[1]);o5.updateMatrix();cpm.setMatrixAt(n,o5.matrix);o5.rotation.set(0,p[2],0);o5.position.set(p[0],9.1,p[1]);o5.updateMatrix();clm.setMatrixAt(n,o5.matrix)});cpm.name='ringcornerpole152';clm.name='ringcornerlamp152';sc3.add(cpm,clm);
@@ -1041,9 +1041,60 @@ class Roam{
     for(let i=0;i<pa.count;i++){v.fromBufferAttribute(pa,i).applyMatrix4(m4);const w=WR(v.x,v.z);v.x=w[0];v.z=w[1];v.applyMatrix4(inv);pa.setXYZ(i,v.x,v.y,v.z)}
     pa.needsUpdate=true;o.geometry.computeBoundingSphere()});
    this.pcar&&0;}
+  try{this.railSweep()}catch(e){console.warn('railSweep: '+(e&&e.message));console.warn('railSweepStack: '+(e&&e.stack))}
   try{this.mergeSame()}catch(e){console.warn('mergeSame',e)}
   this.built=true}
  // v357: merge a car's own detail meshes by material, inside the body group, leaving the wheels and the first two children alone
+ // v359: guard rails are swept as one continuous strip per rail line, from the exact point lists the build uses (same height, width, colour; one draw call per set)
+ railSweep(){const sc=this.scene;if(!sc||!this.railRuns)return 0;const ARC=this.ringArcs||[],hw=.11,y0=.4,y1=1.1,stat=[];
+  for(const set of this.railRuns){const lone=[];const groups=new Map();
+   for(const q of set.p){const x=q[0],z=q[1];let key,val;
+    if(set.mode==='arc'){let best=0,bd=1e9;for(let a=0;a<ARC.length;a++){const d=Math.hypot(x-ARC[a][0],z-ARC[a][1]);if(d<bd){bd=d;best=a}}key=best+':'+bd.toFixed(2);val=Math.atan2(z-ARC[best][1],x-ARC[best][0])}
+    else if(set.mode==='x'){key=z.toFixed(2);val=x}
+    else{key=x.toFixed(2);val=z}
+    let g=groups.get(key);if(!g){g=[];groups.set(key,g)}g.push({v:val,x,z})}
+   const runs=[];
+   for(const g of groups.values()){g.sort((a,b)=>a.v-b.v);let cur=[];for(const it of g){if(cur.length){const pr=cur[cur.length-1];const d=Math.hypot(it.x-pr.x,it.z-pr.z);const lim=set.mode==='arc'?12.5:10.05;if(d>lim){if(cur.length>1)runs.push(cur.map(c=>[c.x,c.z]));cur=[it];continue}}cur.push(it)}if(cur.length>1)runs.push(cur.map(c=>[c.x,c.z]));else if(cur.length===1)lone.push([cur[0].x,cur[0].z])}
+   const P=[],NN=[],U=[],I=[];let okRuns=0,bad=0;this.railRunsDbg=this.railRunsDbg||[];this.railRunsDbg.push({n:set.n,runs:runs});
+   const quad=(a,b,c,d,nx,ny,nz,u0,v0,u1,v1)=>{const e1x=b[0]-a[0],e1y=b[1]-a[1],e1z=b[2]-a[2],e2x=c[0]-a[0],e2y=c[1]-a[1],e2z=c[2]-a[2];const cx=e1y*e2z-e1z*e2y,cy=e1z*e2x-e1x*e2z,cz=e1x*e2y-e1y*e2x;const fl=(cx*nx+cy*ny+cz*nz)<0;const vs=fl?[a,d,c,b]:[a,b,c,d],us=fl?[u0,v0,u0,v1,u1,v1,u1,v0]:[u0,v0,u1,v0,u1,v1,u0,v1];const b0=P.length/3;for(let k=0;k<4;k++){P.push(vs[k][0],vs[k][1],vs[k][2]);NN.push(nx,ny,nz);U.push(us[k*2],us[k*2+1])}I.push(b0,b0+1,b0+2,b0,b0+2,b0+3)};
+   for(const pts of runs){if(pts.length<2){lone.push(pts[0]);continue}let ok=true,fi=-1,fd=0;
+    for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);if(d<4||d>12.6){ok=false;fi=i;fd=d;break}}
+    if(!ok){bad++;this.railDbg=this.railDbg||[];this.railDbg.push({n:set.n,mode:set.mode,len:pts.length,i:fi,d:+fd.toFixed(3),guard:'spacing'});continue}
+    const cps=pts.map(p2=>new T.Vector3(p2[0],0,p2[1])),curve=new T.CatmullRomCurve3(cps,false,'centripetal'),sp=curve.getPoints((pts.length-1)*4),S=[];
+    for(let i=0;i<sp.length;i++){const c=sp[i],a=sp[Math.max(0,i-1)],b=sp[Math.min(sp.length-1,i+1)];let tx=b.x-a.x,tz=b.z-a.z;const L=Math.hypot(tx,tz);if(L<1e-4){ok=false;break}tx/=L;tz/=L;const nx=-tz,nz=tx;S.push({l:[c.x-nx*hw,c.z-nz*hw],r:[c.x+nx*hw,c.z+nz*hw],n:[-nx,-nz],t:[tx,tz]})}
+    if(!ok||S.length<2){bad++;this.railDbg=this.railDbg||[];this.railDbg.push({n:set.n,mode:set.mode,len:pts.length,guard:'tangent'});continue}const eN=pts.length-1,eH0=Math.hypot(pts[1][0]-pts[0][0],pts[1][1]-pts[0][1])/2,eH1=Math.hypot(pts[eN][0]-pts[eN-1][0],pts[eN][1]-pts[eN-1][1])/2;const eMk=(s2,dx,dz,h)=>({l:[s2.l[0]-dx*h,s2.l[1]-dz*h],r:[s2.r[0]-dx*h,s2.r[1]-dz*h],n:s2.n,t:s2.t});S.unshift(eMk(S[0],S[0].t[0],S[0].t[1],eH0));S.push(eMk(S[S.length-1],-S[S.length-1].t[0],-S[S.length-1].t[1],eH1));
+    for(let i=0;i<S.length-1;i++){const A=S[i],B=S[i+1],v0=i/2,v1=(i+1)/2;
+     quad([A.l[0],y0,A.l[1]],[B.l[0],y0,B.l[1]],[B.l[0],y1,B.l[1]],[A.l[0],y1,A.l[1]],A.n[0],0,A.n[1],0,v0,1,v1);
+     quad([A.r[0],y0,A.r[1]],[B.r[0],y0,B.r[1]],[B.r[0],y1,B.r[1]],[A.r[0],y1,A.r[1]],-A.n[0],0,-A.n[1],0,v0,1,v1);
+     quad([A.l[0],y1,A.l[1]],[B.l[0],y1,B.l[1]],[B.r[0],y1,B.r[1]],[A.r[0],y1,A.r[1]],0,1,0,0,v0,1,v1)}
+    const F=S[0],L2=S[S.length-1];
+    quad([F.l[0],y0,F.l[1]],[F.r[0],y0,F.r[1]],[F.r[0],y1,F.r[1]],[F.l[0],y1,F.l[1]],-F.t[0],0,-F.t[1],0,0,1,1);
+    quad([L2.l[0],y0,L2.l[1]],[L2.r[0],y0,L2.r[1]],[L2.r[0],y1,L2.r[1]],[L2.l[0],y1,L2.l[1]],L2.t[0],0,L2.t[1],0,0,1,1);
+    okRuns++}
+   if(lone.length){let im0=null;sc.traverse(o=>{if(o.isInstancedMesh&&o.name===set.n)im0=o});
+    if(im0){const A=im0.instanceMatrix.array,CNT=im0.count;
+     const boxAt=m=>{const hx=.11,y0b=.4,y1b=1.1,hz=5,C=[];
+      for(let sy=0;sy<2;sy++)for(let sz=0;sz<2;sz++)for(let sx=0;sx<2;sx++){
+       const px=(sx?hx:-hx),py=(sy?y1b:y0b)-m[13],pz=(sz?hz:-hz);
+       C.push([m[0]*px+m[4]*py+m[8]*pz+m[12],m[1]*px+m[5]*py+m[9]*pz+m[13],m[2]*px+m[6]*py+m[10]*pz+m[14]])}
+      const I3=(sx,sz,sy)=>sx+2*sz+4*sy;
+      const ex=[m[0],m[1],m[2]],ey=[m[4],m[5],m[6]],ez=[m[8],m[9],m[10]];
+      const nl=v=>{const L=Math.hypot(v[0],v[1],v[2])||1;return[v[0]/L,v[1]/L,v[2]/L]};
+      const X=nl(ex),Y=nl(ey),Z=nl(ez);
+      quad(C[I3(1,0,0)],C[I3(1,1,0)],C[I3(1,1,1)],C[I3(1,0,1)],X[0],X[1],X[2],0,0,1,1);
+      quad(C[I3(0,0,0)],C[I3(0,1,0)],C[I3(0,1,1)],C[I3(0,0,1)],-X[0],-X[1],-X[2],0,0,1,1);
+      quad(C[I3(0,0,1)],C[I3(1,0,1)],C[I3(1,1,1)],C[I3(0,1,1)],Y[0],Y[1],Y[2],0,0,1,1);
+      quad(C[I3(0,0,0)],C[I3(1,0,0)],C[I3(1,1,0)],C[I3(0,1,0)],-Y[0],-Y[1],-Y[2],0,0,1,1);
+      quad(C[I3(0,1,0)],C[I3(1,1,0)],C[I3(1,1,1)],C[I3(0,1,1)],Z[0],Z[1],Z[2],0,0,1,1);
+      quad(C[I3(0,0,0)],C[I3(1,0,0)],C[I3(1,0,1)],C[I3(0,0,1)],-Z[0],-Z[1],-Z[2],0,0,1,1)};
+     for(const lp of lone){let bi=0,bd=1e9;for(let i=0;i<CNT;i++){const k2=i*16,dd=Math.hypot(A[k2+12]-lp[0],A[k2+14]-lp[1]);if(dd<bd){bd=dd;bi=i}}boxAt(A.slice(bi*16,bi*16+16))}}}
+   if(!P.length){stat.push(set.n+':SKIP 0/'+runs.length);continue}
+   const ng=new T.BufferGeometry();ng.setAttribute('position',new T.Float32BufferAttribute(P,3));ng.setAttribute('normal',new T.Float32BufferAttribute(NN,3));ng.setAttribute('uv',new T.Float32BufferAttribute(U,2));ng.setIndex(I);ng.computeBoundingSphere();
+   let im=null;sc.traverse(o=>{if(o.isInstancedMesh&&o.name===set.n)im=o});
+   const mo=new T.Mesh(ng,new T.MeshStandardMaterial({color:col(0xb8bcc2),metalness:.5,roughness:.5}));mo.name=set.n+'c';mo.frustumCulled=false;
+   if(im){mo.position.copy(im.position);mo.quaternion.copy(im.quaternion);mo.scale.copy(im.scale)}
+   if(im)sc.remove(im);sc.add(mo);this['railM'+stat.length]=mo;stat.push(set.n+':'+okRuns+'/'+runs.length+(bad?(' bad'+bad):''));this.railDbg=this.railDbg||[];this.railDbg.push({n:set.n,summary:true,runs:runs.length,okRuns:okRuns,bad:bad,lone:lone.length,pts:set.p.length})}
+  this.railStat=stat;return stat.length}
  carMerge(car){try{const g=car&&car.g;if(!g)return 0;const bd=g.children[0];if(!bd)return 0;
   const keep=new Set();if(car.wheels)for(const w of car.wheels){if(w&&w.sp)keep.add(w.sp);if(w&&w.piv)keep.add(w.piv)}
   const bkt=new Map();
