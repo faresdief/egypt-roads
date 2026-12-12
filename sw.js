@@ -1,5 +1,5 @@
 // Service worker: cache-first for the game shell so it loads offline and fast.
-const CACHE = 'er-v370';
+const CACHE = 'er-v371';
 const ASSETS = [
   './',
   'index.html',
